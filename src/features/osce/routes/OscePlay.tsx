@@ -22,8 +22,9 @@ import { useLoadout } from '../character/loadout'
 import { useSkinUrl } from '../character/composeSkin'
 import { settingsStore, useSettings } from '../state/settings'
 import { examStore, useExam } from '../state/examStore'
-import { Button } from '../../../components/ui/Button'
-import { Logo } from '../../../components/ui/Logo'
+import { GameLogo } from '../ui/GameLogo'
+import { GameButton, GameDialog } from '../ui/gameUi'
+import { ControlsHelp } from '../ui/ControlsHelp'
 import { SPAWN } from '../world/layout'
 
 export default function OscePlay() {
@@ -43,6 +44,9 @@ export default function OscePlay() {
     camState.shot = { pos: [sx + 1.2, 1.8, sz + 2.7], look: [sx - 1.6, 1, sz - 0.4] }
   }
   const toMenu = () => { enterMenu(); setConfirmExit(false); setMode('menu') }
+  // Esc / tombol Menu: saat ujian berjalan minta konfirmasi (Esc lagi = batal), selain itu langsung ke menu
+  const escRef = useRef(() => {})
+  useEffect(() => { escRef.current = () => (confirmExit ? setConfirmExit(false) : inExam ? setConfirmExit(true) : toMenu()) })
   const start = () => {
     player.current?.setTranslation({ x: sx, y: sy + 6, z: sz }, true) // jatuh ke lantai lalu langsung main
     camState.yaw = -Math.PI / 2 // menghadap sepanjang lorong (+X)
@@ -61,6 +65,7 @@ export default function OscePlay() {
       if (e.repeat) return
       if (e.code === 'KeyC') setFollow((f) => !f)
       if (e.code === 'KeyE') interact()
+      if (e.code === 'Escape') escRef.current()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -88,39 +93,27 @@ export default function OscePlay() {
       {mode === 'karakter' && <CharacterCreator onDone={() => setMode('menu')} />}
       {mode === 'play' && <>
       <div className="absolute top-4 left-4 z-30 flex items-center gap-2">
-        <div className="tone-brand flex items-center gap-2 rounded-lg py-1.5 pr-3 pl-2 shadow-sm">
-          <Logo className="size-6" />
-          <span className="text-sm leading-tight font-bold">OSCE <span className="text-highlight">Simulator</span></span>
-        </div>
+        <GameLogo className="w-36 drop-shadow-lg md:w-44" />
         {touch && <Fullscreen />}
       </div>
-      {touch ? <TouchControls /> : (
-        <dl className="tone-light pointer-events-none absolute bottom-4 left-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-lg border border-line bg-bg/95 px-3 py-2.5 text-xs">
-          {[['← → ↑ ↓', 'Jalan'], ['Shift', 'Lari'], ['W A S D', 'Putar kamera (atau tahan klik + geser)'], ['Scroll', 'Zoom'], ['E', 'Interaksi'], ['C', 'Mode kamera']].map(([k, v]) => (
-            <div key={k} className="contents"><dt><kbd className="rounded-md border border-line bg-surface px-1.5 py-0.5 font-sans font-semibold text-fg">{k}</kbd></dt><dd className="text-fg-muted">{v}</dd></div>
-          ))}
-        </dl>
-      )}
+      {touch ? <TouchControls /> : <ControlsHelp />}
       <Hud touch={touch} />
       <div className="absolute top-4 right-4 z-30 flex gap-2">
-        <Button variant="secondary" size="sm" onClick={() => setFollow((f) => !f)} aria-pressed={follow} className="shadow-sm">
-          {follow ? <Video className="size-4" aria-hidden /> : <VideoOff className="size-4" aria-hidden />}<span className="hidden sm:inline">Kamera: </span>{follow ? 'Ikuti' : 'Bebas'}
-        </Button>
-        <Button variant="secondary" size="sm" onClick={() => (inExam ? setConfirmExit(true) : toMenu())} className="shadow-sm">
-          <Home className="size-4" aria-hidden />Menu
-        </Button>
+        <GameButton hotkey="C" onClick={() => setFollow((f) => !f)} aria-pressed={follow} aria-label={`Mode kamera: ${follow ? 'Ikuti' : 'Bebas'}`}>
+          {follow ? <Video className="size-4" aria-hidden /> : <VideoOff className="size-4" aria-hidden />}<span className="hidden sm:inline">{follow ? 'Ikuti' : 'Bebas'}</span>
+        </GameButton>
+        <GameButton hotkey="Esc" onClick={() => escRef.current()} aria-label="Menu">
+          <Home className="size-4" aria-hidden /><span className="hidden sm:inline">Menu</span>
+        </GameButton>
       </div>
       {confirmExit && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center bg-ink/50 p-4" role="alertdialog" aria-modal="true" aria-labelledby="exit-title">
-          <div className="tone-light w-full max-w-sm rounded-xl border border-line bg-bg p-6">
-            <h2 id="exit-title" className="text-lg font-bold tracking-tight text-fg">Keluar ke menu?</h2>
-            <p className="mt-1 text-sm text-fg-muted">Station yang sedang berjalan tidak tersimpan.</p>
-            <div className="mt-5 flex justify-end gap-2">
-              <Button variant="secondary" autoFocus onClick={() => setConfirmExit(false)}>Lanjut ujian</Button>
-              <Button variant="brand" onClick={toMenu}>Keluar</Button>
-            </div>
-          </div>
-        </div>
+        <GameDialog id="exit-title" role="alertdialog" kicker="Jeda" title="Keluar ke menu?"
+          actions={<>
+            <GameButton autoFocus hotkey="Esc" onClick={() => setConfirmExit(false)}>Lanjut ujian</GameButton>
+            <GameButton primary onClick={toMenu}>Keluar</GameButton>
+          </>}>
+          Station yang sedang berjalan tidak tersimpan.
+        </GameDialog>
       )}
       </>}
       <LoadingScreen progress={progress} done={ready} />

@@ -30,6 +30,7 @@
 - [x] Sistem interaksi ("[E]" + kamera interaksi), timer, bel, panel soal di pintu
 - [x] (tambahan user) Menu & karakter di dalam scene game + efek jatuh saat mulai
 - [x] (tambahan user) Main menu bergaya game + logo game; 18 karakter Kenney (wajah & pakaian bebas); semua pilihan karakter berupa tile bergambar
+- [x] (tambahan user) UI in-game bergaya game (`ui/gameUi.tsx`: panel gelap, keycap, GameButton, GameDialog); panduan kontrol (H), Esc = menu/konfirmasi
 - [x] (tambahan user) Navigasi ala game (`useArrowNav`): panah + Enter + Esc, hover = fokus — main menu, panel Karakter, Pengaturan; jatuh: kamera di bawah plafon + badan tergencet saat mendarat
 - [x] (tambahan user) Tema landing, tekstur dunia, loading bermaskot, main menu, pengaturan
 - [ ] NPC pasien + dialog tree dari JSON lokal
@@ -46,6 +47,7 @@
 8. F1 (setelah gate F0): lihat desain §Fase 1; loadout & pengaturan pindah ke server.
 
 ## Belum diverifikasi
+- Tampilan baru prompt [E], panel soal, ringkasan, dan dialog keluar belum dilihat di browser (perlu jalan ke pintu).
 - Efek mendarat (squash) belum dilihat langsung (terlalu cepat untuk screenshot); layout menu/panel karakter di HP landscape kecil.
 - Suara bel (tidak terdengar oleh tes otomatis); semua fitur sentuh di HP/tablet nyata; durasi loading di koneksi lambat; kecepatan putar kamera di touchpad nyata (`SENS`, `KEY_YAW`).
 

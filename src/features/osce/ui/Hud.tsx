@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, Hand, RotateCcw, TimerReset } from 'lucide-react'
-import { Button } from '../../../components/ui/Button'
+import { GameButton, GameDialog, Key, panel } from './gameUi'
 import { cn } from '../../../components/ui/cn'
 import { interact } from '../engine/interaction'
 import { usePrompt } from '../engine/prompt'
@@ -29,77 +29,76 @@ export function Hud({ touch }: { touch: boolean }) {
   return (
     <>
       {(phase === 'reading' || phase === 'active') && st && (
-        <div className="tone-brand absolute top-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 rounded-lg py-1.5 pr-1.5 pl-4 text-sm shadow-[0_8px_24px_-12px_rgb(31_26_26/0.5)]">
-          <span className="font-bold">Station {st.no}</span>
-          <span className="text-fg-subtle">{phase === 'reading' ? 'Waktu baca' : 'Waktu station'}</span>
-          <span className={cn('min-w-14 font-mono text-lg font-bold tabular-nums', left < 60_000 && 'text-highlight')} aria-live="off">{mmss(left)}</span>
+        <div className={cn(panel, 'absolute top-4 left-1/2 z-20 flex -translate-x-1/2 items-stretch overflow-hidden')}>
+          <div className="flex flex-col justify-center bg-brand px-4 py-1.5">
+            <span className="text-[10px] font-bold tracking-[0.2em] text-white/70 uppercase">Station</span>
+            <span className="text-2xl leading-none font-extrabold">{st.no}<span className="text-sm text-white/60">/{exam.stations.length}</span></span>
+          </div>
+          <div className="flex flex-col justify-center px-4 py-1.5">
+            <span className="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">{phase === 'reading' ? 'Waktu baca' : TEMPLATE[st.template]}</span>
+            <span className={cn('font-mono text-3xl leading-none font-bold tabular-nums', left < 60_000 && 'animate-pulse text-red-400')} aria-live="off">{mmss(left)}</span>
+          </div>
           {phase === 'active' && (
-            <Button size="sm" onClick={() => examStore.getState().finish(Date.now(), true)}>Selesai</Button>
+            <div className="flex items-center pr-2"><GameButton primary onClick={() => examStore.getState().finish(Date.now(), true)}>Selesai</GameButton></div>
           )}
         </div>
       )}
 
       {phase === 'roam' && idx > 0 && st && (
-        <div className="pointer-events-none absolute top-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-ink shadow-[0_8px_24px_-12px_rgb(31_26_26/0.5)]">
-          Lanjut ke station {st.no} · {TEMPLATE[st.template]} <ArrowRight className="size-4" aria-hidden />
+        <div className={cn(panel, 'pointer-events-none absolute top-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 py-2 pr-4 pl-2')}>
+          <span className="rounded-md bg-accent px-2 py-1 text-[10px] font-extrabold tracking-[0.2em] text-ink uppercase">Tujuan</span>
+          <span className="text-sm font-bold">Menuju station {st.no} · {TEMPLATE[st.template]}</span>
+          <ArrowRight className="size-4 animate-pulse text-accent" aria-hidden />
         </div>
       )}
 
       {prompt && phase === 'roam' && (touch ? (
         <button type="button" onClick={interact}
-          className="absolute right-6 bottom-6 z-30 flex size-20 flex-col items-center justify-center gap-1 rounded-xl bg-accent text-xs font-bold text-ink shadow-lg active:bg-accent-hover">
+          className="absolute right-6 bottom-6 z-30 flex size-20 flex-col items-center justify-center gap-1 rounded-full border-4 border-accent-dark bg-accent text-xs font-extrabold text-ink uppercase shadow-lg active:scale-95 active:bg-accent-hover">
           <Hand className="size-7" aria-hidden />Interaksi
         </button>
       ) : (
-        <div className="tone-brand-dark pointer-events-none absolute bottom-8 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2.5 rounded-lg px-4 py-2 text-sm font-medium">
-          <kbd className="rounded-md bg-accent px-2 py-0.5 font-sans text-xs font-bold text-ink">E</kbd>{prompt}
+        <div className={cn(panel, 'pointer-events-none absolute bottom-24 left-1/2 z-20 flex -translate-x-1/2 animate-bounce items-center gap-3 py-2 pr-4 pl-2 [animation-duration:2s]')}>
+          <Key k="E" accent className="h-8 min-w-8 text-sm" /><span className="text-sm font-bold">{prompt}</span>
         </div>
       ))}
 
       {phase === 'reading' && st && (
-        <div className="absolute inset-0 z-40 flex items-center justify-center bg-ink/40 p-4" role="dialog" aria-modal="true" aria-labelledby="brief-title">
-          <div className="tone-light max-h-full w-full max-w-lg overflow-auto rounded-xl border border-line bg-bg shadow-[0_24px_48px_-24px_rgb(31_26_26/0.45)]">
-            {/* kepala etiket (metafora farmasi landing) */}
-            <div className="border-b-2 border-dashed border-line px-6 pt-5 pb-4">
-              <p className="text-xs font-bold tracking-widest text-highlight uppercase">Etiket station {st.no} · {TEMPLATE[st.template]}</p>
-              <h2 id="brief-title" className="mt-1.5 text-xl font-bold tracking-tight text-fg">{st.judul}</h2>
+        <GameDialog id="brief-title" kicker={`Etiket station ${st.no} · ${TEMPLATE[st.template]}`} title={st.judul}
+          actions={<>
+            <span className="mr-auto flex items-center gap-1.5 text-xs text-white/60"><TimerReset className="size-4" aria-hidden />Pintu dibuka dalam <span className="font-mono font-bold text-white tabular-nums">{mmss(left)}</span></span>
+            <GameButton primary autoFocus hotkey="Enter" onClick={() => examStore.getState().start(Date.now())}>Mulai sekarang</GameButton>
+          </>}>
+          <dl className="grid gap-3">
+            <div className="flex gap-6">
+              <div><dt className="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Waktu</dt><dd className="font-bold text-white">{durasi(exam.stationDetik)}</dd></div>
+              <div><dt className="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Tipe</dt><dd className="font-bold text-white">{TEMPLATE[st.template]}</dd></div>
             </div>
-            <dl className="space-y-3 px-6 py-4 text-sm">
-              <div><dt className="font-semibold text-fg">Waktu</dt><dd className="text-fg-muted">{durasi(exam.stationDetik)}</dd></div>
-              <div><dt className="font-semibold text-fg">Tujuan</dt><dd className="text-fg-muted">{st.tujuan}</dd></div>
-              <div><dt className="font-semibold text-fg">Kompetensi</dt><dd className="text-fg-muted"><ul className="list-disc pl-5">{st.kompetensi.map((k) => <li key={k}>{k}</li>)}</ul></dd></div>
-              <div className="rounded-lg bg-surface p-3"><dt className="font-semibold text-fg">Instruksi peserta</dt><dd className="mt-0.5 text-fg-muted">{st.instruksi}</dd></div>
-            </dl>
-            <div className="flex items-center justify-between gap-3 border-t border-line px-6 py-4">
-              <span className="flex items-center gap-1.5 text-sm text-fg-subtle"><TimerReset className="size-4" aria-hidden />Pintu dibuka dalam <span className="font-mono font-semibold text-fg tabular-nums">{mmss(left)}</span></span>
-              <Button autoFocus onClick={() => examStore.getState().start(Date.now())}>Mulai sekarang</Button>
-            </div>
-          </div>
-        </div>
+            <div><dt className="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Tujuan</dt><dd>{st.tujuan}</dd></div>
+            <div><dt className="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Kompetensi</dt><dd><ul className="mt-1 grid gap-1">{st.kompetensi.map((k) => <li key={k} className="flex gap-2"><span className="text-accent">◆</span>{k}</li>)}</ul></dd></div>
+            <div className="rounded-lg border-l-4 border-accent bg-white/5 p-3"><dt className="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Instruksi peserta</dt><dd className="mt-1 text-white">{st.instruksi}</dd></div>
+          </dl>
+        </GameDialog>
       )}
 
       {phase === 'finished' && (
-        <div className="absolute inset-0 z-40 flex items-center justify-center bg-ink/50 p-4" role="dialog" aria-modal="true" aria-labelledby="done-title">
-          <div className="tone-light relative w-full max-w-md rounded-xl border border-line bg-bg p-6 shadow-[0_24px_48px_-24px_rgb(31_26_26/0.45)]">
-            <span className="stamp absolute top-5 right-5 -rotate-8 rounded-md border-4 border-brand px-2.5 py-0.5 text-lg font-extrabold tracking-wider text-brand" aria-hidden>SELESAI</span>
-            <p className="text-xs font-bold tracking-widest text-highlight uppercase">{exam.judul}</p>
-            <h2 id="done-title" className="mt-1 text-xl font-bold tracking-tight text-fg">Semua station selesai</h2>
-            <p className="mt-1 text-sm text-fg-muted">Skor per station muncul setelah penilaian rubrik dibuat.</p>
-            <table className="mt-4 w-full text-sm">
-              <thead><tr className="text-left text-xs text-fg-subtle uppercase"><th className="py-1.5 font-semibold">Station</th><th className="font-semibold">Waktu</th><th className="font-semibold">Status</th></tr></thead>
-              <tbody>
-                {results.map((r) => (
-                  <tr key={r.no} className="border-t border-line text-fg">
-                    <td className="py-2">{r.no} · {exam.stations.find((s) => s.no === r.no)?.judul}</td>
-                    <td className="font-mono tabular-nums">{mmss(r.dipakaiMs)}</td>
-                    <td className="text-fg-muted">{r.selesaiDini ? 'Selesai' : 'Waktu habis'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <Button autoFocus className="mt-5" onClick={() => location.reload()}><RotateCcw className="size-4" aria-hidden />Ulangi</Button>
-          </div>
-        </div>
+        <GameDialog id="done-title" kicker={exam.judul} title="Semua station selesai"
+          actions={<GameButton primary autoFocus hotkey="Enter" onClick={() => location.reload()}><RotateCcw className="size-4" aria-hidden />Ulangi</GameButton>}>
+          <span className="stamp absolute top-6 right-6 -rotate-8 rounded-md border-4 border-accent px-2.5 py-0.5 text-lg font-extrabold tracking-wider text-accent" aria-hidden>SELESAI</span>
+          <p>Skor per station muncul setelah penilaian rubrik dibuat.</p>
+          <table className="mt-4 w-full">
+            <thead><tr className="text-left text-[10px] tracking-[0.2em] text-accent uppercase"><th className="py-1.5 font-bold">Station</th><th className="font-bold">Waktu</th><th className="font-bold">Status</th></tr></thead>
+            <tbody>
+              {results.map((r) => (
+                <tr key={r.no} className="border-t border-white/10 text-white">
+                  <td className="py-2 font-semibold">{r.no} · {exam.stations.find((s) => s.no === r.no)?.judul}</td>
+                  <td className="font-mono tabular-nums">{mmss(r.dipakaiMs)}</td>
+                  <td className={r.selesaiDini ? 'text-emerald-300' : 'text-red-300'}>{r.selesaiDini ? 'Selesai' : 'Waktu habis'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </GameDialog>
       )}
     </>
   )
