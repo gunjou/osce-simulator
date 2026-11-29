@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { GameLogo } from './GameLogo'
-import { Mascot } from '../../../components/ui/Mascot'
 import { cn } from '../../../components/ui/cn'
 
 const TIPS = [
@@ -16,7 +15,7 @@ const MIN_MS = 4500 // tampil minimal ~1 tips terbaca, walau aset sudah siap leb
 const session = { startedAt: 0, tip: 0 }
 
 /**
- * Layar loading bermaskot. Dipakai dua tahap: saat chunk 3D diunduh (`progress` kosong = tak tentu)
+ * Layar loading. Dipakai dua tahap: saat chunk 3D diunduh (`progress` kosong = tak tentu)
  * dan saat aset dimuat (`progress` 0..100). `done` memudarkan lalu menyembunyikan layar, tapi tidak
  * sebelum MIN_MS sejak loading pertama tampil.
  * Sengaja tanpa import three.js agar ikut bundle utama.
@@ -51,12 +50,10 @@ export function LoadingScreen({ progress, done = false }: { progress?: number; d
         <p className="text-[11px] font-bold tracking-[0.35em] text-white/50 uppercase">by Syndrome UKAI</p>
       </div>
 
-      {/* maskot mengintip dari kanan bawah */}
-      <Mascot className="pointer-events-none absolute right-[max(1.5rem,env(safe-area-inset-right))] bottom-24 w-28 drop-shadow-xl md:w-36 short:bottom-20 short:w-20" />
 
       {/* panel bawah: tips + progres, seperti layar loading game */}
       <div className="pl-safe relative bg-linear-to-t from-ink/90 to-transparent px-6 pt-10 pb-6 short:pt-6 short:pb-4">
-        <p key={tip} className="max-w-2xl pr-32 text-sm text-white/80 motion-safe:animate-[fade-in_0.4s_ease-out] md:pr-44">
+        <p key={tip} className="max-w-2xl text-sm text-white/80 motion-safe:animate-[fade-in_0.4s_ease-out]">
           <span className="mr-2 rounded-sm bg-accent px-1.5 py-0.5 text-[10px] font-extrabold tracking-[0.2em] text-ink uppercase">Tips</span>{TIPS[tip]}
         </p>
         <div className="mt-4 flex items-end justify-between gap-4">
