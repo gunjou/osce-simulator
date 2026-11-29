@@ -1,14 +1,11 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
+import { createBrowserRouter, RouterProvider } from 'react-router'
 import './index.css'
 import { osceRoutes } from './features/osce/routes'
 
-// shortcut: "/" ke main menu OSCE karena belum ada halaman lain; hapus saat integrasi Syndrome UKAI.
-const router = createBrowserRouter([
-  { path: '/', element: <Navigate to="/osce" replace /> },
-  ...osceRoutes,
-])
+// OSCE Simulator berjalan sebagai service tersendiri (game di "/"); lihat DECISIONS §Integrasi.
+const router = createBrowserRouter(osceRoutes)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -83,7 +83,7 @@ Semua keputusan di bawah ini sudah disepakati. Perubahan terhadapnya harus dicat
 | Karakter | Karakter blocky low-poly (Kenney Blocky Characters, CC0): satu model, tampilan ditentukan tekstur atlas (skin) | Gratis, gaya mirip Roblox, kosmetik cukup gambar 2D tanpa modeling 3D, file sangat kecil |
 | Monetisasi | Coin dibeli dengan uang, hanya untuk item kosmetik | Pendapatan tambahan tanpa merusak keadilan penilaian |
 | Gaya visual | Low-poly | Ringan di HP kelas menengah, produksi aset cepat |
-| Integrasi | Route di app React yang ada (`/osce/...`), lazy load | Login dan role terpakai langsung, bundle 3D hanya dimuat saat dibuka |
+| Integrasi | **Service tersendiri** (game di `/`); Syndrome UKAI me-redirect `/osce` ke URL service ini. Login & role tetap akun Syndrome UKAI (SSO/token, dirancang F1) | User 2026-11-29: dikembangkan & dideploy terpisah dulu, dihubungkan belakangan |
 | Interaksi pasien | **Menu aksi terbuka** dulu (daftar panjang pertanyaan/aksi per kategori, tanpa urutan, termasuk aksi tak relevan/keliru; pasien hanya menjawab yang ditanya), **chat AI menyusul (Fase 5, tetap direncanakan)** | Seperti OSCE asli: yang dinilai inisiatif peserta, bukan memilih jawaban benar dari 2–3 opsi. Rubrik tetap sama karena berbasis tag, AI nanti memetakan pesan bebas ke tag yang sama |
 | Asesor | Figur asesor diam di tiap ruang station (tanpa interaksi); penilaian tetap otomatis dari event log | OSCE asli: asesor mengamati dengan checklist, tidak berbicara |
 | Peracikan | F0: menu aksi di meja racik (hitung, timbang, gerus, bagi, etiket — termasuk pilihan keliru). F1: pilih bahan + jumlah diketik, lalu isi etiket | User 2026-11-29: semua station bisa dimainkan & dinilai dulu memakai mesin yang sama; isian ketik menyusul |
@@ -166,7 +166,7 @@ Satu sesi meniru hari ujian: peserta mengerjakan setiap station secara berurutan
 **Alur satu sesi:**
 
 1. Peserta membuka paket ujian dari web Syndrome UKAI, lalu memilih mode Latihan atau Tryout.
-2. Main menu (`/osce`) tampil di atas scene gedung; karakter peserta berdiri di lorong sebagai pratinjau. Dari sini peserta membuka panel Karakter (ganti item, pengganti "Lemari"), Toko, dan Pengaturan (grafis, suara, kamera, FPS); Mulai = karakter dijatuhkan ke lantai lalu langsung bermain.
+2. Main menu (`/` service OSCE) tampil di atas scene gedung; karakter peserta berdiri di lorong sebagai pratinjau. Dari sini peserta membuka panel Karakter (ganti item, pengganti "Lemari"), Toko, dan Pengaturan (grafis, suara, kamera, FPS); Mulai = karakter dijatuhkan ke lantai lalu langsung bermain.
 3. Peserta berjalan ke pintu station 1. Panel soal muncul dengan timer baca (default 1 menit).
 4. Bel berbunyi, pintu terbuka, dan timer station berjalan (default 10 menit).
 5. Peserta mengerjakan tugas. Setiap aksi dicatat ke event log.
@@ -200,7 +200,7 @@ Game dibangun sebagai route di app React Syndrome UKAI dan memakai backend Flask
 ```mermaid
 flowchart LR
   subgraph FE["Web Syndrome UKAI (React)"]
-    R["Route /osce (lazy load)"]
+    R["Service OSCE: route / (lazy load)"]
     G["Game 3D: React Three Fiber + Rapier"]
     CH["Karakter blocky (skin tekstur) + kamera TPV"]
     H["HUD, dialog, form, toko: React + Tailwind"]

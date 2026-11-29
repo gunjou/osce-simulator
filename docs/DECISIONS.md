@@ -18,7 +18,7 @@ Keputusan produk/desain besar tetap di dokumen desain §Keputusan desain (ubah d
 - Logo game = SVG `ui/GameLogo.tsx` (lumpang & alu + kapsul = simbol farmasi, emblem Syndrome di badan lumpang + wordmark OSCE + pita SIMULATOR; perisai ditolak user: terkesan game polisi), warna dari token tema.
 - Kustomisasi = komposisi atlas di browser (kepala skin Kenney + badan jas apoteker, recolor kulit/hijab/celana) — tanpa file per kombinasi.
 - Loadout & pengaturan di localStorage (zustand `persist`) sampai API `char_loadout` (F1).
-- Main menu & pembuat karakter = overlay di atas scene game `/osce` (permintaan user): karakter 3D di lorong jadi pratinjau langsung; Mulai = karakter dijatuhkan 6 m ke lantai lalu langsung main. Halaman `/osce/karakter` dihapus.
+- Main menu & pembuat karakter = overlay di atas scene game (permintaan user): karakter 3D di lorong jadi pratinjau langsung; Mulai = karakter dijatuhkan 6 m ke lantai lalu langsung main. Halaman `/osce/karakter` dihapus.
 - Skala: karakter 1,6 m (bahu ±0,64 m) → pintu ≥2 m, lorong ≥6 m, ruang station 8×8 m — ukuran nyata terasa sempit untuk blocky + TPV.
 - Animasi dipilih dari kecepatan nyata setelah tabrakan (`gaitFor`), laju klip = kecepatan / kecepatan klip — kaki tidak meluncur, menabrak = berdiri.
 
@@ -50,6 +50,7 @@ Keputusan produk/desain besar tetap di dokumen desain §Keputusan desain (ubah d
 - Logika ujian di store Zustand vanilla (`examStore`) murni; efek samping (bel, kamera) lewat `subscribe` di `examEffects.ts`.
 - Isi soal F0 = data lokal contoh (`data/demoExam.ts`), belum divalidasi mentor/apoteker.
 - Scoring F0 (nanti) di frontend sementara; tulis sebagai fungsi murni agar mudah dipindah ke server F1.
+- Service tersendiri dulu (user 2026-11-29): game di `/` (`/play` alias), `/osce/*` lama di-redirect (query ikut). Integrasi nanti = Syndrome UKAI me-redirect `/osce` ke URL service ini (login lewat SSO/token, dirancang saat F1). Folder `features/osce` dipertahankan agar mudah dipindah lagi.
 - Paket 10 station (user 2026-11-29, Blueprint UKAI-OSCE 2017): 1–3 Pembuatan (placeholder, template Industri tetap F4), 4–5 Distribusi, 6 Istirahat (di tengah sirkuit; OSCE asli berotasi, tak ada urutan baku), 7–10 Pelayanan. Waktu tetap 10 menit/station (blueprint: 8 menit efektif) — pilihan user.
 - Semua template memakai mesin menu aksi yang sama (user 2026-11-29): Konseling dengan `pasien`, Racik/Distribusi/Pembuatan dengan `meja` (titik [E] di meja kerja, `BENCH_LOCAL`). Respons aksi netral (tanpa "benar/salah") agar tidak membocorkan kunci. Isian ketik Racik/Distribusi ditunda ke F1. Rincian: desain §Mekanik station.
 - Item rubrik `forbidden` hanya bernilai bila ada item lain yang mendapat skor >0 (user 2026-11-29): station tanpa aksi / hanya aksi penutup = skor 0 dan gagal kritis. Sebelumnya "tidak berbuat salah" memberi skor ±27 walau tidak mengerjakan apa pun.

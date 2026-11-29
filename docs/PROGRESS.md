@@ -15,7 +15,7 @@
 - Setengah jadi: tombol Tas; jeda Esc; isian ketik Racik/Distribusi (F1); semua station soal berrubrik.
 - Langkah persis berikutnya: tanya user ⚑ push GitHub (Antrian 1), lalu furnitur. Isi kasus, rubrik, ambang GR (<50/65/80) & stempel Kompeten (≥65, tanpa gagal kritis) masih tebakan → ⚑ mentor.
 - Cek cepat: `npm run build && npm run lint && for f in state/dialog state/scoring state/shop ui/arrowNav engine/rig engine/interaction state/examStore world/layout character/skinPixels; do node src/features/osce/$f.check.ts; done`
-- Coba cepat: `npm run dev` → `/osce?cepat`; dev: `window.__osce.exam` / `.dialog` (`.getState().start(scenario)`, `.ask(id)`). Uji HP di desktop: DEVELOPMENT §Jebakan.
+- Coba cepat: `npm run dev` → `/?cepat`; dev: `window.__osce.exam` / `.dialog` (`.getState().start(scenario)`, `.ask(id)`). Uji HP di desktop: DEVELOPMENT §Jebakan.
 
 ## Roadmap
 1. [ ] F0 Prototipe — gate: 1 kasus konseling main sampai skor, PC & HP
