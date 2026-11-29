@@ -50,7 +50,7 @@
 - 2026-11-29 Layar penuh di HP/tablet: sentuhan pertama → fullscreen + kunci landscape (Android), tombol "Layar penuh" bila keluar (`ui/Fullscreen.tsx`); meta standalone untuk iPhone (Home Screen)
 - 2026-11-29 Tema Syndrome dari landing: token warna, Plus Jakarta Sans, lucide-react, logo/favicon/manifest; HUD, panel soal (etiket), ringkasan (stempel), overlay portrait, dunia 3D (`world/palette.ts`)
 - 2026-11-29 Realisme: tekstur prosedural canvas (`world/textures.ts`) — ubin lantai 60 cm + nat, dinding dua warna (plint, panel bawah, list kuning); plafon + lampu panel; hemisphere light + bayangan 2048 meliputi gedung
-- 2026-11-29 Layar loading bermaskot (`ui/LoadingScreen.tsx`, `components/ui/Mascot.tsx` port dari landing): tahap unduh chunk 3D (Suspense) → tahap aset (`useProgress`) → pudar saat karakter tampil (`engine/ready.ts`); tips bergilir
+- 2026-11-29 Layar loading bermaskot (`ui/LoadingScreen.tsx`, `components/ui/Mascot.tsx` port dari landing): tahap unduh chunk 3D (Suspense) → tahap aset (`useProgress`) → pudar saat karakter tampil (`engine/ready.ts`); tips bergilir; tampil minimal 4,5 s (`MIN_MS`) agar 1 tips terbaca
 
 ## Keputusan
 - Tekstur dunia dibuat prosedural (canvas) — tanpa aset gambar/unduhan, file tetap kecil, warna ikut palet merek. Tekstur dinding dipetakan ke tinggi, jadi semua dinding penuh harus setinggi `WALL_H`.

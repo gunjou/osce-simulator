@@ -109,3 +109,4 @@
   [class*="mascot-"], .loading-bar { animation: none; }
   .mascot-page { opacity: 0; }
 }
+@keyframes fade-in { from { opacity: 0; transform: translateY(4px); } }
