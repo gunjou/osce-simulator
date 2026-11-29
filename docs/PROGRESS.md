@@ -9,8 +9,8 @@
 -->
 
 ## Sekarang
-- Status: F0 berjalan. Karakter blocky Kenney (CC0, mirip Roblox) dengan skin jas apoteker + animasi idle/walk/sprint; dicek di Chrome.
-- Setengah jadi: tombol Interaksi & Tas HP (menunggu sistem interaksi). Baru 1 skin apoteker (pria); varian wanita/hijab belum.
+- Status: F0 berjalan. Karakter Kenney Blocky dengan 3 skin apoteker (pria, wanita, hijab), pilih via `?skin=`; dokumen desain rev. 3 sudah mengikuti model skin tekstur.
+- Setengah jadi: tombol Interaksi & Tas HP (menunggu sistem interaksi).
 - Langkah persis berikutnya: lorong low-poly + 3 pintu + ruang Konseling ≥5×5 m.
 - Cek cepat kondisi: `npm run build && npm run lint && node src/features/osce/engine/rig.check.ts`
 
@@ -25,7 +25,7 @@
 ## Todo (fase berjalan: 0 — Prototipe)
 - [x] Setup R3F + Rapier + Zustand + Tailwind (project Vite)
 - [x] Feature folder `osce` + lazy route `/osce/play`
-- [x] Karakter dasar + skin jas apoteker + animasi idle/jalan/lari (Kenney Blocky)
+- [x] Karakter blocky + skin jas apoteker (pria, wanita, hijab) + animasi idle/jalan/lari (Kenney Blocky)
 - [x] Character controller third-person + kamera follow dengan collision dinding
 - [x] Kontrol PC & HP (joystick + touch kamera), overlay landscape
 - [ ] Lorong low-poly + 3 pintu + 1 ruang Konseling (≥5×5 m)
@@ -39,6 +39,7 @@
 - 2026-11-29 PlayerController (Rapier KinematicCharacterController) + ThirdPersonCamera (raycast spring arm) + `engine/rig.ts` (matematika murni, dicek `rig.check.ts`)
 - 2026-11-29 Kontrol HP: joystick nipplejs kiri (dorong penuh = lari), geser kanan = kamera, overlay portrait (Tailwind `portrait:`)
 - 2026-11-29 Karakter Kenney Blocky (CC0): `character/CharacterModel.tsx`, skin = tekstur atlas; `texture-apoteker.png` hasil recolor skin q (`tools/labcoat.mjs`)
+- 2026-11-29 Skin `apoteker-wanita` & `apoteker-hijab` (`tools/skins-wanita.mjs`); dokumen desain rev. 3; aset Quaternius dibersihkan
 
 ## Keputusan
 - Karakter: Kenney Blocky Characters 2.0 (CC0, gaya Roblox) menggantikan Quaternius — user minta blocky gratis. 1 model rigid + 27 animasi; kosmetik = tekstur atlas 1024 px, bukan mesh per item.

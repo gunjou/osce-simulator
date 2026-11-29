@@ -1,6 +1,6 @@
 # OSCE Apoteker 3D Simulator — Dokumen Proyek
 
-Versi: 29 November 2026 (rev. 2: third-person + karakter custom + coin kosmetik)
+Versi: 29 November 2026 (rev. 3: karakter blocky berbasis skin tekstur)
 
 ## Ringkasan proyek
 
@@ -27,7 +27,7 @@ MVP mencakup 3 template station (Konseling, Racik, Distribusi), kamera third-per
 
 - Gedung ujian 3D low-poly: lobby, lorong, 9 pintu station + 1 rest station
 - Kontrol third-person untuk PC (keyboard + mouse) dan HP (joystick virtual, landscape)
-- Karakter peserta yang bisa dikustomisasi dengan item dasar gratis (gender/bentuk tubuh, warna kulit, rambut, jas apoteker, celana, sepatu)
+- Karakter blocky low-poly (gaya mirip Roblox) yang bisa dikustomisasi dengan skin dasar gratis (wajah/warna kulit, rambut atau hijab, jas apoteker, celana, sepatu)
 - Alur sesi: baca soal di pintu → kerjakan dengan timer → bel → station berikutnya → hasil
 - Template **Konseling**: NPC pasien + dialog pilihan (dialog tree) + menyerahkan obat
 - Template **Racik**: skrining resep, memilih bahan dan jumlah dari rak, mengisi etiket dengan diketik
@@ -80,7 +80,7 @@ Semua keputusan di bawah ini sudah disepakati. Perubahan terhadapnya harus dicat
 | --- | --- | --- |
 | Platform | Web, untuk PC dan HP, orientasi landscape | Satu codebase, akses langsung dari web Syndrome UKAI |
 | Sudut pandang | **Third-person**, kamera di belakang bahu, bebas bergerak | Karakter custom peserta terlihat sepanjang permainan |
-| Karakter | Karakter modular low-poly: bagian tubuh, rambut, dan outfit adalah mesh terpisah yang bisa ditukar | Satu rig + satu set animasi untuk semua kombinasi item |
+| Karakter | Karakter blocky low-poly (Kenney Blocky Characters, CC0): satu model, tampilan ditentukan tekstur atlas (skin) | Gratis, gaya mirip Roblox, kosmetik cukup gambar 2D tanpa modeling 3D, file sangat kecil |
 | Monetisasi | Coin dibeli dengan uang, hanya untuk item kosmetik | Pendapatan tambahan tanpa merusak keadilan penilaian |
 | Gaya visual | Low-poly | Ringan di HP kelas menengah, produksi aset cepat |
 | Integrasi | Route di app React yang ada (`/osce/...`), lazy load | Login dan role terpakai langsung, bundle 3D hanya dimuat saat dibuka |
@@ -112,8 +112,8 @@ Setiap peserta punya satu karakter yang dipakai di semua sesi. Item dasar gratis
 
 | Slot | Gratis (MVP) | Premium (Fase 3) |
 | --- | --- | --- |
-| Tubuh | 2 bentuk tubuh, 6 warna kulit | Tidak dijual (identitas dasar selalu gratis) |
-| Wajah | Beberapa preset wajah | Ekspresi atau preset tambahan |
+| Tubuh & wajah | Satu bentuk tubuh blocky; beberapa preset wajah dan 6 warna kulit | Tidak dijual (identitas dasar selalu gratis) |
+| Ekspresi | Ekspresi standar | Ekspresi tambahan |
 | Rambut / hijab | Beberapa gaya + warna dasar | Gaya dan warna eksklusif |
 | Atasan | Jas apoteker putih standar | Jas dengan warna, bordir, atau desain khusus |
 | Bawahan & sepatu | Pilihan dasar | Desain khusus |
@@ -130,9 +130,11 @@ Setiap peserta punya satu karakter yang dipakai di semua sesi. Item dasar gratis
 
 **Teknis karakter:**
 
-- Satu base rig humanoid (dibuat di Blender, atau base mesh low-poly). Setiap item adalah mesh `.glb` terpisah yang di-skin ke rig yang sama.
-- Animasi (idle, jalan, lari, bicara, mengambil, mengetik) dari Mixamo, di-retarget ke rig tersebut.
-- Warna memakai material/palette, bukan tekstur baru, supaya variasi murah dan file kecil.
+- Model: Kenney Blocky Characters 2.0 (CC0). Satu `.glb` berisi 6 bagian rigid (kepala, badan, 2 lengan, 2 kaki) dan 27 animasi bawaan (idle, walk, sprint, pick-up, interact, emote-yes/no, sit, dll.). Tidak memakai skeleton/skinning.
+- Tampilan = tekstur atlas PNG 1024 px berlabel Head/Torso/Arm/Leg (mirip skin Roblox/Minecraft). Slot kepala, atasan, lengan, dan bawahan adalah area pada atlas, sehingga loadout digabung menjadi satu tekstur saat dimuat.
+- Item kosmetik dibuat dengan melukis atau me-recolor atlas 2D (skrip di `tools/`), tanpa Blender. Contoh: jas apoteker, versi wanita, dan hijab diturunkan dari skin bawaan.
+- Aksesori yang menonjol keluar (kacamata, topi, stetoskop) berupa mesh kecil yang ditempel ke node bagian tubuh (mis. `head`), karena bagiannya rigid.
+- Batasan: bentuk tubuh hanya satu; variasi bentuk (rambut panjang 3D, rok) tidak bisa lewat tekstur saja.
 - Loadout peserta disimpan di server dan dimuat saat game dibuka. Item yang dipakai divalidasi server (harus dimiliki).
 
 ## Gameplay dan alur sesi
@@ -178,7 +180,7 @@ flowchart LR
   subgraph FE["Web Syndrome UKAI (React)"]
     R["Route /osce (lazy load)"]
     G["Game 3D: React Three Fiber + Rapier"]
-    CH["Karakter modular + kamera TPV"]
+    CH["Karakter blocky (skin tekstur) + kamera TPV"]
     H["HUD, dialog, form, toko: React + Tailwind"]
     S["State Zustand + event logger"]
     C["CMS kasus + katalog item (mentor, admin)"]
@@ -203,11 +205,11 @@ Game mengambil kasus dari API, mengirim event selama bermain, lalu scoring engin
 | Render 3D | Three.js via React Three Fiber, @react-three/drei | Versi R3F menyesuaikan versi React app |
 | Fisika & collision | @react-three/rapier | Character controller, dinding, collision kamera, raycast interaksi |
 | Kamera TPV | Kamera follow custom (spring arm + raycast ke dinding) | Tersedia juga helper `CameraControls` di drei |
-| Karakter | Base rig humanoid + item mesh terpisah (.glb), animasi Mixamo, `AnimationMixer` | Semua item berbagi satu skeleton |
+| Karakter | Kenney Blocky (.glb rigid + animasi bawaan), skin = tekstur atlas, `AnimationMixer` | Semua skin berbagi satu model dan animasi |
 | State game | Zustand | Timer, station aktif, inventori, isian, loadout |
 | UI overlay | React + Tailwind | HUD, panel soal, dialog, form etiket/SP, lemari, toko |
 | Kontrol HP | Joystick virtual (mis. nipplejs) + touch untuk kamera | Hanya aktif di perangkat sentuh |
-| Aset | Blender, Kenney/Quaternius (low-poly), Mixamo untuk animasi | Kompresi Draco/Meshopt, format .glb |
+| Aset | Kenney (low-poly, CC0), skin dibuat dengan skrip recolor/lukis 2D | Format .glb + PNG atlas; kompresi Meshopt bila perlu |
 | Audio | Howler.js atau Web Audio | Bel, langkah kaki, suara ambient |
 | Backend | Flask (blueprint `osce` dan `shop`), SQLAlchemy | Memperluas backend Syndrome UKAI |
 | Pembayaran | Payment gateway lokal (mis. Midtrans atau Xendit): QRIS, e-wallet, VA | Coin baru ditambahkan setelah webhook pembayaran sukses diverifikasi |
@@ -326,7 +328,7 @@ Tidak termasuk MVP: replay 3D, penilaian manual, dan komentar mentor.
 
 ## Roadmap
 
-MVP (Fase 0–2) diperkirakan selesai dalam 10–14 minggu dengan 1 developer. Kamera third-person dan karakter modular menambah sekitar 1 minggu dibanding rencana awal. Toko coin (Fase 3) rilis tepat setelah MVP.
+MVP (Fase 0–2) diperkirakan selesai dalam 10–14 minggu dengan 1 developer. Kamera third-person dan karakter custom menambah sekitar 1 minggu dibanding rencana awal. Toko coin (Fase 3) rilis tepat setelah MVP.
 
 ```mermaid
 flowchart LR
@@ -344,7 +346,7 @@ Setiap fase ditutup dengan demo ke pemilik produk. Fase berikutnya dimulai hanya
 ### Fase 0: Prototipe (3–4 minggu)
 
 - [ ] Setup feature folder `osce`, R3F + Rapier + Zustand, lazy route `/osce/play`
-- [ ] Base character rig + 1 set item dasar + animasi idle/jalan/lari (Mixamo)
+- [x] Karakter blocky + skin jas apoteker (pria, wanita, hijab) + animasi idle/jalan/lari
 - [ ] Character controller third-person + kamera follow dengan collision dinding
 - [ ] Kontrol PC dan HP (joystick + touch kamera), overlay landscape
 - [ ] Lorong low-poly + 3 pintu + 1 ruang Konseling (ukuran ruang disesuaikan untuk kamera TPV)
@@ -359,7 +361,7 @@ Setiap fase ditutup dengan demo ke pemilik produk. Fase berikutnya dimulai hanya
 - [ ] Template Racik: rak obat, skrining resep, pilih bahan + jumlah, form etiket
 - [ ] Template Distribusi: form SP narkotika/psikotropika/prekursor, kartu stok
 - [ ] Gedung lengkap: lobby, 9 station + rest station, navigasi antar-station
-- [ ] Karakter modular: semua slot gratis, Lemari di lobby, simpan loadout ke server
+- [ ] Karakter custom: semua skin/slot gratis, Lemari di lobby, simpan loadout ke server
 - [ ] Mode Latihan dan Tryout
 - [ ] Backend Flask modul `osce`: tabel, API kasus, API attempt + event, scoring engine di server
 - [ ] Integrasi login dan akses paket Syndrome UKAI
@@ -405,7 +407,7 @@ Risiko terbesar ada di performa HP, validitas konten kasus, dan kepercayaan pese
 
 | Risiko | Dampak | Mitigasi |
 | --- | --- | --- |
-| Performa lambat di HP kelas bawah | Peserta berhenti main | Low-poly, karakter satu skeleton, aset Draco/Meshopt, preset grafis otomatis, target 30 fps di HP menengah |
+| Performa lambat di HP kelas bawah | Peserta berhenti main | Low-poly, karakter satu model + skin tekstur, aset Meshopt, preset grafis otomatis, target 30 fps di HP menengah |
 | Kamera TPV menembus dinding atau sulit dikontrol di ruang sempit | Pengalaman buruk | Collision kamera, kamera tetap saat interaksi, ruang station dibuat lega |
 | Konten kasus tidak valid secara farmasi | Kredibilitas produk turun | Alur review mentor → admin sebelum publish |
 | Peserta menganggap game "pay-to-win" | Reputasi produk turun | Aturan tetap: coin hanya untuk kosmetik, ditulis jelas di toko dan S&K |

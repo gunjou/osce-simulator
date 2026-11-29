@@ -41,6 +41,8 @@ function Level() {
 export default function OscePlay() {
   const player = useRef<RapierRigidBody>(null)
   const [touch] = useState(isTouchDevice)
+  // shortcut: skin dari ?skin= (apoteker | apoteker-wanita | apoteker-hijab | a..r) sampai Lemari + loadout server ada
+  const skin = new URLSearchParams(location.search).get('skin') ?? 'apoteker'
   return (
     <div className="relative h-full bg-slate-900">
       <KeyboardControls map={keyMap}>
@@ -49,7 +51,7 @@ export default function OscePlay() {
           <directionalLight position={[5, 10, 4]} intensity={1.2} castShadow />
           <Physics>
             <Level />
-            <PlayerController bodyRef={player} start={[0, 1, 8]} />
+            <PlayerController bodyRef={player} skin={skin} start={[0, 1, 8]} />
             <ThirdPersonCamera target={player} />
           </Physics>
         </Canvas>
