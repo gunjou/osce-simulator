@@ -1,5 +1,5 @@
 import { Group, SidePanel } from '../ui/SidePanel'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Check, Coins, Lock, RotateCcw } from 'lucide-react'
 import { CATALOG, itemId, owns, type Slot } from '../state/shop'
 import { shopApi, useWallet } from '../state/shopApi'
@@ -33,11 +33,13 @@ export function CharacterCreator({ onDone }: { onDone: () => void }) {
   const wallet = useWallet((w) => w)
   const [want, setWant] = useState<{ slot: Slot; ref: string } | null>(null) // item terkunci yang dipilih: tawarkan beli
   const [err, setErr] = useState('')
+  useEffect(() => () => loadoutStore.getState().setPreview(null), []) // keluar: lepas item coba
   const wantItem = want && CATALOG.find((i) => i.id === itemId(want.slot, want.ref))
   // terkunci: tawarkan beli; dimiliki: pakai
   const pick = (slot: Slot, ref: string, apply: () => void) => {
     setErr('')
-    if (owns(wallet, slot, ref)) { setWant(null); apply() } else setWant({ slot, ref })
+    const ps = loadoutStore.getState().setPreview
+    if (owns(wallet, slot, ref)) { setWant(null); ps(null); apply() } else { setWant({ slot, ref }); ps(slot === 'face' ? { face: ref, skin: FACES.find((f) => f.id === ref)?.kulit ?? l.skin } : { outfit: ref }) }
   }
   const lockBadge = (slot: Slot, ref: string) => !owns(wallet, slot, ref) && (
     <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-center gap-0.5 rounded-b-md bg-ink/75 py-0.5 text-[9px] font-extrabold text-accent">
@@ -50,6 +52,7 @@ export function CharacterCreator({ onDone }: { onDone: () => void }) {
     if (e) return setErr(e)
     set(want.slot === 'face' ? { face: want.ref, skin: FACES.find((f) => f.id === want.ref)?.kulit ?? l.skin } : { outfit: want.ref })
     setWant(null)
+    loadoutStore.getState().setPreview(null)
   }
 
   return (
@@ -62,7 +65,7 @@ export function CharacterCreator({ onDone }: { onDone: () => void }) {
             {err && <p className="text-xs font-semibold text-brand">{err}</p>}
             <div className="mt-1.5 flex gap-2">
               <Button size="sm" className="flex-1" onClick={buyWant} disabled={wallet.saldo < wantItem.harga}>Beli & pakai</Button>
-              <Button size="sm" variant="secondary" onClick={() => setWant(null)}>Batal</Button>
+              <Button size="sm" variant="secondary" onClick={() => { setWant(null); loadoutStore.getState().setPreview(null) }}>Batal</Button>
             </div>
           </div>
         )}

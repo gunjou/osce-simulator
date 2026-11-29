@@ -11,7 +11,7 @@
 ## Sekarang
 - Status: **F0 9/9 Todo** — gate F0 (1 kasus konseling main sampai skor) tercapai di browser. Konseling = menu aksi terbuka (22 aksi, 5 kategori, termasuk pengecoh) + pasien NPC + asesor diam di tiap ruang; event log `dialog_choice` → `state/scoring.ts` → skor, GR, gagal kritis, rincian per aspek di layar akhir = `ui/ReportSheet.tsx` (lembar hasil bergaya dokumen game, kop logo Syndrome UKAI, stempel Kompeten/Perlu latihan; permintaan user, tidak perlu format resmi).
 - Tambahan user: lembar hasil bergaya dokumen game (`ui/ReportSheet.tsx`); FPV/TPV (V / tombol HUD) + lompat (Spasi / tombol Lompat di HP); pilihan C/V/H di game tersimpan di localStorage (`osce-settings`) dan juga ada di Pengaturan.
-- F3 UI prototipe (user 2026-11-29): skin terkunci (gembok + harga) di Karakter, menu Toko (`routes/ShopPanel.tsx`), saldo coin (`ui/CoinBadge.tsx`), top-up demo. Logika murni `state/shop.ts`, API tiruan `state/shopApi.ts` (localStorage `osce-shop-demo`, saldo awal 500) — ganti ke Flask `shop` di F3.
+- F3 UI prototipe (user 2026-11-29): skin terkunci (gembok + harga) di Karakter, menu Toko (`routes/ShopPanel.tsx`), saldo coin (`ui/CoinBadge.tsx`), top-up demo, tombol Coba (👁) memakaikan item terkunci di karakter 3D tanpa menyimpan (`loadoutStore.preview`, tidak dipersist; juga saat tile terkunci diklik di Karakter). Logika murni `state/shop.ts`, API tiruan `state/shopApi.ts` (localStorage `osce-shop-demo`, saldo awal 500) — ganti ke Flask `shop` di F3.
 - Keputusan baru: menu aksi menggantikan dialog tree; chat AI tetap F5 (DECISIONS §Ujian, desain §Keputusan & §Model data).
 - Setengah jadi: tombol Tas; jeda Esc; konter & rak polos; meja Racik/Distribusi belum ada (station 2–3 tanpa rubrik → skor "–").
 - Langkah berikutnya: tanya user ⚑ push ke GitHub, lalu furnitur / validasi isi kasus & rubrik dengan mentor apoteker (isi kasus demam anak dan ambang global rating <50/65/80 + stempel Kompeten (rata-rata ≥65 & tanpa gagal kritis) masih tebakan).
@@ -47,7 +47,7 @@
 ## Belum diverifikasi
 - Layout HP hanya dicek dengan jendela 844×327 di desktop (tanpa sentuhan): tombol Layar penuh, joystick, notch, dan fullscreen perlu dicoba di HP nyata.
 - Tombol Lompat & FPV di HP nyata belum dicoba.
-- Toko/gembok di HP landscape kecil belum dilihat; kartu Toko belum punya pratinjau karakter sebelum beli.
+- Toko/gembok di HP landscape kecil belum dilihat.
 - Posisi asesor (sudut belakang kanan tiap ruang) dan tab kategori menu aksi di HP belum dilihat langsung; skor hanya dicoba lewat `window.__osce`, belum dimainkan dengan berjalan + [E].
 - Kursi di dalam ruang station belum dilihat langsung; posisi kursi ruang 2–3 sementara sampai furnitur Racik/Distribusi dibuat.
 - Tampilan prompt [E], ringkasan, dialog keluar; sensitivitas kamera & volume bel (nilai baru) belum dicek langsung.

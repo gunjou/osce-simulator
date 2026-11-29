@@ -29,8 +29,14 @@ export const PANTS = [
 export type Loadout = { face: string; skin: string; hijab: string | null; pants: string | null; outfit?: string } // outfit kosong = apoteker (data lama)
 export const DEFAULT_LOADOUT: Loadout = { face: 'q', skin: '#8d5641', hijab: null, pants: null, outfit: 'apoteker' }
 
-export const loadoutStore = createStore<{ loadout: Loadout; set: (p: Partial<Loadout>) => void }>()(
-  persist((set) => ({ loadout: DEFAULT_LOADOUT, set: (p) => set((s) => ({ loadout: { ...s.loadout, ...p } })) }),
-    { name: 'osce-loadout', version: 1 }),
+// preview = coba item terkunci di karakter 3D tanpa menyimpan (Toko/Karakter); tidak dipersist
+export const loadoutStore = createStore<{ loadout: Loadout; preview: Partial<Loadout> | null; set: (p: Partial<Loadout>) => void; setPreview: (p: Partial<Loadout> | null) => void }>()(
+  persist((set) => ({ loadout: DEFAULT_LOADOUT, preview: null, set: (p) => set((s) => ({ loadout: { ...s.loadout, ...p } })), setPreview: (preview) => set({ preview }) }),
+    { name: 'osce-loadout', version: 1, partialize: (s) => ({ loadout: s.loadout }) }),
 )
 export const useLoadout = () => useStore(loadoutStore, (s) => s.loadout)
+/** Loadout yang ditampilkan di scene: tersimpan + item yang sedang dicoba. */
+export const useShownLoadout = () => {
+  const l = useLoadout(), p = useStore(loadoutStore, (s) => s.preview)
+  return p ? { ...l, ...p } : l
+}

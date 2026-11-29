@@ -22,7 +22,7 @@ import { MainMenu } from './MainMenu'
 import { CharacterCreator } from './CharacterCreator'
 import { ShopPanel } from './ShopPanel'
 import { SettingsPanel } from '../ui/SettingsPanel'
-import { useLoadout } from '../character/loadout'
+import { useShownLoadout } from '../character/loadout'
 import { useSkinUrl } from '../character/composeSkin'
 import { settingsStore, useSettings } from '../state/settings'
 import { examStore, useExam } from '../state/examStore'
@@ -41,7 +41,7 @@ export default function OscePlay() {
   const player = useRef<RapierRigidBody>(null)
   const [touch] = useState(isTouchDevice)
   const [mode, setMode] = useState<'menu' | 'karakter' | 'toko' | 'pengaturan' | 'play'>('menu')
-  const skinUrl = useSkinUrl(useLoadout())
+  const skinUrl = useSkinUrl(useShownLoadout())
   const { grafis, tampilFps } = useSettings()
   const high = grafis === 'tinggi'
   const inExam = useExam((s) => s.phase === 'reading' || s.phase === 'active')
