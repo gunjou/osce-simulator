@@ -9,7 +9,7 @@ export function useArrowNav(root: RefObject<HTMLElement | null>, onBack?: () => 
     const el = root.current
     if (!active || !el) return
     const btns = () => [...el.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')]
-    if (!el.contains(document.activeElement)) (el.querySelector<HTMLButtonElement>('button[aria-pressed="true"]') ?? btns()[0])?.focus()
+    if (!el.contains(document.activeElement)) (el.querySelector<HTMLButtonElement>('button[aria-pressed="true"], button[data-autofocus]') ?? btns()[0])?.focus()
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && onBack) { e.preventDefault(); onBack(); return }
       const dir = KEYS[e.key]
