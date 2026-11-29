@@ -24,7 +24,7 @@ src/features/osce/
   engine/                         PlayerController (KCC Rapier), ThirdPersonCamera, controls (keymap, touchInput),
                                   rig.ts (kamera/gerak/gait murni, camState) + rig.check.ts,
                                   interaction.ts (+check) + Interactable.tsx, prompt.ts, bell.ts, ready.ts
-  character/                      CharacterModel (glb Kenney + tekstur), CharacterPreview (menu/karakter),
+  character/                      CharacterModel (glb Kenney + tekstur), composeSkin/loadout (wajah & pakaian),
                                   loadout.ts (pilihan + store persist), composeSkin.ts (rakit atlas), skinPixels.ts (+check)
   world/                          layout.ts (data gedung, wallX) + check, Building, Door, textures.ts, palette.ts
   state/                          examStore.ts (+check), examEffects.ts (bel/kamera), settings.ts (persist)

@@ -43,14 +43,13 @@
 - [ ] Event log + scoring rubrik di frontend (sementara) + layar hasil skor
 
 ## Antrian (urut prioritas; konfirmasi user bila ditandai ⚑)
-1. NPC pasien + dialog (Todo) — sekaligus rapikan konter & rak Konseling.
+1. Rapikan konter & rak Konseling; NPC pasien dicabut sementara (pulihkan `world/Patient.tsx` dari 3c09451 bila dibutuhkan).
 2. Event log + scoring rubrik + layar hasil (Todo) — fungsi murni + check; aturan desain §Model data (`count_tags`, `has_event`, ...).
-3. ⚑ Hapus file tak terpakai: `public/models/blocky/Textures/texture-apoteker-{wanita,hijab}.png`, `tools/skins-wanita.mjs` (digantikan `composeSkin`).
-4. ⚑ Hubungkan remote GitHub + push (repo baru lokal).
-5. Jeda (Esc) + tombol Tas/inventori (desain §Kontrol).
-6. Uji di perangkat nyata: joystick, tombol Interaksi, fullscreen/landscape, overlay portrait, fps HP menengah (target ≥30, grafis Rendah), suara bel.
-7. Optimasi bundle: chunk 3D ±0,9–1,1 MB gzip (peringatan Vite >500 kB).
-8. F1 (setelah gate F0): lihat desain §Fase 1; loadout & pengaturan pindah ke server.
+3. ⚑ Hubungkan remote GitHub + push (repo baru lokal).
+4. Jeda (Esc) + tombol Tas/inventori (desain §Kontrol).
+5. Uji di perangkat nyata: joystick, tombol Interaksi, fullscreen/landscape, overlay portrait, fps HP menengah (target ≥30, grafis Rendah), suara bel.
+6. Optimasi bundle: chunk 3D ±0,9–1,1 MB gzip (peringatan Vite >500 kB).
+7. F1 (setelah gate F0): lihat desain §Fase 1; loadout & pengaturan pindah ke server.
 
 ## Belum diverifikasi
 - Dialog pasien di HP (tombol pilihan tanpa angka, panel bawah) belum dicoba di perangkat nyata. Uji cepat dev: start station lalu teleport pemain ke pasien via `window.__osce.world` (lihat log).
