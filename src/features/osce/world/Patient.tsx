@@ -39,7 +39,7 @@ export function Assessor({ x, z, rot }: { x: number; z: number; rot: number }) {
     <RigidBody type="fixed" colliders={false} position={[x, 0.8, z]}>
       <CapsuleCollider args={[0.5, 0.3]} />
       <group position={[0, -0.8, 0]} rotation-y={rot}>
-        <Suspense fallback={null}><CharacterModel textureUrl={tex('j')} gait={gait} ready={false} /></Suspense>
+        <Suspense fallback={null}><CharacterModel textureUrl={tex('i')} gait={gait} ready={false} /></Suspense>
       </group>
     </RigidBody>
   )
