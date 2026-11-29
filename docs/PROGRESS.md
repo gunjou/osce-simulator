@@ -9,17 +9,15 @@
 -->
 
 ## Sekarang
-- Status: **F0 9/9 Todo**; gate F0 tercapai di PC (konseling → skor), HP baru dicek di iframe 844×390 + sentuh tiruan. Ditambah atas permintaan user: FPV/TPV + lompat, pengaturan persist, lembar hasil bergaya dokumen, UI toko/coin prototipe (API tiruan). Rincian & file: `docs/log/2026-11.md` §29.
-- Baru: paket 10 station (3 Pembuatan placeholder, 2 Distribusi, Istirahat, 4 Pelayanan) + hitung mundur jeda pindah station 60 s — DECISIONS §Ujian.
-- Mekanik semua station = menu aksi (pasien / meja kerja), 9 kasus berrubrik — desain §Mekanik station.
-- Setengah jadi: tombol Tas; jeda Esc; isian ketik Racik/Distribusi (F1); semua station soal berrubrik.
-- Langkah persis berikutnya: tanya user ⚑ push GitHub (Antrian 1), lalu furnitur. Isi kasus, rubrik, ambang GR (<50/65/80) & stempel Kompeten (≥65, tanpa gagal kritis) masih tebakan → ⚑ mentor.
+- Status: F0 9/9 Todo + tambahan user sesi 30: **service tersendiri** (game di `/`, `/osce/*` → redirect), paket **10 station** blueprint UKAI-OSCE (gedung 2 baris, 1 berhadapan 10, jeda pindah 60 s), **semua station soal bisa dimainkan & dinilai** via menu aksi (pasien / meja kerja), furnitur per template, skor 0 bila tak dikerjakan. Rincian: `docs/log/2026-11.md` §30; mekanik: desain §Mekanik station.
+- Setengah jadi: tombol Tas; jeda Esc; isian ketik Racik/Distribusi (F1); login/SSO service terpisah (F1).
+- Langkah persis berikutnya: tanya user ⚑ push GitHub (Antrian 1). Semua kasus, rubrik, respons aksi (masih ada yang berbau umpan balik), ambang GR (<50/65/80) & Kompeten (≥65) = draf → ⚑ mentor.
 - Cek cepat: `npm run build && npm run lint && for f in state/dialog state/scoring state/shop ui/arrowNav engine/rig engine/interaction state/examStore world/layout character/skinPixels; do node src/features/osce/$f.check.ts; done`
 - Coba cepat: `npm run dev` → `/?cepat`; dev: `window.__osce.exam` / `.dialog` (`.getState().start(scenario)`, `.ask(id)`). Uji HP di desktop: DEVELOPMENT §Jebakan.
 
 ## Roadmap
 1. [ ] F0 Prototipe — gate: 1 kasus konseling main sampai skor, PC & HP
-2. [ ] F1 Game MVP — Racik, Distribusi, gedung 9+1 station, Latihan/Tryout, backend `osce`, scoring server, loadout server
+2. [ ] F1 Game MVP — isian ketik Racik/Distribusi (menu aksi & gedung 9+1 sudah ada sejak F0), Latihan/Tryout, SSO service, backend `osce`, scoring server, loadout server
 3. [ ] F2 CMS & rilis — gate: Definisi selesai MVP (desain §Risiko)
 4. [ ] F3 Toko & coin · 5. [ ] F4 Industri & optimasi · 6. [ ] F5 Pasien AI
 
@@ -55,13 +53,9 @@
 - Suara bel (tidak terdengar oleh tes otomatis); semua fitur sentuh di HP/tablet nyata; durasi loading di koneksi lambat; kecepatan putar kamera di touchpad nyata (`SENS`, `KEY_YAW`).
 
 ## Selesai (terbaru; lengkap di docs/log/2026-11.md)
-- 2026-11-29 Skor 0 untuk station tanpa aksi (aturan `forbidden`)
-- 2026-11-29 Mekanik menu aksi untuk semua station + 7 kasus baru (meja racik/administrasi/lab)
-- 2026-11-29 Furnitur per template: Racik, Distribusi, Pembuatan, Istirahat (`world/Building.tsx`)
-- 2026-11-29 Kasus station 10: dispensing kaptopril + ESO batuk (`data/kasus-batuk-kaptopril.json`)
-- 2026-11-29 Gedung 2 baris, lorong lebar, station 1 berhadapan 10
-- 2026-11-29 10 station sesuai blueprint UKAI-OSCE + jeda pindah station; asesor skin I
+- 2026-11-29 Service tersendiri: game di `/`, `/osce/*` redirect (`41a636f`)
+- 2026-11-29 Skor 0 untuk station tanpa aksi (`0dbe633`)
+- 2026-11-29 Mekanik menu aksi semua station + 7 kasus meja (`62bc2bd`); furnitur per template (`062cf9b`)
+- 2026-11-29 Kasus station 10 dispensing kaptopril (`0065b06`, `96e2fd9`)
+- 2026-11-29 10 station blueprint + jeda (`1ab7e31`); gedung 2 baris (`400df10`); asesor skin I (`47cb651`)
 - 2026-11-29 Konseling menu aksi + asesor + scoring rubrik + lembar hasil (`34745c1`, `52b2882`, `b7957ef`)
-- 2026-11-29 FPV/TPV + lompat + pengaturan persist (`167c818`, `2c35d81`, `b3a1897`); tangan FPV dibatalkan (`212469a`)
-- 2026-11-29 Toko/coin prototipe + coba item + peringatan Simpan (`22bc7e4`, `25fd92d`, `667c5c6`, `373117d`)
-- 2026-11-29 HUD HP: tombol ikon, Interaksi bergeser + label (`4c198aa`)
