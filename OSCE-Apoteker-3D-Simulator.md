@@ -100,7 +100,7 @@ Semua keputusan di bawah ini sudah disepakati. Perubahan terhadapnya harus dicat
 
 **Kontrol:**
 
-- **PC:** WASD untuk bergerak (karakter menghadap arah gerak), tahan klik + geser (mouse atau touchpad) atau tombol panah ← → ↑ ↓ untuk memutar kamera, scroll untuk zoom, Shift untuk lari, **C** untuk mode kamera Ikuti/Bebas, **E** untuk interaksi, **Tab** untuk tas/dokumen, **Esc** untuk jeda.
+- **PC:** tombol panah ← → ↑ ↓ untuk bergerak (karakter menghadap arah gerak), WASD atau tahan klik + geser (mouse atau touchpad) untuk memutar kamera (W/S naik-turun), scroll untuk zoom, Shift untuk lari, **C** untuk mode kamera Ikuti (default)/Bebas, **E** untuk interaksi, **Tab** untuk tas/dokumen, **Esc** untuk jeda.
 - **HP:** joystick virtual di kiri, geser di area kanan untuk memutar kamera, tombol Interaksi dan Tas. Saat portrait, tampil overlay "Putar perangkat".
 - **Grafis:** preset rendah/sedang/tinggi (resolusi render, bayangan, anti-aliasing), dipilih otomatis berdasarkan perangkat.
 

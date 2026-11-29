@@ -1,14 +1,14 @@
 export const keyMap = [
-  { name: 'forward', keys: ['KeyW'] },
-  { name: 'back', keys: ['KeyS'] },
-  { name: 'left', keys: ['KeyA'] },
-  { name: 'right', keys: ['KeyD'] },
+  // panah = jalan, WASD = kamera (preferensi user; E tetap bebas untuk interaksi)
+  { name: 'forward', keys: ['ArrowUp'] },
+  { name: 'back', keys: ['ArrowDown'] },
+  { name: 'left', keys: ['ArrowLeft'] },
+  { name: 'right', keys: ['ArrowRight'] },
   { name: 'run', keys: ['ShiftLeft', 'ShiftRight'] },
-  // panah = kamera, supaya bisa main penuh dengan keyboard (ramah touchpad)
-  { name: 'camLeft', keys: ['ArrowLeft'] },
-  { name: 'camRight', keys: ['ArrowRight'] },
-  { name: 'camUp', keys: ['ArrowUp'] },
-  { name: 'camDown', keys: ['ArrowDown'] },
+  { name: 'camLeft', keys: ['KeyA'] },
+  { name: 'camRight', keys: ['KeyD'] },
+  { name: 'camUp', keys: ['KeyW'] },
+  { name: 'camDown', keys: ['KeyS'] },
 ]
 export type Control = 'forward' | 'back' | 'left' | 'right' | 'run' | 'camLeft' | 'camRight' | 'camUp' | 'camDown'
 

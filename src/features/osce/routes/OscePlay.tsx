@@ -38,7 +38,7 @@ export default function OscePlay() {
       </KeyboardControls>
       {touch ? <TouchControls /> : (
         <div className="pointer-events-none absolute top-4 left-4 rounded bg-white/90 px-3 py-2 text-xs leading-5 text-slate-800">
-          WASD gerak · Shift lari · Tahan klik + geser atau ← → ↑ ↓ putar kamera · Scroll zoom · C mode kamera
+          ← → ↑ ↓ jalan · Shift lari · WASD atau tahan klik + geser putar kamera · Scroll zoom · C mode kamera
         </div>
       )}
       <button

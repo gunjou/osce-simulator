@@ -43,11 +43,11 @@
 - 2026-11-29 `world/layout.ts` (data gedung + `wallX` berpintu, dicek `layout.check.ts`) + `world/Building.tsx` (lantai berwarna per template, papan canvas, furnitur Konseling)
 - 2026-11-29 Skala dunia disesuaikan: karakter 1,6 m (kapsul ikut), pintu 2 m, lorong 6 m, ruang 8×8 m, dinding 3,5 m
 - 2026-11-29 Gaya jalan: percepatan halus, laju animasi = kecepatan nyata / kecepatan klip (kaki tidak meluncur), jalan 2,8 & lari 5,2 m/s; karakter disembunyikan bila lengan kamera < 0,9 m
-- 2026-11-29 Kamera PC tanpa pointer lock: tahan klik + geser (mouse/touchpad) dan tombol panah (← → putar, ↑ ↓ sudut); WASD khusus gerak
+- 2026-11-29 Kamera PC tanpa pointer lock: tahan klik + geser (mouse/touchpad) dan tombol panah (← → putar, ↑ ↓ sudut); WASD khusus gerak (lalu ditukar: panah jalan, WASD kamera)
 - 2026-11-29 Mode kamera Ikuti (default) / Bebas: tombol pojok kanan atas atau C; `followYaw` mengalah 1 s setelah input kamera manual, tidak berbalik saat jalan ke arah kamera
 
 ## Keputusan
-- Kamera PC: drag + panah, bukan pointer lock — sulit di touchpad (permintaan user). HP tetap kiri = joystick, kanan = geser kamera. E dicadangkan untuk interaksi.
+- Kontrol PC (pilihan user): panah = jalan, WASD/drag = kamera, mode kamera Ikuti default; bukan pointer lock (sulit di touchpad). HP tetap kiri = joystick, kanan = geser kamera. E dicadangkan untuk interaksi.
 - Animasi dipilih dari kecepatan nyata setelah tabrakan (`gaitFor` di `engine/rig.ts`), bukan dari tombol — menabrak dinding = berdiri, langkah sinkron.
 - Skala: karakter blocky 1,6 m (bahu ±0,64 m) → pintu ≥2 m, lorong ≥6 m, ruang station 8×8 m — ukuran 'nyata' terasa sempit untuk proporsi blocky + kamera TPV.
 - Gedung didefinisikan sebagai data (`world/layout.ts`), bukan model .glb — mudah diubah ke 9 station di F1; papan nomor pakai canvas 2D (tanpa font CDN).
