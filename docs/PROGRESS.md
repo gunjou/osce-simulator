@@ -39,7 +39,7 @@
 3. Jeda (Esc) + tombol Tas/inventori (desain §Kontrol).
 4. Uji di perangkat nyata: joystick, tombol Interaksi, fullscreen/landscape, overlay portrait, fps HP menengah (target ≥30, grafis Rendah), suara bel.
 5. Optimasi bundle: chunk 3D ±0,9–1,1 MB gzip (peringatan Vite >500 kB).
-6. ⚑ Validasi isi kasus & rubrik demam anak + ambang global rating dengan mentor apoteker.
+6. ⚑ Validasi isi kasus & rubrik (demam anak, kaptopril batuk, instruksi 10 station) + ambang global rating dengan mentor apoteker.
 7. F1 (setelah gate F0): lihat desain §Fase 1; loadout & pengaturan pindah ke server.
 
 ## Belum diverifikasi
