@@ -1,0 +1,39 @@
+# OSCE Apoteker 3D Simulator — web game 3D (React + R3F + Rapier + Tailwind)
+
+Simulator ujian UKAI-OSCE apoteker berbasis web (PC & HP, landscape), third-person, sebagai fitur Syndrome UKAI (route `/osce/...`, lazy load). Desain lengkap: `OSCE-Apoteker-3D-Simulator.md`.
+
+## Visi & prinsip
+- **Masalah**: peserta UKAI butuh latihan alur + tekanan waktu OSCE kapan saja; mentor butuh tambah kasus tanpa developer.
+- **Produk**: gedung 9 station + rest, timer & bel, template Konseling/Racik/Distribusi, skor otomatis berbasis rubrik, CMS kasus, karakter custom, toko coin kosmetik (F3).
+- **Prinsip**:
+  - Mesin game tidak tahu isi kasus: developer buat *template*, mentor buat *kasus* (`scenario_json`).
+  - **Coin hanya kosmetik** — tidak pernah memengaruhi skor, timer, hint, akses kasus.
+  - Skor & saldo coin dihitung di **server**, tidak pernah di browser (kecuali scoring sementara F0).
+  - Penilaian dari event log (tag/aksi) → rubrik; game, CMS, dan AI nanti pakai aturan sama.
+- Target performa: ≥30 fps di Android kelas menengah (preset rendah).
+
+## Arsitektur
+- FE: React 19 + Vite, R3F/drei (render), Rapier (fisika, collision kamera), Zustand (state), React+Tailwind (HUD/form/toko), nipplejs (HP), react-router.
+- Struktur usulan: `src/features/osce/{routes,engine,character,stations,ui,state,api,assets}` (desain §Arsitektur).
+- BE (belum di repo ini): Flask Syndrome UKAI, blueprint `osce` & `shop`, PostgreSQL (JSONB), aset .glb di CDN, payment gateway lokal.
+- Auth & role: pakai login Syndrome UKAI (Peserta, Mentor, Admin); tidak ada role baru.
+- Alur data: kasus dari API → event dikirim saat main → scoring engine server → laporan.
+
+## Batasan (jangan melebar)
+- Kerjakan hanya yang ada di roadmap/todo `docs/PROGRESS.md`. Ide baru → tawarkan sebagai opsi (masuk backlog).
+- **Di luar cakupan sekarang**: Industri/Lab (F4), pasien AI/suara (F5), toko & coin (F3), gacha/trading/cash-out (tidak pernah), item yang memengaruhi gameplay (tidak pernah), replay 3D, penilaian manual, multiplayer, leaderboard, native app, offline.
+- Keputusan desain di dokumen desain §Keputusan desain: ubah dokumen dulu sebelum mengerjakan perubahan.
+- Tidak menambah dependency/infrastruktur tanpa persetujuan user.
+
+## Aturan kerja (wajib)
+- **Konfirmasi dulu** sebelum perintah berdampak (install, migrate, query, commit, hapus). Membaca file & build/lint boleh.
+- Jangan ubah data / tampilkan rahasia `.env`.
+- Bahasa Indonesia, respons singkat. Akhiri dengan **opsi langkah berikutnya** (A/B/C).
+
+## Hemat konteks — urutan baca
+1. File ini. 2. `docs/PROGRESS.md` — cukup untuk mulai.
+3. Bila perlu, baca sebagian (grep judul `##`): `docs/DEVELOPMENT.md`, `OSCE-Apoteker-3D-Simulator.md` (436 baris, jangan dibaca utuh). `docs/log/` = arsip.
+
+## Wajib setelah tiap tugas
+- Perbarui `docs/PROGRESS.md` (Todo + handoff **Sekarang**). Commit kecil, pesan menjelaskan *kenapa* (setelah konfirmasi).
+- `.claude/`: hook SessionStart menyuntik Sekarang/Todo/git; hook Stop mengingatkan update PROGRESS; deny list perintah destruktif.
