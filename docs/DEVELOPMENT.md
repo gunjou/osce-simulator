@@ -15,9 +15,9 @@ npm install   # Node 22+
 
 ## Struktur & konvensi
 ```
-src/main.tsx               entry + router (`/` → `/osce/play`)
+src/main.tsx               entry + router (`/` → `/osce`)
 src/index.css              Tailwind v4 (@import "tailwindcss")
-src/features/osce/routes.tsx   route lazy modul osce
+src/features/osce/routes.tsx   route: /osce (MainMenu), /osce/karakter (CharacterCreator), /osce/play (OscePlay); semua lazy
 src/features/osce/routes/   OscePlay (ruang uji + player + kamera)
 src/features/osce/character/ CharacterModel (Kenney blocky glb + skin tekstur, crossfade animasi)
 src/features/osce/state/     examStore.ts (alur ujian, + .check.ts), examEffects.ts (bel, kamera)

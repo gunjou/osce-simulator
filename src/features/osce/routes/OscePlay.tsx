@@ -15,7 +15,12 @@ import { Hud } from '../ui/Hud'
 import { LoadingScreen } from '../ui/LoadingScreen'
 import { useReady } from '../engine/ready'
 import { Fullscreen } from '../ui/Fullscreen'
-import { Video, VideoOff } from 'lucide-react'
+import { Home, Video, VideoOff } from 'lucide-react'
+import { useNavigate } from 'react-router'
+import { useLoadout } from '../character/loadout'
+import { useSkinUrl } from '../character/composeSkin'
+import { settingsStore, useSettings } from '../state/settings'
+import { examStore, useExam } from '../state/examStore'
 import { Button } from '../../../components/ui/Button'
 import { Logo } from '../../../components/ui/Logo'
 import { SPAWN } from '../world/layout'
@@ -23,12 +28,20 @@ import { SPAWN } from '../world/layout'
 export default function OscePlay() {
   const player = useRef<RapierRigidBody>(null)
   const [touch] = useState(isTouchDevice)
-  // shortcut: skin dari ?skin= (apoteker | apoteker-wanita | apoteker-hijab | a..r) sampai Lemari + loadout server ada
-  useEffect(() => { camState.yaw = -Math.PI / 2 }, []) // mulai menghadap sepanjang lorong (+X)
+  const nav = useNavigate()
+  const skinUrl = useSkinUrl(useLoadout())
+  const { grafis } = useSettings()
+  const high = grafis === 'tinggi'
+  const inExam = useExam((s) => s.phase === 'reading' || s.phase === 'active')
+  const [confirmExit, setConfirmExit] = useState(false)
+  useEffect(() => {
+    camState.yaw = -Math.PI / 2 // mulai menghadap sepanjang lorong (+X)
+    examStore.getState().reset() // store modul: masuk lagi dari menu = sesi baru
+  }, [])
   useEffect(bindExamEffects, [])
   const ready = useReady()
   const { progress } = useProgress()
-  const [follow, setFollow] = useState(camState.follow)
+  const [follow, setFollow] = useState(() => settingsStore.getState().kameraIkuti)
   useEffect(() => { camState.follow = follow }, [follow])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -39,20 +52,20 @@ export default function OscePlay() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
-  const skin = new URLSearchParams(location.search).get('skin') ?? 'apoteker'
   return (
     <div className="relative h-full bg-linear-to-b from-brand-dark to-ink">
       <KeyboardControls map={keyMap}>
-        <Canvas shadows camera={{ fov: 60, near: 0.1 }} className="cursor-grab active:cursor-grabbing">
+        {/* grafis rendah (HP): tanpa bayangan, resolusi render 1x */}
+        <Canvas shadows={high} dpr={high ? [1, 2] : 1} camera={{ fov: 60, near: 0.1 }} className="cursor-grab active:cursor-grabbing">
           {/* langit hangat dari atas, pantulan lantai dari bawah; satu matahari ber-bayangan meliputi gedung */}
           <hemisphereLight args={['#fffaf0', '#e9e6e3', 1.1]} />
           <ambientLight intensity={0.15} />
-          <directionalLight position={[6, 12, 5]} intensity={1.3} castShadow
+          <directionalLight position={[6, 12, 5]} intensity={1.3} castShadow={high}
             shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.03}
             shadow-camera-left={-16} shadow-camera-right={16} shadow-camera-top={12} shadow-camera-bottom={-12} shadow-camera-far={40} />
           <Physics>
             <Building />
-            <PlayerController bodyRef={player} skin={skin} start={SPAWN} />
+            {skinUrl && <PlayerController bodyRef={player} textureUrl={skinUrl} start={SPAWN} />}
             <ThirdPersonCamera target={player} />
             <InteractionManager />
           </Physics>
@@ -73,9 +86,26 @@ export default function OscePlay() {
         </dl>
       )}
       <Hud touch={touch} />
-      <Button variant="secondary" size="sm" onClick={() => setFollow((f) => !f)} aria-pressed={follow} className="absolute top-4 right-4 z-10 shadow-sm">
-        {follow ? <Video className="size-4" aria-hidden /> : <VideoOff className="size-4" aria-hidden />}Kamera: {follow ? 'Ikuti' : 'Bebas'}
-      </Button>
+      <div className="absolute top-4 right-4 z-30 flex gap-2">
+        <Button variant="secondary" size="sm" onClick={() => setFollow((f) => !f)} aria-pressed={follow} className="shadow-sm">
+          {follow ? <Video className="size-4" aria-hidden /> : <VideoOff className="size-4" aria-hidden />}<span className="hidden sm:inline">Kamera: </span>{follow ? 'Ikuti' : 'Bebas'}
+        </Button>
+        <Button variant="secondary" size="sm" onClick={() => (inExam ? setConfirmExit(true) : nav('/osce'))} className="shadow-sm">
+          <Home className="size-4" aria-hidden />Menu
+        </Button>
+      </div>
+      {confirmExit && (
+        <div className="absolute inset-0 z-50 flex items-center justify-center bg-ink/50 p-4" role="alertdialog" aria-modal="true" aria-labelledby="exit-title">
+          <div className="tone-light w-full max-w-sm rounded-xl border border-line bg-bg p-6">
+            <h2 id="exit-title" className="text-lg font-bold tracking-tight text-fg">Keluar ke menu?</h2>
+            <p className="mt-1 text-sm text-fg-muted">Station yang sedang berjalan tidak tersimpan.</p>
+            <div className="mt-5 flex justify-end gap-2">
+              <Button variant="secondary" autoFocus onClick={() => setConfirmExit(false)}>Lanjut ujian</Button>
+              <Button variant="brand" onClick={() => nav('/osce')}>Keluar</Button>
+            </div>
+          </div>
+        </div>
+      )}
       <LoadingScreen progress={progress} done={ready} />
     </div>
   )

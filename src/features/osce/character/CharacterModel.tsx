@@ -9,13 +9,12 @@ import { readyStore } from '../engine/ready'
 
 // Kenney Blocky Characters (CC0): 1 model + animasi; tampilan = tekstur atlas (lihat public/models/README.md)
 const MODEL = '/models/blocky/character.glb'
-const skinUrl = (skin: string) => `/models/blocky/Textures/texture-${skin}.png`
 const CLIP: Record<Motion, string> = { idle: 'idle', walk: 'walk', run: 'sprint' }
 
-/** Karakter blocky. `skin` = nama tekstur: 'apoteker' atau 'a'..'r'. */
-export function CharacterModel({ skin, gait }: { skin: string; gait: RefObject<Gait> }) {
+/** Karakter blocky. `textureUrl` = atlas skin (hasil composeSkin, atau file tekstur). `ready` = tandai adegan siap. */
+export function CharacterModel({ textureUrl, gait, ready = true }: { textureUrl: string; gait: RefObject<Gait>; ready?: boolean }) {
   const { scene, animations } = useGLTF(MODEL)
-  const raw = useTexture(skinUrl(skin))
+  const raw = useTexture(textureUrl)
   const map = useMemo(() => {
     const t = raw.clone()
     t.flipY = false // konvensi UV glTF
@@ -43,9 +42,10 @@ export function CharacterModel({ skin, gait }: { skin: string; gait: RefObject<G
   // karakter tampil = adegan siap; dilepas (keluar route) = belum siap. Diatur di sini, bukan di OscePlay,
   // karena StrictMode mensimulasikan unmount OscePlay setelah karakter (reconciler R3F) sudah mount.
   useEffect(() => {
+    if (!ready) return
     readyStore.setState({ ready: true })
     return () => readyStore.setState({ ready: false })
-  }, [])
+  }, [ready])
 
   useFrame(() => {
     const { motion: next, rate } = gait.current

@@ -9,10 +9,10 @@
 -->
 
 ## Sekarang
-- Status: F0 berjalan. Alur station jalan: [E] di pintu → panel soal + waktu baca → bel → pintu terbuka + timer → bel → panah ke station berikutnya → ringkasan akhir. `?cepat` = baca 5 s, station 20 s.
+- Status: F0 berjalan. Main menu `/osce` (Latihan, Karakter, Pengaturan; Tryout/Riwayat/Toko = Segera), buat karakter `/osce/karakter` (wajah, kulit, hijab, celana; disimpan localStorage), game `/osce/play` memakai karakter tersimpan.
 - Setengah jadi: tombol Tas (HP & Tab di PC) menunggu inventori; Esc/jeda belum; isi station (NPC, rak, form) belum ada — station masih ruang kosong bertimer.
-- Langkah persis berikutnya: NPC pasien di ruang Konseling + dialog tree dari JSON lokal (pakai `<Interactable>` + `camState.shot` untuk kamera dialog).
-- Cek cepat kondisi: `npm run build && npm run lint && for f in engine/rig engine/interaction state/examStore world/layout; do node src/features/osce/$f.check.ts; done`
+- Langkah persis berikutnya: NPC pasien di ruang Konseling + dialog tree dari JSON lokal (pakai `<Interactable>` + `camState.shot`); rapikan konter & rak.
+- Cek cepat kondisi: `npm run build && npm run lint && for f in engine/rig engine/interaction state/examStore world/layout character/skinPixels; do node src/features/osce/$f.check.ts; done`
 
 ## Roadmap
 1. [ ] F0 Prototipe (3–4 mgg) — gate: 1 kasus konseling main sampai skor, PC & HP
@@ -51,8 +51,10 @@
 - 2026-11-29 Tema Syndrome dari landing: token warna, Plus Jakarta Sans, lucide-react, logo/favicon/manifest; HUD, panel soal (etiket), ringkasan (stempel), overlay portrait, dunia 3D (`world/palette.ts`)
 - 2026-11-29 Realisme: tekstur prosedural canvas (`world/textures.ts`) — ubin lantai 60 cm + nat, dinding dua warna (plint, panel bawah, list kuning); plafon + lampu panel; hemisphere light + bayangan 2048 meliputi gedung
 - 2026-11-29 Layar loading bermaskot (`ui/LoadingScreen.tsx`, `components/ui/Mascot.tsx` port dari landing): tahap unduh chunk 3D (Suspense) → tahap aset (`useProgress`) → pudar saat karakter tampil (`engine/ready.ts`); tips bergilir; tampil minimal 4,5 s (`MIN_MS`) agar 1 tips terbaca
+- 2026-11-29 Main menu + buat karakter + pengaturan (grafis tinggi/rendah, suara bel, kamera awal; `state/settings.ts`); skin digabung runtime dari atlas (`character/composeSkin.ts`, piksel murni `skinPixels.ts` + check); tombol Menu di game dengan konfirmasi
 
 ## Keputusan
+- Kustomisasi = komposisi atlas di browser (kepala dari skin Kenney + badan jas apoteker, recolor kulit/hijab/celana), bukan file per kombinasi. Loadout & pengaturan di localStorage (zustand `persist`) sampai API `char_loadout` (F1).
 - Tekstur dunia dibuat prosedural (canvas) — tanpa aset gambar/unduhan, file tetap kecil, warna ikut palet merek. Tekstur dinding dipetakan ke tinggi, jadi semua dinding penuh harus setinggi `WALL_H`.
 - Gaya visual mengikuti `v2-landing-ukaisyndrome` (token disalin, bukan paket bersama) — satu merek; sinkronkan manual bila landing berubah.
 - Fullscreen dipicu sentuhan pertama (browser mewajibkan gestur). iPhone Safari tak mendukung Fullscreen API halaman → jalur iPhone = Add to Home Screen (meta standalone).

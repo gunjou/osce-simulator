@@ -5,7 +5,7 @@ import { cn } from './cn'
 const variants = {
   primary: 'bg-accent text-ink hover:bg-accent-hover',
   brand: 'bg-brand text-white hover:bg-brand-dark',
-  secondary: 'border border-line bg-bg text-fg hover:bg-surface',
+  secondary: 'tone-light border border-line bg-bg text-fg hover:bg-surface', // tone-light: tetap terbaca di area merah
   ghost: 'text-fg-muted hover:bg-fg/5 hover:text-fg',
 }
 const sizes = { sm: 'h-9 px-3.5 text-sm gap-1.5', md: 'h-11 px-5 text-sm gap-2', lg: 'h-12 px-6 text-base gap-2' }

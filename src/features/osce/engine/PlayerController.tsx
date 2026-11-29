@@ -16,7 +16,7 @@ const SLIP_ANGLES = [25, -25, 50, -50, 75, -75]
 const HIDE_ARM = 0.9 // kamera lebih dekat dari ini -> sembunyikan karakter agar tidak menembus kepala
 const RADIUS = 0.3, HALF = 0.5 // kapsul tinggi total 1.6 m (sama dengan model)
 
-export function PlayerController({ bodyRef, skin = 'apoteker', start = [0, 1, 0] }: { bodyRef: RefObject<RapierRigidBody | null>; skin?: string; start?: [number, number, number] }) {
+export function PlayerController({ bodyRef, textureUrl, start = [0, 1, 0] }: { bodyRef: RefObject<RapierRigidBody | null>; textureUrl: string; start?: [number, number, number] }) {
   const gait = useRef<Gait>({ motion: 'idle', rate: 1 })
   const vel = useRef({ x: 0, z: 0 })
   const { world } = useRapier()
@@ -104,7 +104,7 @@ export function PlayerController({ bodyRef, skin = 'apoteker', start = [0, 1, 0]
       <CapsuleCollider args={[HALF, RADIUS]} />
       {/* kaki di dasar kapsul */}
       <group ref={model} position={[0, -(HALF + RADIUS), 0]}>
-        <Suspense fallback={null}><CharacterModel skin={skin} gait={gait} /></Suspense>
+        <Suspense fallback={null}><CharacterModel textureUrl={textureUrl} gait={gait} /></Suspense>
       </group>
     </RigidBody>
   )

@@ -17,10 +17,12 @@ export type ExamState = {
   start: (now: number) => void
   finish: (now: number, early: boolean) => void
   tick: (now: number) => void
+  reset: () => void
 }
 
 export const createExamStore = (exam: Exam) => createStore<ExamState>()((set, get) => ({
   exam, idx: 0, phase: 'roam', startedAt: 0, endsAt: 0, results: [],
+  reset: () => set({ idx: 0, phase: 'roam', startedAt: 0, endsAt: 0, results: [] }),
   openBrief: (now) => {
     const s = get()
     if (s.phase !== 'roam' || s.idx >= s.exam.stations.length) return

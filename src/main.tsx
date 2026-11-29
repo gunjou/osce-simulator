@@ -4,9 +4,9 @@ import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
 import './index.css'
 import { osceRoutes } from './features/osce/routes'
 
-// shortcut: redirect "/" ke /osce/play karena belum ada halaman lain; hapus saat integrasi Syndrome UKAI.
+// shortcut: "/" ke main menu OSCE karena belum ada halaman lain; hapus saat integrasi Syndrome UKAI.
 const router = createBrowserRouter([
-  { path: '/', element: <Navigate to="/osce/play" replace /> },
+  { path: '/', element: <Navigate to="/osce" replace /> },
   ...osceRoutes,
 ])
 
