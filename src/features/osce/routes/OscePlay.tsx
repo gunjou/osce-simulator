@@ -2,8 +2,8 @@ import { Canvas } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import { Physics, RigidBody } from '@react-three/rapier'
 
-// Smoke test: R3F + drei + Rapier + Tailwind. Diganti route /osce di Fase 0.
-export default function App() {
+// Placeholder scene F0: diganti PlayerController + ThirdPersonCamera.
+export default function OscePlay() {
   return (
     <div className="relative h-full bg-slate-900">
       <Canvas shadows camera={{ position: [4, 4, 6] }}>

@@ -26,8 +26,10 @@ Simulator ujian UKAI-OSCE apoteker berbasis web (PC & HP, landscape), third-pers
 - Tidak menambah dependency/infrastruktur tanpa persetujuan user.
 
 ## Aturan kerja (wajib)
-- **Konfirmasi dulu** sebelum perintah berdampak (install, migrate, query, commit, hapus). Membaca file & build/lint boleh.
+- Item yang ada di Todo boleh langsung dikerjakan sampai tuntas (tulis kode, build, lint, commit lokal) tanpa konfirmasi per langkah.
+- **Konfirmasi dulu** untuk: dependency baru, hapus file/data, push ke remote, ubah keputusan desain, apa pun di luar Todo.
 - Jangan ubah data / tampilkan rahasia `.env`.
+- Selesai tugas: `npm run build && npm run lint` harus lolos sebelum commit.
 - Bahasa Indonesia, respons singkat. Akhiri dengan **opsi langkah berikutnya** (A/B/C).
 
 ## Hemat konteks — urutan baca
@@ -35,5 +37,5 @@ Simulator ujian UKAI-OSCE apoteker berbasis web (PC & HP, landscape), third-pers
 3. Bila perlu, baca sebagian (grep judul `##`): `docs/DEVELOPMENT.md`, `OSCE-Apoteker-3D-Simulator.md` (436 baris, jangan dibaca utuh). `docs/log/` = arsip.
 
 ## Wajib setelah tiap tugas
-- Perbarui `docs/PROGRESS.md` (Todo + handoff **Sekarang**). Commit kecil, pesan menjelaskan *kenapa* (setelah konfirmasi).
+- Perbarui `docs/PROGRESS.md` (Todo + handoff **Sekarang**). Commit kecil, pesan menjelaskan *kenapa*.
 - `.claude/`: hook SessionStart menyuntik Sekarang/Todo/git; hook Stop mengingatkan update PROGRESS; deny list perintah destruktif.

@@ -9,9 +9,9 @@
 -->
 
 ## Sekarang
-- Status: F0 dimulai. Project Vite + React 19 + TS terpasang dengan R3F, drei, Rapier, Zustand, nipplejs, react-router, Tailwind v4. `src/App.tsx` = smoke test (kubus jatuh). Build lolos.
+- Status: F0 berjalan. Route `/osce/play` lazy (react-router `lazy`), `/` redirect ke sana. Scene masih placeholder (kubus jatuh) di `src/features/osce/routes/OscePlay.tsx`.
 - Setengah jadi: —
-- Langkah persis berikutnya: buat `src/features/osce/` + lazy route `/osce/play` (react-router), lalu character controller third-person + kamera follow.
+- Langkah persis berikutnya: character controller third-person (Rapier kinematic/capsule) + kamera follow spring-arm dengan raycast dinding, di `src/features/osce/engine/`.
 - Cek cepat kondisi: `npm run build && npm run lint`
 
 ## Roadmap
@@ -24,7 +24,7 @@
 
 ## Todo (fase berjalan: 0 — Prototipe)
 - [x] Setup R3F + Rapier + Zustand + Tailwind (project Vite)
-- [ ] Feature folder `osce` + lazy route `/osce/play`
+- [x] Feature folder `osce` + lazy route `/osce/play`
 - [ ] Base character rig + 1 set item dasar + animasi idle/jalan/lari (Mixamo)
 - [ ] Character controller third-person + kamera follow dengan collision dinding
 - [ ] Kontrol PC & HP (joystick + touch kamera), overlay landscape
@@ -35,8 +35,10 @@
 
 ## Selesai (fase berjalan)
 - 2026-11-29 Init project Vite React-TS + library 3D/state/UI; dokumentasi konteks (CLAUDE.md, docs/, .claude hooks)
+- 2026-11-29 Feature folder `src/features/osce/` + lazy route `/osce/play` (chunk 3D terpisah)
 
 ## Keputusan
+- Aturan kerja: item Todo dikerjakan tuntas tanpa konfirmasi per langkah; konfirmasi hanya untuk dependency, hapus, push, di luar Todo — user minta "sekali jalan".
 - Vite + React 19 + TS standalone dulu; disesuaikan ke app Syndrome UKAI saat integrasi — versi React mengikuti, user konfirmasi tidak masalah.
 - Tailwind v4 via `@tailwindcss/vite` — tanpa file config, setup minimal.
 - Howler & dekoder Draco/Meshopt ditunda sampai ada audio/aset .glb — YAGNI.
