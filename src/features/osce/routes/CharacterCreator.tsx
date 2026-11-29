@@ -20,10 +20,21 @@ const thumb = (id: string, part: 'wajah' | 'badan') => ({
   backgroundImage: `url(${tex(id)})`, imageRendering: 'pixelated' as const,
   ...(part === 'wajah' ? { backgroundSize: '800% 800%', backgroundPosition: '14.29% 14.29%' } : { backgroundSize: '800% 711.1%', backgroundPosition: '10.71% 89.09%' }),
 })
-const tile = (on: boolean) => cn('size-12 rounded-lg border-2 bg-surface outline-none transition-transform focus:ring-2 focus:ring-brand focus:ring-offset-2', on ? 'scale-105 border-brand' : 'border-line hover:scale-105')
+const tile = (on: boolean) => cn('disabled:opacity-40 size-12 rounded-lg border-2 bg-surface outline-none transition-transform focus:ring-2 focus:ring-brand focus:ring-offset-2', on ? 'scale-105 border-brand' : 'border-line hover:scale-105')
 
-const chip = (on: boolean) => cn('disabled:opacity-40 h-10 rounded-lg border px-3 outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 text-sm font-semibold transition-colors', on ? 'border-brand bg-brand-50 text-brand' : 'border-line text-fg-muted hover:bg-surface')
-const swatch = (on: boolean) => cn('disabled:opacity-40 relative size-10 rounded-lg border-2 outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 transition-transform', on ? 'scale-105 border-brand' : 'border-line hover:scale-105')
+// ikon tile blocky (sewarna dengan tile wajah/pakaian): kepala polos, bingkai hijab di atas wajah, sepasang kaki
+const HeadIcon = ({ skin }: { skin: string }) => (
+  <svg viewBox="0 0 16 16" className="size-full rounded-md" aria-hidden><rect width="16" height="16" fill={skin} /><rect y="0" width="16" height="4" fill="#3d3f4b" />
+    <rect x="4" y="7" width="2" height="2" fill="#2a2a31" /><rect x="10" y="7" width="2" height="2" fill="#2a2a31" /><rect x="6" y="11" width="4" height="1" fill="#0003" /></svg>
+)
+const HijabFrame = ({ hex }: { hex: string }) => (
+  <svg viewBox="0 0 16 16" className="absolute inset-0 size-full" aria-hidden><path d="M0 0H16V16H13V5.5H3V16H0Z" fill={hex} /><path d="M3 5.5H13V6.3H3Z" fill="#0002" /></svg>
+)
+const LegsIcon = ({ hex }: { hex: string }) => (
+  <svg viewBox="0 0 16 16" className="size-full rounded-md" aria-hidden><rect width="16" height="16" fill="#e9e6e3" /><rect x="3" y="2" width="10" height="2" fill="#5b3a29" />
+    <rect x="3" y="4" width="4.8" height="10" fill={hex} /><rect x="8.2" y="4" width="4.8" height="10" fill={hex} /><rect x="3" y="14" width="10" height="2" fill="#2a2a31" /></svg>
+)
+
 
 /** Buat / ubah karakter: wajah, warna kulit, hijab, celana. Item gratis (desain §Karakter custom). */
 export function CharacterCreator({ onDone }: { onDone: () => void }) {
@@ -56,23 +67,23 @@ export function CharacterCreator({ onDone }: { onDone: () => void }) {
           </Group>
           <Group title="Warna kulit">
             {SKIN_TONES.map((c, i) => (
-              <button key={c} type="button" aria-pressed={l.skin === c} aria-label={`Warna kulit ${i + 1}`} disabled={!human} onClick={() => set({ skin: c })} className={swatch(l.skin === c)} style={{ background: c }}>
-                {l.skin === c && <Check className="absolute inset-0 m-auto size-4 text-white drop-shadow" aria-hidden />}
+              <button key={c} type="button" title={`Warna kulit ${i + 1}`} aria-label={`Warna kulit ${i + 1}`} aria-pressed={l.skin === c} disabled={!human} onClick={() => set({ skin: c })} className={tile(l.skin === c)}>
+                <HeadIcon skin={c} />
               </button>
             ))}
           </Group>
           <Group title="Penutup kepala">
-            <button type="button" disabled={!human} aria-pressed={!l.hijab} onClick={() => set({ hijab: null })} className={chip(!l.hijab)}>Tanpa</button>
-            {HIJAB_COLORS.map((h) => (
-              <button key={h.hex} type="button" disabled={!human} aria-pressed={l.hijab === h.hex} onClick={() => set({ hijab: h.hex })} className={cn(chip(l.hijab === h.hex), 'flex items-center gap-2')}>
-                <span className="size-4 rounded-sm border border-line" style={{ background: h.hex }} aria-hidden />Hijab {h.nama.toLowerCase()}
+            {[{ hex: null, nama: 'Tanpa hijab' }, ...HIJAB_COLORS.map((h) => ({ hex: h.hex, nama: `Hijab ${h.nama.toLowerCase()}` }))].map((h) => (
+              <button key={h.nama} type="button" title={h.nama} aria-label={h.nama} aria-pressed={l.hijab === h.hex} disabled={!human} onClick={() => set({ hijab: h.hex })}
+                className={cn(tile(l.hijab === h.hex), 'relative overflow-hidden')} style={thumb(l.face, 'wajah')}>
+                {h.hex && <HijabFrame hex={h.hex} />}
               </button>
             ))}
           </Group>
           <Group title="Warna celana (celana gelap)">
             {PANTS.map((p) => (
-              <button key={p.nama} type="button" aria-pressed={l.pants === p.hex} onClick={() => set({ pants: p.hex })} className={cn(chip(l.pants === p.hex), 'flex items-center gap-2')}>
-                <span className="size-4 rounded-sm border border-line" style={{ background: p.hex ?? '#2a2a31' }} aria-hidden />{p.nama}
+              <button key={p.nama} type="button" title={p.nama} aria-label={`Celana ${p.nama.toLowerCase()}`} aria-pressed={l.pants === p.hex} onClick={() => set({ pants: p.hex })} className={tile(l.pants === p.hex)}>
+                <LegsIcon hex={p.hex ?? '#2a2a31'} />
               </button>
             ))}
           </Group>
