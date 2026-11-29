@@ -18,7 +18,8 @@ npm install   # Node 22+
 src/main.tsx               entry + router (`/` → `/osce/play`)
 src/index.css              Tailwind v4 (@import "tailwindcss")
 src/features/osce/routes.tsx   route lazy modul osce
-src/features/osce/routes/   OscePlay (scene placeholder); nanti engine, character, stations, ui, state, api, assets
+src/features/osce/routes/   OscePlay (ruang uji + player + kamera)
+src/features/osce/engine/   PlayerController, ThirdPersonCamera, controls (keymap), rig.ts (matematika murni) + rig.check.ts (node)
 ```
 - Tailwind v4 via plugin `@tailwindcss/vite` (tanpa tailwind.config).
 - State game di store Zustand (`useExamStore`, `useEventLog`, `useCharacterStore`).
