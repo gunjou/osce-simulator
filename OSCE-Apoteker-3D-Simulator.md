@@ -1,6 +1,6 @@
 # OSCE Apoteker 3D Simulator — Dokumen Proyek
 
-Versi: 29 November 2026 (rev. 3: karakter blocky berbasis skin tekstur)
+Versi: 29 November 2026 (rev. 4: main menu + halaman Karakter menggantikan Lemari di lobby; status F0)
 
 ## Ringkasan proyek
 
@@ -87,6 +87,7 @@ Semua keputusan di bawah ini sudah disepakati. Perubahan terhadapnya harus dicat
 | Interaksi pasien | Dialog pilihan dulu, chat AI menyusul (Fase 5) | Aman dan terukur, rubrik tetap sama karena berbasis tag |
 | Peracikan | Pilih bahan + jumlah, lalu isi etiket | Cukup untuk MVP, bisa dibuat realistis nanti |
 | Dokumen | Resep, etiket, SP, kartu stok bisa diisi dengan diketik (panel 2D) | Nyaman di HP, terasa seperti game simulator |
+| Menu & Karakter | Main menu `/osce` dengan halaman Karakter terpisah (bukan Lemari di lobby 3D) | Cepat dibuat, bisa diatur sebelum masuk gedung; lobby 3D tetap opsi nanti |
 | Konten | Dibuat admin dan mentor lewat CMS | Developer tidak menjadi bottleneck konten |
 | Laporan | Log aksi + isian peserta + skor otomatis | Tanpa replay dan penilaian manual di MVP |
 | Rubrik | Format umum UKAI: skor 0–3, bobot, item kritis, global rating | Belum ada standar internal, jadi kita ikuti format yang lazim |
@@ -144,7 +145,7 @@ Satu sesi meniru hari ujian: peserta mengerjakan setiap station secara berurutan
 **Alur satu sesi:**
 
 1. Peserta membuka paket ujian dari web Syndrome UKAI, lalu memilih mode Latihan atau Tryout.
-2. Lobby: karakter peserta tampil. Di sini peserta bisa membuka Lemari (ganti item) dan Toko, mengikuti tutorial kontrol singkat, dan cek grafis.
+2. Main menu (`/osce`): karakter peserta tampil di kartu peserta. Dari sini peserta membuka halaman Karakter (ganti item, pengganti "Lemari"), Toko, dan Pengaturan (grafis, suara bel, kamera), lalu masuk gedung ujian.
 3. Peserta berjalan ke pintu station 1. Panel soal muncul dengan timer baca (default 1 menit).
 4. Bel berbunyi, pintu terbuka, dan timer station berjalan (default 10 menit).
 5. Peserta mengerjakan tugas. Setiap aksi dicatat ke event log.
@@ -152,7 +153,7 @@ Satu sesi meniru hari ujian: peserta mengerjakan setiap station secara berurutan
 7. Langkah 3–6 diulang untuk semua station. Rest station hanya berisi timer jeda.
 8. Layar hasil: skor per station, item rubrik yang terpenuhi/terlewat, dan isian peserta.
 
-Toko dan Lemari tidak bisa dibuka selama sesi Tryout berjalan, supaya ujian tidak terganggu.
+Toko dan Karakter tidak bisa dibuka selama sesi Tryout berjalan, supaya ujian tidak terganggu.
 
 **Perbedaan mode:**
 
@@ -345,12 +346,13 @@ Setiap fase ditutup dengan demo ke pemilik produk. Fase berikutnya dimulai hanya
 
 ### Fase 0: Prototipe (3–4 minggu)
 
-- [ ] Setup feature folder `osce`, R3F + Rapier + Zustand, lazy route `/osce/play`
+- [x] Setup feature folder `osce`, R3F + Rapier + Zustand, lazy route `/osce/play`
 - [x] Karakter blocky + skin jas apoteker (pria, wanita, hijab) + animasi idle/jalan/lari
-- [ ] Character controller third-person + kamera follow dengan collision dinding
-- [ ] Kontrol PC dan HP (joystick + touch kamera), overlay landscape
-- [ ] Lorong low-poly + 3 pintu + 1 ruang Konseling (ukuran ruang disesuaikan untuk kamera TPV)
-- [ ] Sistem interaksi (prompt "[E]" + kamera interaksi), timer, bel, panel soal di pintu
+- [x] Character controller third-person + kamera follow dengan collision dinding
+- [x] Kontrol PC dan HP (joystick + touch kamera), overlay landscape
+- [x] Lorong low-poly + 3 pintu + 1 ruang Konseling (ukuran ruang disesuaikan untuk kamera TPV)
+- [x] Sistem interaksi (prompt "[E]" + kamera interaksi), timer, bel, panel soal di pintu
+- [x] (tambahan) Main menu, halaman Karakter (wajah, kulit, hijab, celana), pengaturan, layar loading, tema Syndrome
 - [ ] NPC pasien + dialog tree dari JSON lokal
 - [ ] Event log + scoring rubrik di frontend (sementara) + layar hasil sederhana
 
@@ -361,11 +363,11 @@ Setiap fase ditutup dengan demo ke pemilik produk. Fase berikutnya dimulai hanya
 - [ ] Template Racik: rak obat, skrining resep, pilih bahan + jumlah, form etiket
 - [ ] Template Distribusi: form SP narkotika/psikotropika/prekursor, kartu stok
 - [ ] Gedung lengkap: lobby, 9 station + rest station, navigasi antar-station
-- [ ] Karakter custom: semua skin/slot gratis, Lemari di lobby, simpan loadout ke server
+- [ ] Karakter custom: semua slot gratis (sebagian sudah di F0), simpan loadout ke server (F0 masih localStorage)
 - [ ] Mode Latihan dan Tryout
 - [ ] Backend Flask modul `osce`: tabel, API kasus, API attempt + event, scoring engine di server
 - [ ] Integrasi login dan akses paket Syndrome UKAI
-- [ ] Preset grafis + kompresi aset
+- [ ] Preset grafis otomatis per perangkat (F0: pilihan manual Tinggi/Rendah) + kompresi aset
 
 ### Fase 2: CMS dan rilis (3–4 minggu)
 

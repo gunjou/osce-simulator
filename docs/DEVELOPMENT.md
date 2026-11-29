@@ -13,30 +13,50 @@ npm install   # Node 22+
 | `npm run lint` | oxlint |
 | `npm run preview` | Preview hasil build |
 
-## Struktur & konvensi
+## Struktur
 ```
-src/main.tsx               entry + router (`/` → `/osce`)
-src/index.css              Tailwind v4 (@import "tailwindcss")
-src/features/osce/routes.tsx   route: /osce (MainMenu), /osce/karakter (CharacterCreator), /osce/play (OscePlay); semua lazy
-src/features/osce/routes/   OscePlay (ruang uji + player + kamera)
-src/features/osce/character/ CharacterModel (Kenney blocky glb + skin tekstur, crossfade animasi)
-src/features/osce/state/     examStore.ts (alur ujian, + .check.ts), examEffects.ts (bel, kamera)
-src/features/osce/data/      demoExam.ts (paket contoh lokal)
-src/features/osce/world/     layout.ts (data gedung, murni) + layout.check.ts, Building.tsx (render + collider)
-tools/                        skrip aset (labcoat.mjs: recolor skin)
-src/features/osce/ui/       TouchControls (joystick, kamera sentuh, overlay portrait)
-src/features/osce/engine/   PlayerController, ThirdPersonCamera, controls (keymap), rig.ts (matematika murni) + rig.check.ts (node)
+src/main.tsx                      router: / → /osce
+src/index.css                     token tema (dari landing) + animasi maskot/stempel/loading
+src/components/ui/                Button, Logo, Mascot, cn (dipakai lintas fitur)
+src/features/osce/
+  routes.tsx                      /osce, /osce/karakter, /osce/play (semua lazy)
+  routes/                         MainMenu, CharacterCreator, OscePlay (+ OscePlayRoute: Suspense+loading), lazyPage
+  engine/                         PlayerController (KCC Rapier), ThirdPersonCamera, controls (keymap, touchInput),
+                                  rig.ts (kamera/gerak/gait murni, camState) + rig.check.ts,
+                                  interaction.ts (+check) + Interactable.tsx, prompt.ts, bell.ts, ready.ts
+  character/                      CharacterModel (glb Kenney + tekstur), CharacterPreview (menu/karakter),
+                                  loadout.ts (pilihan + store persist), composeSkin.ts (rakit atlas), skinPixels.ts (+check)
+  world/                          layout.ts (data gedung, wallX) + check, Building, Door, textures.ts, palette.ts
+  state/                          examStore.ts (+check), examEffects.ts (bel/kamera), settings.ts (persist)
+  ui/                             Hud, TouchControls, Fullscreen, LoadingScreen, SettingsDialog
+  data/demoExam.ts                paket contoh lokal (3 station)
+public/models/blocky/             Kenney character.glb + Textures/*.png (asal: public/models/README.md)
+tools/                            skrip aset node+sharp (labcoat.mjs); jalankan dari folder yang punya sharp
 ```
-- Tailwind v4 via plugin `@tailwindcss/vite` (tanpa tailwind.config).
-- State game di store Zustand (`useExamStore`, `useEventLog`, `useCharacterStore`).
-- Setiap aksi peserta = event `{t_ms, tipe, payload}`; tipe event lihat desain §Gameplay.
-- Kasus & rubrik = data JSON; jangan hardcode isi kasus di komponen.
-- Route 3D di-lazy load (`React.lazy`) agar bundle three.js tidak ikut halaman lain.
-- Aset .glb di `public/models/` (asal & cara konversi: `public/models/README.md`). Dimuat via drei `useGLTF` (meshopt otomatis).
-- Objek interaktif: render `<Interactable x z r label enabled act />` di scene; `InteractionManager` memilih yang terdekat, E/tombol HP memanggil `act`.
-- Kamera interaksi: set `camState.shot = { pos, look }`, kembalikan `null` untuk TPV.
-- Uji alur cepat: buka `/osce/play?cepat`.
-- Debug fisika (dev saja): `window.__osce` berisi `playerPos`, `world`, `ctrl` (character controller) untuk tes gerak dari console.
+
+## Konvensi
+- Logika non-trivial = fungsi murni di `.ts` + `*.check.ts` (node, `assert`); import antar-file murni pakai ekstensi `.ts`.
+- State per-frame (kamera, input, posisi pemain) = objek mutable modul; state UI = Zustand (vanilla `createStore` + `useStore`).
+- Kasus & rubrik = data JSON; jangan hardcode isi kasus di komponen. Event peserta `{t_ms, tipe, payload}` (desain §Gameplay).
+- Objek interaktif: `<Interactable x z r label enabled act />`; `InteractionManager` pilih terdekat; E / tombol HP → `act`.
+- Kamera interaksi: `camState.shot = { pos, look }`; `null` = TPV.
+- Skin karakter: `useSkinUrl(loadout)` → data URL → `CharacterModel textureUrl`. Area atlas di `skinPixels.ts`.
+
+## Menguji di browser (Claude in Chrome / console)
+- Dev server user biasanya sudah jalan di `localhost:5173` (Vite menolak instance kedua di proyek sama).
+- Tombol: `window.dispatchEvent(new KeyboardEvent('keydown', { code: 'ArrowUp' }))` lalu `keyup` (tahan = jeda di antaranya).
+- Dev saja: `window.__osce` = `{ playerPos, world, ctrl }`; modul bisa diimpor: `await import('/src/features/osce/engine/ready.ts')`.
+- `?cepat` mempersingkat waktu baca/station. Tab harus terlihat — Chrome menghentikan render (rAF) di tab latar.
+
+## Jebakan yang sudah ditemui
+- **Rapier KCC**: collider silinder → macet total; RoundCuboid → tak bisa menjauh dari dinding; dua collider bertumpuk (panel pintu di dalam dinding) → macet saat menyusuri dinding; offset kecil (0,02) + autostep → nyangkut. Ukur dengan rekam posisi, jangan menebak.
+- **Kenney glb**: UV di rentang 1..2 → tekstur wajib `RepeatWrapping`; `flipY = false`; model asli 2 m (diskalakan 0,8).
+- **Klip animasi Kenney** melangkah setara 4,2 (walk) / 6,4 (sprint) m/s pada skala 0,8 → `CLIP_SPEED` di `rig.ts`.
+- **StrictMode + R3F**: efek komponen DOM dijalankan ulang, efek di dalam Canvas tidak → status lintas keduanya (mis. flag siap) diatur oleh komponen Canvas sendiri.
+- **Lint React** (oxlint): jangan mutasi nilai dari hook (clone tekstur di `useMemo`, pakai `setEffectiveTimeScale`), jangan `setState` sinkron di efek.
+- **`import.meta.env`** tidak ada di node → pakai `import.meta.env?.DEV` di file yang ikut dicek node.
+- **Tone merah**: komponen berlatar putih di dalam `tone-brand` wajib `tone-light`, kalau tidak teks ikut putih.
+- **Kamera TPV**: spawn/ruang butuh ≥3 m di belakang karakter; terlalu dekat → karakter disembunyikan (`HIDE_ARM`).
 
 ## Tema & UI
 - Sumber gaya: proyek `../v2-landing-ukaisyndrome` (`src/index.css`, `docs/design-tokens.md`). Token disalin ke `src/index.css` — jaga sinkron.

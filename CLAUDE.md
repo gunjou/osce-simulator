@@ -15,7 +15,9 @@ Simulator ujian UKAI-OSCE apoteker berbasis web (PC & HP, landscape), third-pers
 ## Arsitektur
 - FE: React 19 + Vite, R3F/drei (render), Rapier (fisika, collision kamera), Zustand (state), React+Tailwind (HUD/form/toko), nipplejs (HP), react-router.
 - Tema: token & komponen dari proyek landing `../v2-landing-ukaisyndrome` (lihat `docs/DEVELOPMENT.md` §Tema & UI).
-- Struktur usulan: `src/features/osce/{routes,engine,character,stations,ui,state,api,assets}` (desain §Arsitektur).
+- Route: `/osce` main menu → `/osce/karakter` buat karakter → `/osce/play` game (semua lazy). Struktur: `docs/DEVELOPMENT.md` §Struktur.
+- Karakter: Kenney Blocky (CC0), tampilan = atlas skin dirakit di browser dari loadout (localStorage sampai API F1).
+- Gedung = data (`world/layout.ts`), tekstur prosedural; alur ujian = store murni `state/examStore.ts`.
 - BE (belum di repo ini): Flask Syndrome UKAI, blueprint `osce` & `shop`, PostgreSQL (JSONB), aset .glb di CDN, payment gateway lokal.
 - Auth & role: pakai login Syndrome UKAI (Peserta, Mentor, Admin); tidak ada role baru.
 - Alur data: kasus dari API → event dikirim saat main → scoring engine server → laporan.
@@ -35,8 +37,8 @@ Simulator ujian UKAI-OSCE apoteker berbasis web (PC & HP, landscape), third-pers
 
 ## Hemat konteks — urutan baca
 1. File ini. 2. `docs/PROGRESS.md` — cukup untuk mulai.
-3. Bila perlu, baca sebagian (grep judul `##`): `docs/DEVELOPMENT.md`, `OSCE-Apoteker-3D-Simulator.md` (436 baris, jangan dibaca utuh). `docs/log/` = arsip.
+3. Bila perlu: `docs/DECISIONS.md` (sebelum mengubah perilaku), `docs/DEVELOPMENT.md` (struktur, uji browser, **jebakan teknis**), dokumen desain per bagian (grep `##`, jangan dibaca utuh). `docs/log/` = kronologi & eksperimen gagal.
 
 ## Wajib setelah tiap tugas
-- Perbarui `docs/PROGRESS.md` (Todo + handoff **Sekarang**). Commit kecil, pesan menjelaskan *kenapa*.
+- Perbarui `docs/PROGRESS.md` (Todo, Antrian, handoff **Sekarang**); keputusan baru → `docs/DECISIONS.md`; jebakan baru → DEVELOPMENT §Jebakan. Commit kecil, pesan menjelaskan *kenapa*.
 - `.claude/`: hook SessionStart menyuntik Sekarang/Todo/git; hook Stop mengingatkan update PROGRESS; deny list perintah destruktif.

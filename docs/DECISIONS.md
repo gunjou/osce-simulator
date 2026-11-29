@@ -1,0 +1,43 @@
+# Keputusan yang berlaku
+
+Satu baris: keputusan — alasan. Hapus bila tidak berlaku lagi. Kronologi & eksperimen gagal: `docs/log/`.
+Keputusan produk/desain besar tetap di dokumen desain §Keputusan desain (ubah di sana dulu).
+
+## Proyek & cara kerja
+- Vite + React 19 + TS standalone dulu; disesuaikan ke app Syndrome UKAI saat integrasi — user: versi React mengikuti.
+- Item Todo dikerjakan tuntas tanpa konfirmasi per langkah; konfirmasi untuk dependency baru, hapus file/data, push, di luar Todo — user minta "sekali jalan".
+- Tailwind v4 via `@tailwindcss/vite`, tanpa file config — setup minimal.
+- Howler & dekoder Draco ditunda sampai perlu — YAGNI (bel = Web Audio sintesis).
+- Logika murni dipisah ke file `.ts` + `*.check.ts` (node, tanpa test runner) — cepat dicek tanpa browser.
+
+## Karakter
+- Kenney Blocky Characters 2.0 (CC0, gaya Roblox) — user minta blocky gratis; Quaternius dibuang (tanpa outfit).
+- Kosmetik = tekstur atlas 1024 px, bukan mesh per item; aksesori menonjol nanti = mesh kecil di node bagian tubuh (rigid).
+- Kustomisasi = komposisi atlas di browser (kepala skin Kenney + badan jas apoteker, recolor kulit/hijab/celana) — tanpa file per kombinasi.
+- Loadout & pengaturan di localStorage (zustand `persist`) sampai API `char_loadout` (F1).
+- Karakter (ganti tampilan) ada di halaman menu `/osce/karakter`, bukan Lemari di lobby 3D — lebih cepat dibuat, bisa diakses sebelum masuk game.
+- Skala: karakter 1,6 m (bahu ±0,64 m) → pintu ≥2 m, lorong ≥6 m, ruang station 8×8 m — ukuran nyata terasa sempit untuk blocky + TPV.
+- Animasi dipilih dari kecepatan nyata setelah tabrakan (`gaitFor`), laju klip = kecepatan / kecepatan klip — kaki tidak meluncur, menabrak = berdiri.
+
+## Kontrol & kamera
+- PC: panah = jalan, WASD/tahan klik + geser = kamera, scroll = zoom, E = interaksi, C = mode kamera — pilihan user; tanpa pointer lock (sulit di touchpad).
+- Mode kamera Ikuti default (bisa Bebas); mengalah 1 s setelah input manual, tidak berbalik saat jalan ke arah kamera.
+- HP: kiri = joystick (dorong penuh = lari), kanan = geser kamera; fullscreen pada sentuhan pertama (browser wajib gestur); iPhone = Add to Home Screen.
+- `camState` objek mutable di `engine/rig.ts`, bukan Zustand — dibaca tiap frame tanpa re-render. Kamera interaksi = `camState.shot`.
+
+## Fisika
+- Collider dinding = kotak biasa. Silinder (macet total) & RoundCuboid (tak bisa menjauh dari dinding) bermasalah dengan KCC Rapier 0.19.
+- KCC: offset 0,05, tanpa autostep, snap-to-ground; fallback arah ±25/50/75° bila gerak tertahan di sudut.
+- Collider pintu hanya aktif saat tertutup; pintu station selesai tetap terbuka selama pemain di ruang/ambang — agar tidak terjepit/terkurung.
+
+## Dunia & tampilan
+- Gedung = data (`world/layout.ts`), bukan model .glb — mudah diubah ke 9 station di F1.
+- Tekstur dunia prosedural (canvas), warna dari `world/palette.ts` — tanpa aset gambar. Dinding penuh harus setinggi `WALL_H` (tekstur dipetakan ke tinggi).
+- Gaya visual mengikuti `../v2-landing-ukaisyndrome` (token disalin, bukan paket bersama) — satu merek; sinkronkan manual.
+- Grafis Rendah = tanpa bayangan + dpr 1 (untuk HP).
+
+## Ujian
+- Logika ujian di store Zustand vanilla (`examStore`) murni; efek samping (bel, kamera) lewat `subscribe` di `examEffects.ts`.
+- Isi soal F0 = data lokal contoh (`data/demoExam.ts`), belum divalidasi mentor/apoteker.
+- Scoring F0 (nanti) di frontend sementara; tulis sebagai fungsi murni agar mudah dipindah ke server F1.
+- Layar loading tampil minimal 4,5 s agar 1 tips terbaca — permintaan user.
