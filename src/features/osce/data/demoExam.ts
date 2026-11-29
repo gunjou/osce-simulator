@@ -1,6 +1,9 @@
 // Paket ujian contoh untuk prototipe F0 (lokal). Nanti datang dari API kasus (F1) dan CMS (F2).
+import type { Scenario } from '../state/dialog.ts'
+import kasusDemamAnak from './kasus-demam-anak.json' with { type: 'json' }
+
 export type Template = 'konseling' | 'racik' | 'distribusi'
-export type StationBrief = { no: number; judul: string; template: Template; tujuan: string; kompetensi: string[]; instruksi: string }
+export type StationBrief = { no: number; judul: string; template: Template; tujuan: string; kompetensi: string[]; instruksi: string; scenario?: Scenario }
 export type Exam = { judul: string; bacaDetik: number; stationDetik: number; stations: StationBrief[] }
 
 export const demoExam: Exam = {
@@ -13,6 +16,7 @@ export const demoExam: Exam = {
       tujuan: 'Memberikan pelayanan swamedikasi yang tepat kepada pasien.',
       kompetensi: ['Menggali informasi pasien', 'Memilih obat yang tepat', 'Memberikan KIE'],
       instruksi: 'Seorang ibu datang ke apotek ingin membeli obat untuk anaknya yang demam. Lakukan penggalian informasi, pilih obat yang sesuai, lalu berikan informasi penggunaan obat.',
+      scenario: kasusDemamAnak as Scenario,
     },
     {
       no: 2, judul: 'Skrining dan peracikan resep', template: 'racik',

@@ -11,8 +11,8 @@
 ## Sekarang
 - Status: F0 berjalan (7/9 Todo). Bisa dimainkan: `/osce` = main menu bermerek di atas scene game (Karakter = panel kiri, karakter 3D jadi pratinjau; Mulai = jatuh ke lantai lalu main) (lorong + 3 station berpintu, panel soal, timer, bel, ringkasan). Station masih ruang kosong bertimer.
 - Setengah jadi: tombol Tas (HP & Tab) menunggu inventori; jeda Esc belum; konter & rak Konseling masih balok polos.
-- Langkah persis berikutnya: NPC pasien di ruang Konseling (CharacterModel dengan skin Kenney lain + klip bawaan `idle`, `emote-yes`/`emote-no`, `interact-right`) + `<Interactable>` "Bicara" → kamera dialog `camState.shot` → panel dialog tree dari `scenario_json` lokal (contoh desain §Model data). Lalu event log + scoring.
-- Cek cepat: `npm run build && npm run lint && for f in ui/arrowNav engine/rig engine/interaction state/examStore world/layout character/skinPixels; do node src/features/osce/$f.check.ts; done`
+- Langkah persis berikutnya: event log + scoring rubrik. Bahan sudah ada: `dialogStore.picked` (node, pilihan, tags) = event `dialog_choice`. Buat `state/scoring.ts` murni (aturan `count_tags`, `has_event`, `forbidden`, rumus skor desain §Model data) + rubrik contoh di JSON kasus, lalu layar hasil.
+- Cek cepat: `npm run build && npm run lint && for f in state/dialog ui/arrowNav engine/rig engine/interaction state/examStore world/layout character/skinPixels; do node src/features/osce/$f.check.ts; done`
 - Coba cepat: `npm run dev` → `/osce/play?cepat` (baca 5 s, station 20 s).
 
 ## Roadmap
@@ -39,7 +39,7 @@
 - [x] (tambahan user) Layar loading bergaya game: logo game, panel tips + progres di bawah
 - [x] (tambahan user) Navigasi ala game (`useArrowNav`): panah + Enter + Esc, hover = fokus — main menu, panel Karakter, Pengaturan; jatuh: kamera di bawah plafon + badan tergencet saat mendarat
 - [x] (tambahan user) Tema landing, tekstur dunia, loading bermaskot, main menu, pengaturan
-- [ ] NPC pasien + dialog tree dari JSON lokal
+- [x] NPC pasien + dialog tree dari JSON lokal (`data/kasus-demam-anak.json`, `state/dialog.ts`, `world/Patient.tsx`, `ui/DialogPanel.tsx`)
 - [ ] Event log + scoring rubrik di frontend (sementara) + layar hasil skor
 
 ## Antrian (urut prioritas; konfirmasi user bila ditandai ⚑)
@@ -53,6 +53,7 @@
 8. F1 (setelah gate F0): lihat desain §Fase 1; loadout & pengaturan pindah ke server.
 
 ## Belum diverifikasi
+- Dialog pasien di HP (tombol pilihan tanpa angka, panel bawah) belum dicoba di perangkat nyata. Uji cepat dev: start station lalu teleport pemain ke pasien via `window.__osce.world` (lihat log).
 - Layout HP hanya dicek dengan jendela 844×327 di desktop (tanpa sentuhan): tombol Layar penuh, joystick, notch, dan fullscreen perlu dicoba di HP nyata.
 - Kursi di dalam ruang station belum dilihat langsung; posisi kursi ruang 2–3 sementara sampai furnitur Racik/Distribusi dibuat.
 - Tampilan baru prompt [E], ringkasan, dan dialog keluar belum dilihat di browser. Uji cepat (dev): `window.__osce.exam.getState().openBrief(Date.now())` membuka panel soal tanpa berjalan.

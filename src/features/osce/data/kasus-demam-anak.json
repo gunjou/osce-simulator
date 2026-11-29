@@ -1,0 +1,48 @@
+{
+  "pasien": { "nama": "Ibu Sari", "usia": 34, "avatar": "e" },
+  "keluhan_awal": "Selamat siang. Saya mau beli obat untuk anak saya yang demam.",
+  "dialog": {
+    "start": "n1",
+    "nodes": {
+      "n1": { "npc": "Selamat siang. Saya mau beli obat untuk anak saya yang demam.", "choices": [
+        { "text": "Selamat siang, Bu. Obatnya untuk siapa, dan berapa usianya?", "tags": ["salam", "tanya_pasien", "tanya_usia"], "next": "n2" },
+        { "text": "Ini parasetamol sirup, Bu.", "tags": ["langsung_beri_obat"], "next": "n9" }
+      ] },
+      "n2": { "npc": "Untuk anak saya, Dika. Umurnya 4 tahun, beratnya sekitar 16 kilo.", "choices": [
+        { "text": "Sudah berapa lama demamnya, Bu? Berapa suhunya?", "tags": ["tanya_durasi"], "next": "n3" },
+        { "text": "Baik, saya pilihkan obatnya.", "next": "n6" }
+      ] },
+      "n3": { "npc": "Sejak kemarin sore. Tadi pagi diukur 38,5 derajat.", "choices": [
+        { "text": "Ada keluhan lain, misalnya batuk, muntah, atau kejang?", "tags": ["tanya_gejala"], "next": "n4" },
+        { "text": "Baik, saya pilihkan obatnya.", "next": "n6" }
+      ] },
+      "n4": { "npc": "Hanya rewel dan kurang nafsu makan. Tidak kejang, tidak muntah.", "choices": [
+        { "text": "Apakah Dika punya alergi obat? Sudah diberi obat apa?", "tags": ["tanya_alergi", "tanya_obat_lain"], "next": "n5" },
+        { "text": "Baik, saya pilihkan obatnya.", "next": "n6" }
+      ] },
+      "n5": { "npc": "Tidak ada alergi. Belum diberi obat apa-apa.", "choices": [
+        { "text": "Saya sarankan parasetamol sirup 120 mg/5 ml, Bu.", "tags": ["rekomendasi_obat", "pilih_parasetamol"], "next": "n7" },
+        { "text": "Saya sarankan amoksisilin sirup ya, Bu.", "tags": ["pilih_antibiotik"], "next": "n10" }
+      ] },
+      "n6": { "npc": "Obat apa yang cocok untuk anak saya?", "choices": [
+        { "text": "Saya sarankan parasetamol sirup 120 mg/5 ml, Bu.", "tags": ["rekomendasi_obat", "pilih_parasetamol"], "next": "n7" },
+        { "text": "Saya sarankan amoksisilin sirup ya, Bu.", "tags": ["pilih_antibiotik"], "next": "n10" }
+      ] },
+      "n7": { "npc": "Bagaimana cara minumnya?", "choices": [
+        { "text": "1½ sendok takar (7,5 ml) tiap 4–6 jam bila demam, paling banyak 4 kali sehari. Kocok dulu sebelum diminum.", "tags": ["kie_dosis", "kie_aturan_pakai"], "next": "n8" },
+        { "text": "Diminum 3 kali sehari ya, Bu.", "tags": ["kie_dosis_kurang"], "next": "n8" }
+      ] },
+      "n8": { "npc": "Kalau demamnya tidak turun bagaimana?", "choices": [
+        { "text": "Bila lebih dari 3 hari, atau muncul kejang atau sesak, segera ke dokter. Perbanyak minum dan kompres air hangat.", "tags": ["kie_rujukan", "kie_non_farmakologi"], "next": "end" },
+        { "text": "Tunggu saja, nanti juga turun.", "next": "end" }
+      ] },
+      "n9": { "npc": "Lho, kok tidak ditanya dulu anak saya umur berapa?", "choices": [
+        { "text": "Maaf, Bu. Obatnya untuk siapa, dan berapa usianya?", "tags": ["tanya_pasien", "tanya_usia"], "next": "n2" }
+      ] },
+      "n10": { "npc": "Antibiotik? Bukannya itu harus pakai resep dokter?", "choices": [
+        { "text": "Betul, Bu, maaf. Untuk demam saya sarankan parasetamol sirup 120 mg/5 ml.", "tags": ["rekomendasi_obat", "pilih_parasetamol"], "next": "n7" }
+      ] },
+      "end": { "npc": "Baik, terima kasih banyak atas penjelasannya.", "choices": [] }
+    }
+  }
+}

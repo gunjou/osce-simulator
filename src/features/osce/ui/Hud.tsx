@@ -6,6 +6,7 @@ import { cn } from '../../../components/ui/cn'
 import { interact } from '../engine/interaction'
 import { usePrompt } from '../engine/prompt'
 import { examStore, useExam } from '../state/examStore'
+import { useDialog } from '../state/dialog'
 
 const mmss = (ms: number) => {
   const t = Math.max(0, Math.ceil(ms / 1000))
@@ -19,6 +20,7 @@ export function Hud({ touch }: { touch: boolean }) {
   const [now, setNow] = useState(() => Date.now())
   const { exam, idx, phase, endsAt, results } = useExam((s) => s)
   const prompt = usePrompt()
+  const talking = useDialog((d) => d.node !== null)
   const st = exam.stations[idx]
   const left = endsAt - now
 
@@ -53,7 +55,7 @@ export function Hud({ touch }: { touch: boolean }) {
         </div>
       )}
 
-      {prompt && phase === 'roam' && (touch ? (
+      {prompt && (phase === 'roam' || phase === 'active') && !talking && (touch ? (
         <button type="button" onClick={interact}
           className="right-safe absolute bottom-6 z-30 flex size-20 short:bottom-4 flex-col items-center justify-center gap-1 rounded-full border-4 border-accent-dark bg-accent text-xs font-extrabold text-white text-shadow-xs text-shadow-accent-dark/80 uppercase shadow-lg active:scale-95 active:bg-accent-hover">
           <Hand className="size-7" aria-hidden />Interaksi

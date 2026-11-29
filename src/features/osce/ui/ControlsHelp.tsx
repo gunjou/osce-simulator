@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { cn } from '../../../components/ui/cn'
 import { Key, panel } from './gameUi'
+import { useDialog } from '../state/dialog'
 
 const ROWS: [string[], string][] = [
   [['←', '↑', '↓', '→'], 'Jalan'], [['Shift'], 'Lari'], [['W', 'A', 'S', 'D'], 'Putar kamera'],
@@ -9,12 +10,14 @@ const ROWS: [string[], string][] = [
 
 /** Panduan kontrol PC (pojok kiri bawah); H = sembunyikan/tampilkan. */
 export function ControlsHelp() {
+  const talking = useDialog((d) => d.node !== null)
   const [open, setOpen] = useState(() => !matchMedia('(max-height: 500px)').matches) // layar pendek: tertutup agar tidak menimpa logo
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.code === 'KeyH' && !e.repeat) setOpen((o) => !o) }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
+  if (talking) return null
   return (
     <div className={cn(panel, 'pointer-events-none absolute bottom-4 left-4 z-20 text-xs')}>
       {open && (

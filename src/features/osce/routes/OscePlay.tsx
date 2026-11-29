@@ -10,7 +10,9 @@ import { camState } from '../engine/rig'
 import { Building } from '../world/Building'
 import { InteractionManager } from '../engine/Interactable'
 import { interact } from '../engine/interaction'
-import { bindExamEffects } from '../state/examEffects'
+import { bindDialogCamera, bindExamEffects } from '../state/examEffects'
+import { DialogPanel } from '../ui/DialogPanel'
+import { dialogStore } from '../state/dialog'
 import { Hud } from '../ui/Hud'
 import { LoadingScreen } from '../ui/LoadingScreen'
 import { useReady } from '../engine/ready'
@@ -57,6 +59,7 @@ export default function OscePlay() {
   }
   useEffect(enterMenu, []) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(bindExamEffects, [])
+  useEffect(bindDialogCamera, [])
   const ready = useReady()
   const { progress } = useProgress()
   const [follow, setFollow] = useState(() => settingsStore.getState().kameraIkuti)
@@ -67,7 +70,8 @@ export default function OscePlay() {
       if (e.repeat) return
       if (e.code === 'KeyC') setFollow((f) => !f)
       if (e.code === 'KeyE') interact()
-      if (e.code === 'Escape') escRef.current()
+      // Esc saat percakapan = tutup dialog saja (ditangani DialogPanel), bukan menu
+      if (e.code === 'Escape' && !e.defaultPrevented && dialogStore.getState().node === null) escRef.current()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -100,6 +104,7 @@ export default function OscePlay() {
       </div>
       {touch ? <TouchControls /> : <ControlsHelp />}
       <Hud touch={touch} />
+      <DialogPanel touch={touch} />
       <div className="right-safe absolute top-4 z-30 flex gap-2 short:top-2">
         <GameButton hotkey={touch ? undefined : 'C'} onClick={() => setFollow((f) => !f)} aria-pressed={follow} aria-label={`Mode kamera: ${follow ? 'Ikuti' : 'Bebas'}`}>
           {follow ? <Video className="size-4" aria-hidden /> : <VideoOff className="size-4" aria-hidden />}<span className="hidden sm:inline">{follow ? 'Ikuti' : 'Bebas'}</span>

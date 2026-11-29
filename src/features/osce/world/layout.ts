@@ -41,4 +41,7 @@ export const WALLS: Box[] = [
 ]
 
 // ≥3 m dari dinding ujung agar lengan kamera tidak tertekuk ke kepala saat menghadap +X
+// pasien ruang Konseling: di sisi pengunjung konter, di samping kursi pasien
+export const NPC_POS: [number, number, number] = [-10.4, 0, -3.3]
+
 export const SPAWN: [number, number, number] = [-9, 1, 3]
