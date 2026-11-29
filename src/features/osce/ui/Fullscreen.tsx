@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Maximize } from 'lucide-react'
-import { Button } from '../../../components/ui/Button'
+import { GameButton } from './gameUi'
 
 type FsDoc = Document & { webkitFullscreenElement?: Element | null }
 type FsEl = HTMLElement & { webkitRequestFullscreen?: () => Promise<void> | void }
@@ -42,8 +42,8 @@ export function Fullscreen() {
 
   if (full || !supported()) return null
   return (
-    <Button variant="secondary" size="sm" onClick={() => void enterFullscreen()} className="shadow-sm">
+    <GameButton onClick={() => void enterFullscreen()}>
       <Maximize className="size-4" aria-hidden />Layar penuh
-    </Button>
+    </GameButton>
   )
 }

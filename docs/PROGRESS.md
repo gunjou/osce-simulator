@@ -33,6 +33,7 @@
 - [x] (tambahan user) UI in-game bergaya game (`ui/gameUi.tsx`: panel gelap, keycap, GameButton, GameDialog); panduan kontrol (H), Esc = menu/konfirmasi
 - [x] (tambahan user) Kursi tiap station, lembar instruksi (pajangan) di samping pintu, etiket station per template (`world/Props.tsx`)
 - [x] (tambahan user) Panel soal bergaya papan klip berlogo Syndrome (`ui/BriefBoard.tsx`)
+- [x] (tambahan user) Layout HP landscape: varian `short:` (tinggi ≤500 px), jarak aman notch (`left-safe`/`right-safe`/`pl-safe`), tombol Layar penuh sejak main menu, dialog bisa digulir
 - [x] (tambahan user) Navigasi ala game (`useArrowNav`): panah + Enter + Esc, hover = fokus — main menu, panel Karakter, Pengaturan; jatuh: kamera di bawah plafon + badan tergencet saat mendarat
 - [x] (tambahan user) Tema landing, tekstur dunia, loading bermaskot, main menu, pengaturan
 - [ ] NPC pasien + dialog tree dari JSON lokal
@@ -49,6 +50,7 @@
 8. F1 (setelah gate F0): lihat desain §Fase 1; loadout & pengaturan pindah ke server.
 
 ## Belum diverifikasi
+- Layout HP hanya dicek dengan jendela 844×327 di desktop (tanpa sentuhan): tombol Layar penuh, joystick, notch, dan fullscreen perlu dicoba di HP nyata.
 - Kursi di dalam ruang station belum dilihat langsung; posisi kursi ruang 2–3 sementara sampai furnitur Racik/Distribusi dibuat.
 - Tampilan baru prompt [E], ringkasan, dan dialog keluar belum dilihat di browser. Uji cepat (dev): `window.__osce.exam.getState().openBrief(Date.now())` membuka panel soal tanpa berjalan.
 - Efek mendarat (squash) belum dilihat langsung (terlalu cepat untuk screenshot); layout menu/panel karakter di HP landscape kecil.

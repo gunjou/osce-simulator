@@ -55,7 +55,7 @@ export function Hud({ touch }: { touch: boolean }) {
 
       {prompt && phase === 'roam' && (touch ? (
         <button type="button" onClick={interact}
-          className="absolute right-6 bottom-6 z-30 flex size-20 flex-col items-center justify-center gap-1 rounded-full border-4 border-accent-dark bg-accent text-xs font-extrabold text-ink uppercase shadow-lg active:scale-95 active:bg-accent-hover">
+          className="right-safe absolute bottom-6 z-30 flex size-20 short:bottom-4 flex-col items-center justify-center gap-1 rounded-full border-4 border-accent-dark bg-accent text-xs font-extrabold text-ink uppercase shadow-lg active:scale-95 active:bg-accent-hover">
           <Hand className="size-7" aria-hidden />Interaksi
         </button>
       ) : (

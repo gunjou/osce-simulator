@@ -67,3 +67,4 @@ tools/                            skrip aset node+sharp (labcoat.mjs); jalankan 
 - Aset merek di `public/` (favicon, apple-touch-icon, icon-512) dari landing; `site.webmanifest` = fullscreen landscape.
 
 - Plafon tidak punya collider: raycast lengan kamera tidak menahan kamera di bawah plafon. Fokus kamera dibatasi `MAX_FOCUS_Y` (ThirdPersonCamera) — naikkan bila nanti ada lantai 2/tangga.
+- Overlay yang bisa lebih tinggi dari layar (HP landscape): jangan `items-center` + `overflow-auto` di pembungkus (atas terpotong, tak bisa digulir) — pakai `flex overflow-auto` + `m-auto` di isi.

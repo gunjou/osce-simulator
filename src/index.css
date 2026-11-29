@@ -35,6 +35,13 @@
   --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
+/* layar pendek = HP landscape (tinggi ±360–430 px) */
+@custom-variant short (@media (max-height: 500px));
+/* jarak aman dari notch/punch-hole saat fullscreen landscape */
+@utility left-safe { left: max(1rem, env(safe-area-inset-left)); }
+@utility right-safe { right: max(1rem, env(safe-area-inset-right)); }
+@utility pl-safe { padding-left: max(1.5rem, env(safe-area-inset-left)); }
+
 @layer base {
   html, body, #root { height: 100%; margin: 0; }
   body {

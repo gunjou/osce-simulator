@@ -25,8 +25,8 @@ export function GameButton({ hotkey, primary, children, className, ...p }: Butto
 /** Dialog in-game: judul dengan garis emas, isi, dan baris tombol. */
 export function GameDialog({ id, kicker, title, children, actions, role = 'dialog' }: { id: string; kicker?: string; title: string; children?: ReactNode; actions: ReactNode; role?: 'dialog' | 'alertdialog' }) {
   return (
-    <div className="absolute inset-0 z-50 flex items-center justify-center bg-ink/55 p-4 backdrop-blur-[2px]" role={role} aria-modal="true" aria-labelledby={id}>
-      <div className={cn(panel, 'relative max-h-full w-full max-w-lg overflow-auto')}>
+    <div className="absolute inset-0 z-50 flex overflow-auto bg-ink/55 p-4 backdrop-blur-[2px] short:p-2" role={role} aria-modal="true" aria-labelledby={id}>
+      <div className={cn(panel, 'relative m-auto w-full max-w-lg')}>
         <div className="h-1 bg-linear-to-r from-accent via-accent/60 to-transparent" />
         <div className="px-6 pt-5">
           {kicker && <p className="text-[11px] font-bold tracking-[0.25em] text-accent uppercase">{kicker}</p>}

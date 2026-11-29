@@ -92,17 +92,16 @@ export default function OscePlay() {
       {mode === 'menu' && <MainMenu onStart={start} onCharacter={() => setMode('karakter')} />}
       {mode === 'karakter' && <CharacterCreator onDone={() => setMode('menu')} />}
       {mode === 'play' && <>
-      <div className="absolute top-4 left-4 z-30 flex items-center gap-2">
-        <GameLogo className="w-36 drop-shadow-lg md:w-44" />
-        {touch && <Fullscreen />}
+      <div className="left-safe absolute top-4 z-30 short:top-2">
+        <GameLogo className="w-36 drop-shadow-lg md:w-44 short:w-28" />
       </div>
       {touch ? <TouchControls /> : <ControlsHelp />}
       <Hud touch={touch} />
-      <div className="absolute top-4 right-4 z-30 flex gap-2">
-        <GameButton hotkey="C" onClick={() => setFollow((f) => !f)} aria-pressed={follow} aria-label={`Mode kamera: ${follow ? 'Ikuti' : 'Bebas'}`}>
+      <div className="right-safe absolute top-4 z-30 flex gap-2 short:top-2">
+        <GameButton hotkey={touch ? undefined : 'C'} onClick={() => setFollow((f) => !f)} aria-pressed={follow} aria-label={`Mode kamera: ${follow ? 'Ikuti' : 'Bebas'}`}>
           {follow ? <Video className="size-4" aria-hidden /> : <VideoOff className="size-4" aria-hidden />}<span className="hidden sm:inline">{follow ? 'Ikuti' : 'Bebas'}</span>
         </GameButton>
-        <GameButton hotkey="Esc" onClick={() => escRef.current()} aria-label="Menu">
+        <GameButton hotkey={touch ? undefined : 'Esc'} onClick={() => escRef.current()} aria-label="Menu">
           <Home className="size-4" aria-hidden /><span className="hidden sm:inline">Menu</span>
         </GameButton>
       </div>
@@ -116,6 +115,8 @@ export default function OscePlay() {
         </GameDialog>
       )}
       </>}
+      {/* layar penuh tersedia sejak menu (layar pertama), bukan hanya saat bermain */}
+      {touch && <div className={mode === 'play' ? 'right-safe absolute top-16 z-30 short:top-14' : 'right-safe absolute top-4 z-50 short:top-2'}><Fullscreen /></div>}
       <LoadingScreen progress={progress} done={ready} />
     </div>
   )
