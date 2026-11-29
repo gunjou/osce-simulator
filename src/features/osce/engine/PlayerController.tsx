@@ -1,8 +1,8 @@
 import { useEffect, useRef, type RefObject } from 'react'
-import { useFrame } from '@react-three/fiber'
+import { createPortal, useFrame, useThree } from '@react-three/fiber'
 import { useKeyboardControls } from '@react-three/drei'
 import { CapsuleCollider, RigidBody, useRapier, type RapierRigidBody } from '@react-three/rapier'
-import type { Group } from 'three'
+import type { Group, Mesh, Material } from 'three'
 import type { KinematicCharacterController } from '@dimforge/rapier3d-compat'
 import { touchInput, type Control } from './controls'
 import { playerPos } from './interaction'
@@ -124,6 +124,49 @@ export function PlayerController({ bodyRef, textureUrl, start = [0, 1, 0], froze
       <group ref={model} position={[0, -(HALF + RADIUS), 0]}>
         <Suspense fallback={null}><CharacterModel textureUrl={textureUrl} gait={gait} /></Suspense>
       </group>
+      <FpvArm model={model} gait={gait} />
     </RigidBody>
   )
+}
+
+/** Tangan kanan FPV ala game blok: salinan lengan karakter (skin sama) menempel di pojok kanan bawah kamera,
+ *  bergoyang mengikuti langkah. Digambar di atas dunia agar tidak menembus dinding. */
+function FpvArm({ model, gait }: { model: RefObject<Group | null>; gait: RefObject<Gait> }) {
+  const camera = useThree((s) => s.camera)
+  const scene = useThree((s) => s.scene)
+  const g = useRef<Group>(null)
+  const arm = useRef<Mesh | null>(null)
+  const phase = useRef(0), amp = useRef(0)
+  useFrame((_, dt) => {
+    const group = g.current
+    if (!group) return
+    if (!arm.current) {
+      const src = model.current?.getObjectByName('arm-right') as Mesh | undefined
+      if (!src || !(src.material as Material & { map?: unknown }).map) return // tunggu skin terpasang
+      const m = src.clone()
+      m.material = (src.material as Material).clone()
+      m.material.depthTest = false
+      m.renderOrder = 999
+      m.castShadow = false
+      m.position.set(0, 0, 0)
+      m.scale.setScalar(0.6)
+      arm.current = m
+      group.add(m)
+    }
+    const on = camState.fpv && !camState.shot && !dialogStore.getState().open
+    group.visible = on
+    if (!on) return
+    group.position.copy(camera.position)
+    group.quaternion.copy(camera.quaternion)
+    // goyangan langkah: fase maju sesuai kecepatan klip, amplitudo halus naik/turun
+    const moving = gait.current.motion !== 'idle'
+    amp.current += ((moving ? (gait.current.motion === 'run' ? 1 : 0.6) : 0) - amp.current) * Math.min(1, dt * 8)
+    phase.current += dt * (gait.current.motion === 'run' ? 13 : 9) * gait.current.rate
+    const a = amp.current, m = arm.current
+    // geometri lengan: x -0,4..0, y -1..0,1 (menggantung dari bahu); rotasi +X mengarahkannya ke depan (-Z)
+    m.position.set(0.58 + Math.cos(phase.current) * 0.03 * a, -0.4 + Math.abs(Math.sin(phase.current)) * 0.05 * a, -0.45)
+    m.rotation.set(1.8 + Math.sin(phase.current) * 0.15 * a, 0.1, 0)
+  })
+  // portal ke akar scene: posisi dunia = posisi kamera, bukan relatif ke badan karakter
+  return createPortal(<group ref={g} />, scene)
 }
