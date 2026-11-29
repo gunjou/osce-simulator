@@ -39,7 +39,7 @@
 - [x] (tambahan user) Layar loading bergaya game: logo game, panel tips + progres di bawah
 - [x] (tambahan user) Navigasi ala game (`useArrowNav`): panah + Enter + Esc, hover = fokus — main menu, panel Karakter, Pengaturan; jatuh: kamera di bawah plafon + badan tergencet saat mendarat
 - [x] (tambahan user) Tema landing, tekstur dunia, loading bermaskot, main menu, pengaturan
-- [x] NPC pasien + dialog tree dari JSON lokal (`data/kasus-demam-anak.json`, `state/dialog.ts`, `world/Patient.tsx`, `ui/DialogPanel.tsx`)
+- [x] NPC pasien + dialog tree dari JSON lokal (`data/kasus-demam-anak.json`, `state/dialog.ts`, `ui/DialogPanel.tsx`) — NPC dicabut sementara atas permintaan user (belum dibutuhkan); `world/Patient.tsx` ada di commit 3c09451
 - [ ] Event log + scoring rubrik di frontend (sementara) + layar hasil skor
 
 ## Antrian (urut prioritas; konfirmasi user bila ditandai ⚑)
