@@ -9,10 +9,10 @@
 -->
 
 ## Sekarang
-- Status: F0 berjalan. Karakter Kenney Blocky dengan 3 skin apoteker (pria, wanita, hijab), pilih via `?skin=`; dokumen desain rev. 3 sudah mengikuti model skin tekstur.
+- Status: F0 berjalan. Gedung: lorong 20×4 m + 3 ruang station 6×6 m berpintu & papan nomor; ruang 1 Konseling berisi konter + rak (`world/`). Dicek di Chrome.
 - Setengah jadi: tombol Interaksi & Tas HP (menunggu sistem interaksi).
-- Langkah persis berikutnya: lorong low-poly + 3 pintu + ruang Konseling ≥5×5 m.
-- Cek cepat kondisi: `npm run build && npm run lint && node src/features/osce/engine/rig.check.ts`
+- Langkah persis berikutnya: sistem interaksi (prompt "[E]" + kamera interaksi + tombol HP), timer, bel, panel soal di pintu (pintu jadi bisa terkunci/terbuka).
+- Cek cepat kondisi: `npm run build && npm run lint && node src/features/osce/engine/rig.check.ts && node src/features/osce/world/layout.check.ts`
 
 ## Roadmap
 1. [ ] F0 Prototipe (3–4 mgg) — gate: 1 kasus konseling main sampai skor, PC & HP
@@ -28,7 +28,7 @@
 - [x] Karakter blocky + skin jas apoteker (pria, wanita, hijab) + animasi idle/jalan/lari (Kenney Blocky)
 - [x] Character controller third-person + kamera follow dengan collision dinding
 - [x] Kontrol PC & HP (joystick + touch kamera), overlay landscape
-- [ ] Lorong low-poly + 3 pintu + 1 ruang Konseling (≥5×5 m)
+- [x] Lorong low-poly + 3 pintu + 1 ruang Konseling (≥5×5 m)
 - [ ] Sistem interaksi ("[E]" + kamera interaksi), timer, bel, panel soal di pintu
 - [ ] NPC pasien + dialog tree dari JSON lokal
 - [ ] Event log + scoring rubrik di frontend (sementara) + layar hasil sederhana
@@ -40,8 +40,10 @@
 - 2026-11-29 Kontrol HP: joystick nipplejs kiri (dorong penuh = lari), geser kanan = kamera, overlay portrait (Tailwind `portrait:`)
 - 2026-11-29 Karakter Kenney Blocky (CC0): `character/CharacterModel.tsx`, skin = tekstur atlas; `texture-apoteker.png` hasil recolor skin q (`tools/labcoat.mjs`)
 - 2026-11-29 Skin `apoteker-wanita` & `apoteker-hijab` (`tools/skins-wanita.mjs`); dokumen desain rev. 3; aset Quaternius dibersihkan
+- 2026-11-29 `world/layout.ts` (data gedung + `wallX` berpintu, dicek `layout.check.ts`) + `world/Building.tsx` (lantai berwarna per template, papan canvas, furnitur Konseling)
 
 ## Keputusan
+- Gedung didefinisikan sebagai data (`world/layout.ts`), bukan model .glb — mudah diubah ke 9 station di F1; papan nomor pakai canvas 2D (tanpa font CDN).
 - Karakter: Kenney Blocky Characters 2.0 (CC0, gaya Roblox) menggantikan Quaternius — user minta blocky gratis. 1 model rigid + 27 animasi; kosmetik = tekstur atlas 1024 px, bukan mesh per item.
 - Skin baru dibuat dengan melukis/recolor atlas 2D (tanpa Blender). Detail `public/models/README.md`.
 - Status kamera (`camState`) objek mutable di `engine/rig.ts`, bukan Zustand — dibaca tiap frame, tanpa re-render.
