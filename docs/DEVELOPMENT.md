@@ -13,6 +13,10 @@ npm install   # Node 22+
 | `npm run lint` | oxlint |
 | `npm run preview` | Preview hasil build |
 
+## Deploy (VPS)
+- https://osce.ukaisyndrome.id: Nginx menyajikan langsung `dist/` di folder clone VPS (`~/Project/ukai-syndrome/osce-simulator`), SPA fallback `try_files … /index.html`, `/assets/` cache 1 tahun, `index.html` no-cache, HTTPS certbot. www-data perlu izin telusur folder home.
+- Update: push ke `main`, lalu di VPS `./deploy.sh` (pull ff-only → `npm ci` → tsc → build ke `dist-new` → tukar ke `dist`; berhenti bila ada perubahan lokal).
+
 ## Struktur
 ```
 src/main.tsx                      router = osceRoutes (service tersendiri)
