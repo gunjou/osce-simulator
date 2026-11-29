@@ -1,7 +1,5 @@
 import { useEffect, useRef } from 'react'
 import nipplejs from 'nipplejs'
-import { RotateCw } from 'lucide-react'
-import { Logo } from '../../../components/ui/Logo'
 import { touchInput } from '../engine/controls'
 import { CAM, camState, clamp, markManualCam } from '../engine/rig'
 
@@ -38,12 +36,6 @@ export function TouchControls() {
         onPointerUp={() => { last.current = null }}
         onPointerCancel={() => { last.current = null }}
       />
-      <div className="tone-brand absolute inset-0 z-50 hidden flex-col items-center justify-center gap-4 p-6 text-center portrait:flex">
-        <Logo className="size-14" />
-        <RotateCw className="size-10 text-highlight" aria-hidden />
-        <p className="text-lg font-bold">Putar perangkat ke mode landscape</p>
-        <p className="text-sm text-fg-muted">Simulator OSCE dimainkan dalam posisi mendatar.</p>
-      </div>
     </>
   )
 }

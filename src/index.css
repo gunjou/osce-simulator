@@ -117,3 +117,11 @@
   .mascot-page { opacity: 0; }
 }
 @keyframes fade-in { from { opacity: 0; transform: translateY(4px); } }
+
+/* layar "putar perangkat": ponsel tegak -> mendatar -> tahan -> kembali */
+.rotate-phone { animation: rotate-phone 2.4s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+@keyframes rotate-phone { 0%, 15% { transform: rotate(0); } 45%, 80% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
+/* kilau menyapu tombol layar penuh */
+.shine { animation: shine 2.8s ease-in-out infinite; }
+@keyframes shine { 0%, 60% { left: -50%; } 100% { left: 150%; } }
+@media (prefers-reduced-motion: reduce) { .rotate-phone, .shine { animation: none; } }

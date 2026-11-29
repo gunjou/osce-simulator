@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Maximize } from 'lucide-react'
-import { GameButton } from './gameUi'
 
 type FsDoc = Document & { webkitFullscreenElement?: Element | null }
 type FsEl = HTMLElement & { webkitRequestFullscreen?: () => Promise<void> | void }
@@ -42,8 +41,12 @@ export function Fullscreen() {
 
   if (full || !supported()) return null
   return (
-    <GameButton onClick={() => void enterFullscreen()}>
-      <Maximize className="size-4" aria-hidden />Layar penuh
-    </GameButton>
+    <button type="button" onClick={() => void enterFullscreen()} aria-label="Layar penuh"
+      className="group relative flex h-11 items-center gap-2 overflow-hidden rounded-lg border-2 border-accent bg-ink/75 pr-3 pl-1.5 text-xs font-extrabold tracking-wider text-white uppercase shadow-[0_0_18px_rgb(234_179_8/0.35)] backdrop-blur-md active:scale-95">
+      {/* kilau menyapu berkala agar tombol menarik perhatian */}
+      <span className="shine pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/25" aria-hidden />
+      <span className="relative grid size-8 place-items-center rounded-md bg-accent text-ink"><Maximize className="size-5 animate-pulse" aria-hidden /></span>
+      <span className="relative leading-tight">Layar<br />penuh</span>
+    </button>
   )
 }
