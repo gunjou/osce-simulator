@@ -6,7 +6,7 @@ import { isTouchDevice, keyMap } from '../engine/controls'
 import { TouchControls } from '../ui/TouchControls'
 import { PlayerController } from '../engine/PlayerController'
 import { ThirdPersonCamera } from '../engine/ThirdPersonCamera'
-import { camState } from '../engine/rig'
+import { camState, clampPitch } from '../engine/rig'
 import { Building } from '../world/Building'
 import { InteractionManager } from '../engine/Interactable'
 import { interact } from '../engine/interaction'
@@ -17,7 +17,7 @@ import { Hud } from '../ui/Hud'
 import { LoadingScreen } from '../ui/LoadingScreen'
 import { useReady } from '../engine/ready'
 import { Fullscreen } from '../ui/Fullscreen'
-import { Home, Video, VideoOff } from 'lucide-react'
+import { Eye, Home, PersonStanding, Video, VideoOff } from 'lucide-react'
 import { MainMenu } from './MainMenu'
 import { CharacterCreator } from './CharacterCreator'
 import { SettingsPanel } from '../ui/SettingsPanel'
@@ -65,11 +65,17 @@ export default function OscePlay() {
   const { progress } = useProgress()
   const [follow, setFollow] = useState(() => settingsStore.getState().kameraIkuti)
   useEffect(() => { camState.follow = follow }, [follow])
+  const [fpv, setFpv] = useState(false)
+  useEffect(() => { camState.fpv = fpv; camState.pitch = clampPitch(fpv ? 0 : 0.35) }, [fpv]) // ganti mode: pandangan lurus / sudut TPV default
   useEffect(() => {
     if (mode !== 'play') return
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat) return
       if (e.code === 'KeyC') setFollow((f) => !f)
+      if (e.code === 'KeyV') setFpv((f) => !f)
+      // Spasi = lompat: lepas fokus tombol HUD (mis. FPV/TPV) agar spasi tidak ikut mengkliknya
+      const el = document.activeElement
+      if (e.code === 'Space' && el instanceof HTMLButtonElement && !dialogStore.getState().open && ['roam', 'active'].includes(examStore.getState().phase)) el.blur()
       if (e.code === 'KeyE') interact()
       // Esc saat percakapan = tutup dialog saja (ditangani DialogPanel), bukan menu
       if (e.code === 'Escape' && !e.defaultPrevented && !dialogStore.getState().open) escRef.current()
@@ -109,6 +115,9 @@ export default function OscePlay() {
       <div className="right-safe absolute top-4 z-30 flex gap-2 short:top-2">
         <GameButton hotkey={touch ? undefined : 'C'} onClick={() => setFollow((f) => !f)} aria-pressed={follow} aria-label={`Mode kamera: ${follow ? 'Ikuti' : 'Bebas'}`}>
           {follow ? <Video className="size-4" aria-hidden /> : <VideoOff className="size-4" aria-hidden />}<span className="hidden sm:inline">{follow ? 'Ikuti' : 'Bebas'}</span>
+        </GameButton>
+        <GameButton hotkey={touch ? undefined : 'V'} onClick={() => setFpv((f) => !f)} aria-pressed={fpv} aria-label={`Sudut pandang: ${fpv ? 'orang pertama' : 'orang ketiga'}`}>
+          {fpv ? <Eye className="size-4" aria-hidden /> : <PersonStanding className="size-4" aria-hidden />}<span className="hidden sm:inline">{fpv ? 'FPV' : 'TPV'}</span>
         </GameButton>
         <GameButton hotkey={touch ? undefined : 'Esc'} onClick={() => escRef.current()} aria-label="Menu">
           <Home className="size-4" aria-hidden /><span className="hidden sm:inline">Menu</span>

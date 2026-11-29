@@ -4,8 +4,8 @@ import { Key, panel } from './gameUi'
 import { useDialog } from '../state/dialog'
 
 const ROWS: [string[], string][] = [
-  [['←', '↑', '↓', '→'], 'Jalan'], [['Shift'], 'Lari'], [['W', 'A', 'S', 'D'], 'Putar kamera'],
-  [['Klik + geser'], 'Putar kamera'], [['Scroll'], 'Zoom'], [['E'], 'Interaksi'], [['C'], 'Mode kamera'], [['Esc'], 'Menu'],
+  [['←', '↑', '↓', '→'], 'Jalan'], [['Shift'], 'Lari'], [['Spasi'], 'Lompat'], [['W', 'A', 'S', 'D'], 'Putar kamera'],
+  [['Klik + geser'], 'Putar kamera'], [['Scroll'], 'Zoom'], [['E'], 'Interaksi'], [['C'], 'Mode kamera'], [['V'], 'FPV / TPV'], [['Esc'], 'Menu'],
 ]
 
 /** Panduan kontrol PC (pojok kiri bawah); H = sembunyikan/tampilkan. */

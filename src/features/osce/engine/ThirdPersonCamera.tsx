@@ -6,9 +6,10 @@ import type { Control } from './controls'
 import { Vector3 } from 'three'
 import { WALL_H } from '../world/layout'
 import { settingsStore } from '../state/settings'
-import { CAM, armDir, camState, clamp, markManualCam, nextArm } from './rig'
+import { CAM, armDir, camState, clamp, clampPitch, markManualCam, nextArm } from './rig'
 
 const FOCUS_Y = 0.55 // di atas pusat kapsul ≈ tinggi bahu
+const EYE_Y = 0.62 // FPV: tinggi mata ≈ 1,42 m dari lantai
 // plafon tanpa collider: fokus dibatasi setinggi bahu berdiri, jadi saat karakter dijatuhkan kamera tetap di bawah plafon
 const MAX_FOCUS_Y = WALL_H - 1.9
 const SENS = 0.005 // rad per piksel geser
@@ -36,11 +37,12 @@ export function ThirdPersonCamera({ target }: { target: RefObject<RapierRigidBod
       const k = SENS * settingsStore.getState().sensitivitas
       camState.yaw -= (e.clientX - last.x) * k
       markManualCam()
-      camState.pitch = clamp(camState.pitch + (e.clientY - last.y) * k, CAM.minPitch, CAM.maxPitch)
+      camState.pitch = clampPitch(camState.pitch + (e.clientY - last.y) * k)
       last = { id: e.pointerId, x: e.clientX, y: e.clientY }
     }
     const up = () => { last = null }
-    const wheel = (e: WheelEvent) => { camState.dist = clamp(camState.dist + e.deltaY * 0.003, CAM.minDist, CAM.maxDist) }
+    const wheel = (e: WheelEvent) => {
+      if (camState.fpv) return camState.dist = clamp(camState.dist + e.deltaY * 0.003, CAM.minDist, CAM.maxDist) }
     el.addEventListener('pointerdown', down)
     el.addEventListener('pointermove', move)
     el.addEventListener('pointerup', up)
@@ -59,7 +61,7 @@ export function ThirdPersonCamera({ target }: { target: RefObject<RapierRigidBod
     if (k.camLeft || k.camRight || k.camUp || k.camDown) markManualCam()
     const sens = settingsStore.getState().sensitivitas
     camState.yaw += (+k.camLeft - +k.camRight) * KEY_YAW * sens * dt
-    camState.pitch = clamp(camState.pitch + (+k.camUp - +k.camDown) * KEY_PITCH * sens * dt, CAM.minPitch, CAM.maxPitch)
+    camState.pitch = clampPitch(camState.pitch + (+k.camUp - +k.camDown) * KEY_PITCH * sens * dt)
     const p = body.translation()
     focus.current.lerp({ x: p.x, y: Math.min(p.y + FOCUS_Y, MAX_FOCUS_Y), z: p.z } as Vector3, Math.min(1, dt * 15))
     const [ax, ay, az] = armDir(camState.yaw, camState.pitch)
@@ -68,8 +70,14 @@ export function ThirdPersonCamera({ target }: { target: RefObject<RapierRigidBod
     const hit = world.castRay(new rapier.Ray(f, { x: ax, y: ay, z: az }), camState.dist, true, undefined, undefined, undefined, body)
     camState.arm = nextArm(camState.arm, camState.dist, hit ? hit.timeOfImpact : null, dt)
     const t = tmp.current
-    t.pos.set(f.x + ax * camState.arm, f.y + ay * camState.arm, f.z + az * camState.arm)
-    t.look.copy(f)
+    if (camState.fpv) {
+      // mata karakter; melihat berlawanan arah lengan kamera (yaw/pitch sama dengan TPV)
+      t.pos.set(p.x, p.y + EYE_Y, p.z)
+      t.look.set(p.x - ax, p.y + EYE_Y - ay, p.z - az)
+    } else {
+      t.pos.set(f.x + ax * camState.arm, f.y + ay * camState.arm, f.z + az * camState.arm)
+      t.look.copy(f)
+    }
     // transisi halus ke/dari kamera interaksi
     const shot = camState.shot
     blend.current += ((shot ? 1 : 0) - blend.current) * Math.min(1, dt * 4)

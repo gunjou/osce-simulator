@@ -6,12 +6,17 @@ export const CAM = { minPitch: -0.3, maxPitch: 1.1, minDist: 1.5, maxDist: 6, wa
 export type Vec3 = [number, number, number]
 /** Posisi kamera tetap untuk interaksi (panel soal, dialog, dsb.); null = kamera TPV biasa. */
 export type Shot = { pos: Vec3; look: Vec3 } | null
-export const camState = { yaw: 0, pitch: 0.35, dist: 4, arm: 4, follow: true, manualAt: 0, shot: null as Shot }
+// fpv: kamera di mata karakter (tombol V), seperti game blok
+export const camState = { yaw: 0, pitch: 0.35, dist: 4, arm: 4, follow: true, fpv: false, manualAt: 0, shot: null as Shot }
 
 /** Tandai pemain sedang memutar kamera sendiri -> mode ikuti mengalah sebentar. */
 export const markManualCam = () => { camState.manualAt = performance.now() }
 
 export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
+
+const FPV_PITCH = 1.3 // FPV: bebas mendongak/menunduk ±75°
+/** Batasi pitch sesuai mode kamera. */
+export const clampPitch = (p: number) => camState.fpv ? clamp(p, -FPV_PITCH, FPV_PITCH) : clamp(p, CAM.minPitch, CAM.maxPitch)
 
 /** Offset kamera dari titik fokus (satuan vektor) untuk yaw/pitch. */
 export function armDir(yaw: number, pitch: number): [number, number, number] {

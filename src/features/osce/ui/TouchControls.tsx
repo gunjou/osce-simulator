@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
 import nipplejs from 'nipplejs'
+import { ChevronsUp } from 'lucide-react'
 import { touchInput } from '../engine/controls'
 import { settingsStore } from '../state/settings'
-import { CAM, camState, clamp, markManualCam } from '../engine/rig'
+import { camState, clampPitch, markManualCam } from '../engine/rig'
 
 const SENS = 0.006
 
@@ -32,12 +33,16 @@ export function TouchControls() {
           const k = SENS * settingsStore.getState().sensitivitas
           camState.yaw -= (e.clientX - l.x) * k
           markManualCam()
-          camState.pitch = clamp(camState.pitch + (e.clientY - l.y) * k, CAM.minPitch, CAM.maxPitch)
+          camState.pitch = clampPitch(camState.pitch + (e.clientY - l.y) * k)
           last.current = { id: e.pointerId, x: e.clientX, y: e.clientY }
         }}
         onPointerUp={() => { last.current = null }}
         onPointerCancel={() => { last.current = null }}
       />
+      <button type="button" aria-label="Lompat" onPointerDown={(e) => { e.stopPropagation(); touchInput.jump = true }}
+        className="right-safe absolute bottom-30 z-30 grid size-14 touch-none place-items-center rounded-full border-2 border-white/40 bg-black/35 text-white select-none active:scale-95 active:bg-accent short:bottom-26">
+        <ChevronsUp className="size-7" aria-hidden />
+      </button>
     </>
   )
 }

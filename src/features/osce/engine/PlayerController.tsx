@@ -12,7 +12,7 @@ import { FOLLOW, MOVE, approach, rotateXZ, camState, clamp, followYaw, gaitFor, 
 import { Suspense } from 'react'
 import { CharacterModel } from '../character/CharacterModel'
 
-const GRAVITY = 20, TURN = 10, LAND_V = 6
+const GRAVITY = 20, TURN = 10, LAND_V = 6, JUMP_V = 6 // lompatan ±0,9 m
 const SLIP_ANGLES = [25, -25, 50, -50, 75, -75]
 const HIDE_ARM = 0.9 // kamera lebih dekat dari ini -> sembunyikan karakter agar tidak menembus kepala
 const RADIUS = 0.3, HALF = 0.5 // kapsul tinggi total 1.6 m (sama dengan model)
@@ -24,6 +24,7 @@ export function PlayerController({ bodyRef, textureUrl, start = [0, 1, 0], froze
   const ctrl = useRef<KinematicCharacterController | null>(null)
   const model = useRef<Group>(null)
   const vy = useRef(0)
+  const grounded = useRef(false)
   const squash = useRef(0) // 1 = baru mendarat keras, meluruh ke 0
   const [, getKeys] = useKeyboardControls<Control>()
 
@@ -44,7 +45,7 @@ export function PlayerController({ bodyRef, textureUrl, start = [0, 1, 0], froze
     const dt = Math.min(rawDt, 0.05)
     const phase = examStore.getState().phase
     const locked = frozen || phase === 'reading' || phase === 'finished' || dialogStore.getState().open // panel/dialog terbuka: karakter diam // panel soal / hasil terbuka: karakter diam
-    const k = locked ? { forward: false, back: false, left: false, right: false, run: false } : getKeys()
+    const k = locked ? { forward: false, back: false, left: false, right: false, run: false, jump: false } : getKeys()
     const ti = locked ? { x: 0, y: 0 } : touchInput
     const fwd = clamp(+k.forward - +k.back + ti.y, -1, 1)
     const side = clamp(+k.right - +k.left + ti.x, -1, 1)
@@ -56,12 +57,15 @@ export function PlayerController({ bodyRef, textureUrl, start = [0, 1, 0], froze
     const v = vel.current, rate = dx || dz ? MOVE.accel : MOVE.decel
     v.x = approach(v.x, dx * speed, rate, dt)
     v.z = approach(v.z, dz * speed, rate, dt)
+    if ((k.jump || (!locked && touchInput.jump)) && grounded.current) { vy.current = JUMP_V; grounded.current = false }
+    touchInput.jump = false
     vy.current -= GRAVITY * dt
 
     const collider = body.collider(0)
     const want = { x: v.x * dt, y: vy.current * dt, z: v.z * dt }
     c.computeColliderMovement(collider, want)
-    if (c.computedGrounded()) {
+    grounded.current = c.computedGrounded() && vy.current <= 0 // saat naik jangan dianggap menapak (lompatan terpotong)
+    if (grounded.current) {
       if (vy.current < -LAND_V) squash.current = Math.min(1, -vy.current / 15) // mendarat: badan tergencet sesaat
       vy.current = 0
     }
@@ -89,13 +93,13 @@ export function PlayerController({ bodyRef, textureUrl, start = [0, 1, 0], froze
     gait.current = gaitFor(real)
 
     const sp = Math.hypot(v.x, v.z)
-    if (camState.follow && sp > 0.5 && performance.now() - camState.manualAt > FOLLOW.pauseMs) {
+    if (camState.follow && !camState.fpv && sp > 0.5 && performance.now() - camState.manualAt > FOLLOW.pauseMs) {
       camState.yaw = followYaw(camState.yaw, Math.atan2(v.x, v.z), sp / MOVE.run, dt)
     }
 
     if (!model.current) return
     // saat bercakap kamera menyorot pasien: sembunyikan pemain agar tidak menghalangi
-    model.current.visible = !dialogStore.getState().open && (!!camState.shot || camState.arm > HIDE_ARM)
+    model.current.visible = !dialogStore.getState().open && (!!camState.shot || (!camState.fpv && camState.arm > HIDE_ARM))
     squash.current = Math.max(0, squash.current - dt * 4)
     const q = Math.sin(squash.current * Math.PI) * squash.current // turun lalu memantul balik
     model.current.scale.set(1 + q * 0.25, 1 - q * 0.35, 1 + q * 0.25)
