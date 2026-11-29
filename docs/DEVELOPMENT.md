@@ -19,7 +19,8 @@ src/main.tsx               entry + router (`/` → `/osce/play`)
 src/index.css              Tailwind v4 (@import "tailwindcss")
 src/features/osce/routes.tsx   route lazy modul osce
 src/features/osce/routes/   OscePlay (ruang uji + player + kamera)
-src/features/osce/character/ CharacterModel (glb + animasi, crossfade)
+src/features/osce/character/ CharacterModel (Kenney blocky glb + skin tekstur, crossfade animasi)
+tools/                        skrip aset (labcoat.mjs: recolor skin)
 src/features/osce/ui/       TouchControls (joystick, kamera sentuh, overlay portrait)
 src/features/osce/engine/   PlayerController, ThirdPersonCamera, controls (keymap), rig.ts (matematika murni) + rig.check.ts (node)
 ```

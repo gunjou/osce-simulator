@@ -7,12 +7,12 @@ import type { KinematicCharacterController } from '@dimforge/rapier3d-compat'
 import { touchInput, type Control } from './controls'
 import { camState, clamp, moveDir } from './rig'
 import { Suspense } from 'react'
-import { CharacterModel, type Body, type Motion } from '../character/CharacterModel'
+import { CharacterModel, type Motion } from '../character/CharacterModel'
 
 const WALK = 2.2, RUN = 4.5, GRAVITY = 20, TURN = 12
 const RADIUS = 0.3, HALF = 0.6 // kapsul tinggi total 1.8 m
 
-export function PlayerController({ bodyRef, body = 'female', start = [0, 1, 0] }: { bodyRef: RefObject<RapierRigidBody | null>; body?: Body; start?: [number, number, number] }) {
+export function PlayerController({ bodyRef, skin = 'apoteker', start = [0, 1, 0] }: { bodyRef: RefObject<RapierRigidBody | null>; skin?: string; start?: [number, number, number] }) {
   const motion = useRef<Motion>('idle')
   const { world } = useRapier()
   const ctrl = useRef<KinematicCharacterController | null>(null)
@@ -63,7 +63,7 @@ export function PlayerController({ bodyRef, body = 'female', start = [0, 1, 0] }
       <CapsuleCollider args={[HALF, RADIUS]} />
       {/* kaki di dasar kapsul */}
       <group ref={model} position={[0, -(HALF + RADIUS), 0]}>
-        <Suspense fallback={null}><CharacterModel body={body} motion={motion} /></Suspense>
+        <Suspense fallback={null}><CharacterModel skin={skin} motion={motion} /></Suspense>
       </group>
     </RigidBody>
   )

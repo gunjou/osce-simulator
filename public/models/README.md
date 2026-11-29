@@ -1,9 +1,9 @@
-# Aset model (sementara, prototipe F0)
+# Aset model
 
-Sumber: Quaternius, lisensi **CC0 1.0** (public domain), unduh 2026-11-29 dari itch.io.
-- `char_male.glb`, `char_female.glb` ← Universal Base Characters [Standard], `Superhero_*_FullBody.gltf`
-- `anims.glb` ← Universal Animation Library [Standard], `UAL1_Standard.glb` (tanpa root motion);
-  hanya klip: Idle_Loop, Walk_Loop, Jog_Fwd_Loop, Idle_Talking_Loop, Interact, PickUp_Table
-
-Konversi (gltf-transform): normal/roughness map dibuang, tekstur → WebP 512 px, mesh meshopt (didekode drei `useGLTF`).
-Skeleton sama (65 tulang, gaya UE: root, pelvis, spine_01..). Item/outfit baru harus di-skin ke skeleton ini.
+## `blocky/` — karakter peserta (dipakai)
+Sumber: Kenney **Blocky Characters 2.0**, lisensi **CC0 1.0**, unduh 2026-11-29 dari kenney.nl (`License-Kenney.txt`).
+- `character.glb` = `character-a.glb` asli: 6 bagian rigid (head, torso, arm/leg kiri-kanan) + 27 animasi
+  (dipakai: idle, walk, sprint; siap untuk nanti: pick-up, interact-right, emote-yes/no, sit).
+- `Textures/texture-a..r.png` = 18 skin asli (atlas 1024 px berlabel Head/Torso/Arm/Leg, mirip skin Roblox/Minecraft).
+- `Textures/texture-apoteker.png` = turunan skin `q` (jas hitam → jas putih, kemeja → biru muda), dibuat dengan skrip recolor sharp.
+Kustomisasi karakter = ganti/lukis tekstur atlas; model & animasi sama untuk semua skin.
