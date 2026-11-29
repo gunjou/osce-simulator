@@ -9,7 +9,7 @@
 -->
 
 ## Sekarang
-- Status: F0 berjalan. Gedung: lorong 20×4 m + 3 ruang station 6×6 m berpintu & papan nomor; ruang 1 Konseling berisi konter + rak (`world/`). Dicek di Chrome.
+- Status: F0 berjalan. Gedung: lorong 26×6 m + 3 ruang station 8×8 m (pintu 2 m) & papan nomor; ruang 1 Konseling berisi konter + rak (`world/`). Karakter 1,6 m. Dicek di Chrome.
 - Setengah jadi: tombol Interaksi & Tas HP (menunggu sistem interaksi).
 - Langkah persis berikutnya: sistem interaksi (prompt "[E]" + kamera interaksi + tombol HP), timer, bel, panel soal di pintu (pintu jadi bisa terkunci/terbuka).
 - Cek cepat kondisi: `npm run build && npm run lint && node src/features/osce/engine/rig.check.ts && node src/features/osce/world/layout.check.ts`
@@ -41,8 +41,10 @@
 - 2026-11-29 Karakter Kenney Blocky (CC0): `character/CharacterModel.tsx`, skin = tekstur atlas; `texture-apoteker.png` hasil recolor skin q (`tools/labcoat.mjs`)
 - 2026-11-29 Skin `apoteker-wanita` & `apoteker-hijab` (`tools/skins-wanita.mjs`); dokumen desain rev. 3; aset Quaternius dibersihkan
 - 2026-11-29 `world/layout.ts` (data gedung + `wallX` berpintu, dicek `layout.check.ts`) + `world/Building.tsx` (lantai berwarna per template, papan canvas, furnitur Konseling)
+- 2026-11-29 Skala dunia disesuaikan: karakter 1,6 m (kapsul ikut), pintu 2 m, lorong 6 m, ruang 8×8 m, dinding 3,5 m
 
 ## Keputusan
+- Skala: karakter blocky 1,6 m (bahu ±0,64 m) → pintu ≥2 m, lorong ≥6 m, ruang station 8×8 m — ukuran 'nyata' terasa sempit untuk proporsi blocky + kamera TPV.
 - Gedung didefinisikan sebagai data (`world/layout.ts`), bukan model .glb — mudah diubah ke 9 station di F1; papan nomor pakai canvas 2D (tanpa font CDN).
 - Karakter: Kenney Blocky Characters 2.0 (CC0, gaya Roblox) menggantikan Quaternius — user minta blocky gratis. 1 model rigid + 27 animasi; kosmetik = tekstur atlas 1024 px, bukan mesh per item.
 - Skin baru dibuat dengan melukis/recolor atlas 2D (tanpa Blender). Detail `public/models/README.md`.

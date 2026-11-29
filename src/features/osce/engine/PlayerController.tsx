@@ -10,7 +10,7 @@ import { Suspense } from 'react'
 import { CharacterModel, type Motion } from '../character/CharacterModel'
 
 const WALK = 2.2, RUN = 4.5, GRAVITY = 20, TURN = 12
-const RADIUS = 0.3, HALF = 0.6 // kapsul tinggi total 1.8 m
+const RADIUS = 0.3, HALF = 0.5 // kapsul tinggi total 1.6 m (sama dengan model)
 
 export function PlayerController({ bodyRef, skin = 'apoteker', start = [0, 1, 0] }: { bodyRef: RefObject<RapierRigidBody | null>; skin?: string; start?: [number, number, number] }) {
   const motion = useRef<Motion>('idle')

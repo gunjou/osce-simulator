@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { CanvasTexture, SRGBColorSpace } from 'three'
 import { CuboidCollider, RigidBody } from '@react-three/rapier'
-import { DOOR_H, ROOM, STATIONS, WALLS, type Box } from './layout'
+import { CORRIDOR, DOOR_H, ROOM, STATIONS, WALLS, type Box } from './layout'
 
 function Solid({ b, color }: { b: Box; color: string }) {
   return (
@@ -24,7 +24,7 @@ function Sign({ no, nama, x }: { no: number; nama: string; x: number }) {
   }, [no, nama])
   return (
     <mesh position={[x, DOOR_H + 0.4, 0.12]}>
-      <planeGeometry args={[1.8, 0.45]} />
+      <planeGeometry args={[2.4, 0.6]} />
       <meshBasicMaterial map={map} />
     </mesh>
   )
@@ -34,9 +34,9 @@ function Sign({ no, nama, x }: { no: number; nama: string; x: number }) {
 function KonselingRoom({ x }: { x: number }) {
   return (
     <>
-      <Solid b={{ p: [x - 0.9, 0.5, -3.6], s: [3.4, 1, 0.6] }} color="#0e7490" />
-      <Solid b={{ p: [x, 1, -ROOM.d + 0.35], s: [4, 2, 0.5] }} color="#a16207" />
-      {[-1.5, -0.5, 0.5, 1.5].map((dx) => (
+      <Solid b={{ p: [x - 1, 0.5, -4.5], s: [4.4, 1, 0.7] }} color="#0e7490" />
+      <Solid b={{ p: [x, 1, -ROOM.d + 0.35], s: [5, 2, 0.5] }} color="#a16207" />
+      {[-2, -1, 0, 1, 2].map((dx) => (
         <mesh key={dx} position={[x + dx, 1.3, -ROOM.d + 0.65]}><boxGeometry args={[0.3, 0.25, 0.15]} /><meshStandardMaterial color="#f87171" /></mesh>
       ))}
     </>
@@ -47,10 +47,10 @@ export function Building() {
   return (
     <>
       <RigidBody type="fixed" colliders={false}>
-        <CuboidCollider args={[15, 0.5, 15]} position={[0, -0.5, 0]} />
+        <CuboidCollider args={[20, 0.5, 20]} position={[0, -0.5, 0]} />
       </RigidBody>
       {/* lantai lorong + tiap ruang (warna penanda template) */}
-      <mesh receiveShadow rotation-x={-Math.PI / 2} position={[0, 0.001, 2]}><planeGeometry args={[20, 4]} /><meshStandardMaterial color="#cbd5e1" /></mesh>
+      <mesh receiveShadow rotation-x={-Math.PI / 2} position={[0, 0.001, CORRIDOR.z1 / 2]}><planeGeometry args={[CORRIDOR.x1 - CORRIDOR.x0, CORRIDOR.z1]} /><meshStandardMaterial color="#cbd5e1" /></mesh>
       {STATIONS.map((s) => (
         <mesh key={s.no} receiveShadow rotation-x={-Math.PI / 2} position={[s.x, 0.001, -ROOM.d / 2]}><planeGeometry args={[ROOM.w, ROOM.d]} /><meshStandardMaterial color={s.warna} /></mesh>
       ))}

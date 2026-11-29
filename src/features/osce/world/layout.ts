@@ -2,7 +2,8 @@
 
 export type Box = { p: [number, number, number]; s: [number, number, number] }
 
-export const WALL_H = 3, WALL_T = 0.2, DOOR_W = 1.4, DOOR_H = 2.2
+// Ukuran diperbesar untuk karakter blocky (bahu ±0,64 m): pintu 2 m, lorong 6 m, ruang 8×8 m.
+export const WALL_H = 3.5, WALL_T = 0.2, DOOR_W = 2, DOOR_H = 2.6
 
 /** Dinding sepanjang sumbu X di posisi z, dari x0 ke x1, dengan lubang pintu (tengah di x) + ambang atas. */
 export function wallX(z: number, x0: number, x1: number, doors: number[] = []): Box[] {
@@ -21,21 +22,22 @@ export function wallX(z: number, x0: number, x1: number, doors: number[] = []): 
 /** Dinding sepanjang sumbu Z di posisi x (tanpa pintu). */
 export const wallZ = (x: number, z0: number, z1: number): Box => ({ p: [x, WALL_H / 2, (z0 + z1) / 2], s: [WALL_T, WALL_H, z1 - z0] })
 
-// Lorong x -10..10, z 0..4. Ruang station di utara (z -6..0), lebar 6 m, pintu di tengah tiap ruang.
+// Lorong x -13..13, z 0..6. Ruang station di utara (z -8..0), lebar 8 m, pintu di tengah tiap ruang.
 export const STATIONS = [
-  { no: 1, nama: 'Konseling', x: -6, warna: '#d1fae5' },
+  { no: 1, nama: 'Konseling', x: -8, warna: '#d1fae5' },
   { no: 2, nama: 'Racik', x: 0, warna: '#fef3c7' },
-  { no: 3, nama: 'Distribusi', x: 6, warna: '#e0e7ff' },
+  { no: 3, nama: 'Distribusi', x: 8, warna: '#e0e7ff' },
 ] as const
-export const ROOM = { w: 6, d: 6 }
+export const ROOM = { w: 8, d: 8 }
+export const CORRIDOR = { x0: -13, x1: 13, z1: 6 }
 
 export const WALLS: Box[] = [
-  ...wallX(0, -10, 10, STATIONS.map((s) => s.x)), // dinding lorong utara (berpintu)
-  ...wallX(4, -10, 10), // dinding lorong selatan
-  wallZ(-10, 0, 4), wallZ(10, 0, 4), // ujung lorong
-  ...wallX(-ROOM.d, -9, 9), // dinding belakang ruang
-  ...[-9, -3, 3, 9].map((x) => wallZ(x, -ROOM.d, 0)), // sekat antar ruang
+  ...wallX(0, CORRIDOR.x0, CORRIDOR.x1, STATIONS.map((s) => s.x)), // dinding lorong utara (berpintu)
+  ...wallX(CORRIDOR.z1, CORRIDOR.x0, CORRIDOR.x1), // dinding lorong selatan
+  wallZ(CORRIDOR.x0, 0, CORRIDOR.z1), wallZ(CORRIDOR.x1, 0, CORRIDOR.z1), // ujung lorong
+  ...wallX(-ROOM.d, -12, 12), // dinding belakang ruang
+  ...[-12, -4, 4, 12].map((x) => wallZ(x, -ROOM.d, 0)), // sekat antar ruang
 ]
 
 // ≥3 m dari dinding ujung agar lengan kamera tidak tertekuk ke kepala saat menghadap +X
-export const SPAWN: [number, number, number] = [-6.5, 1, 2]
+export const SPAWN: [number, number, number] = [-9, 1, 3]

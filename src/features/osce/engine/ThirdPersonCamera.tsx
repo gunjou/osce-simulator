@@ -4,7 +4,7 @@ import { useRapier, type RapierRigidBody } from '@react-three/rapier'
 import { Vector3 } from 'three'
 import { CAM, armDir, camState, clamp, nextArm } from './rig'
 
-const FOCUS_Y = 0.7 // di atas pusat kapsul ≈ tinggi bahu
+const FOCUS_Y = 0.55 // di atas pusat kapsul ≈ tinggi bahu
 const SENS = 0.0025
 
 export function ThirdPersonCamera({ target }: { target: RefObject<RapierRigidBody | null> }) {

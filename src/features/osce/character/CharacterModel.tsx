@@ -48,8 +48,8 @@ export function CharacterModel({ skin, motion }: { skin: string; motion: RefObje
     current.current = next
   })
 
-  // model asli tinggi 2 m -> 1,8 m
-  return <group ref={root} scale={0.9}><primitive object={model} /></group>
+  // model asli tinggi 2 m -> 1,6 m (kepala/bahu blocky lebar, jadi dibuat lebih pendek)
+  return <group ref={root} scale={0.8}><primitive object={model} /></group>
 }
 
 useGLTF.preload(MODEL)
