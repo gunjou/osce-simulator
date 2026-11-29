@@ -19,6 +19,7 @@ src/main.tsx               entry + router (`/` → `/osce/play`)
 src/index.css              Tailwind v4 (@import "tailwindcss")
 src/features/osce/routes.tsx   route lazy modul osce
 src/features/osce/routes/   OscePlay (ruang uji + player + kamera)
+src/features/osce/character/ CharacterModel (glb + animasi, crossfade)
 src/features/osce/ui/       TouchControls (joystick, kamera sentuh, overlay portrait)
 src/features/osce/engine/   PlayerController, ThirdPersonCamera, controls (keymap), rig.ts (matematika murni) + rig.check.ts (node)
 ```
@@ -27,3 +28,4 @@ src/features/osce/engine/   PlayerController, ThirdPersonCamera, controls (keyma
 - Setiap aksi peserta = event `{t_ms, tipe, payload}`; tipe event lihat desain §Gameplay.
 - Kasus & rubrik = data JSON; jangan hardcode isi kasus di komponen.
 - Route 3D di-lazy load (`React.lazy`) agar bundle three.js tidak ikut halaman lain.
+- Aset .glb di `public/models/` (asal & cara konversi: `public/models/README.md`). Dimuat via drei `useGLTF` (meshopt otomatis).

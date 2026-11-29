@@ -9,9 +9,9 @@
 -->
 
 ## Sekarang
-- Status: F0 berjalan. Player + kamera TPV + kontrol PC & HP selesai. Kontrol HP (`ui/TouchControls.tsx`) belum dites di HP fisik.
-- Setengah jadi: tombol Interaksi & Tas di HP menunggu sistem interaksi.
-- Langkah persis berikutnya: tes di HP (`npm run dev -- --host`, buka IP LAN); lalu lorong low-poly + 3 pintu + ruang Konseling ≥5×5 m.
+- Status: F0 berjalan. Karakter ber-rig Quaternius (CC0) + animasi idle/jalan/lari menggantikan kapsul; dicek di Chrome.
+- Setengah jadi: tombol Interaksi & Tas HP (menunggu sistem interaksi). Karakter masih tubuh dasar (pakaian dalam, tanpa rambut) — jas apoteker, celana, rambut belum ada.
+- Langkah persis berikutnya: lorong low-poly + 3 pintu + ruang Konseling ≥5×5 m. Paralel: putuskan sumber outfit jas apoteker (lihat Keputusan).
 - Cek cepat kondisi: `npm run build && npm run lint && node src/features/osce/engine/rig.check.ts`
 
 ## Roadmap
@@ -25,7 +25,7 @@
 ## Todo (fase berjalan: 0 — Prototipe)
 - [x] Setup R3F + Rapier + Zustand + Tailwind (project Vite)
 - [x] Feature folder `osce` + lazy route `/osce/play`
-- [ ] Base character rig + 1 set item dasar + animasi idle/jalan/lari (Mixamo)
+- [~] Base character rig + animasi idle/jalan/lari (Quaternius) — item dasar (jas, celana, rambut) belum
 - [x] Character controller third-person + kamera follow dengan collision dinding
 - [x] Kontrol PC & HP (joystick + touch kamera), overlay landscape
 - [ ] Lorong low-poly + 3 pintu + 1 ruang Konseling (≥5×5 m)
@@ -38,8 +38,11 @@
 - 2026-11-29 Feature folder `src/features/osce/` + lazy route `/osce/play` (chunk 3D terpisah)
 - 2026-11-29 PlayerController (Rapier KinematicCharacterController) + ThirdPersonCamera (raycast spring arm) + `engine/rig.ts` (matematika murni, dicek `rig.check.ts`)
 - 2026-11-29 Kontrol HP: joystick nipplejs kiri (dorong penuh = lari), geser kanan = kamera, overlay portrait (Tailwind `portrait:`)
+- 2026-11-29 `character/CharacterModel.tsx` + `public/models/` (char_male/female ~180 KB, anims 1,5 MB) dari Quaternius CC0, crossfade idle/walk/run
 
 ## Keputusan
+- Rig & animasi: Quaternius UBC + UAL (CC0, skeleton UE-style 65 tulang) menggantikan Mixamo — tanpa login, boleh komersial. Outfit/item wajib di-skin ke skeleton ini.
+- Konversi aset dengan gltf-transform (di luar proyek): WebP 512 px, tanpa normal map, meshopt — target HP. Detail `public/models/README.md`.
 - Status kamera (`camState`) objek mutable di `engine/rig.ts`, bukan Zustand — dibaca tiap frame, tanpa re-render.
 - Aturan kerja: item Todo dikerjakan tuntas tanpa konfirmasi per langkah; konfirmasi hanya untuk dependency, hapus, push, di luar Todo — user minta "sekali jalan".
 - Vite + React 19 + TS standalone dulu; disesuaikan ke app Syndrome UKAI saat integrasi — versi React mengikuti, user konfirmasi tidak masalah.

@@ -6,11 +6,14 @@ import type { Group } from 'three'
 import type { KinematicCharacterController } from '@dimforge/rapier3d-compat'
 import { touchInput, type Control } from './controls'
 import { camState, clamp, moveDir } from './rig'
+import { Suspense } from 'react'
+import { CharacterModel, type Body, type Motion } from '../character/CharacterModel'
 
 const WALK = 2.2, RUN = 4.5, GRAVITY = 20, TURN = 12
 const RADIUS = 0.3, HALF = 0.6 // kapsul tinggi total 1.8 m
 
-export function PlayerController({ bodyRef, start = [0, 1, 0] }: { bodyRef: RefObject<RapierRigidBody | null>; start?: [number, number, number] }) {
+export function PlayerController({ bodyRef, body = 'female', start = [0, 1, 0] }: { bodyRef: RefObject<RapierRigidBody | null>; body?: Body; start?: [number, number, number] }) {
+  const motion = useRef<Motion>('idle')
   const { world } = useRapier()
   const ctrl = useRef<KinematicCharacterController | null>(null)
   const model = useRef<Group>(null)
@@ -35,7 +38,9 @@ export function PlayerController({ bodyRef, start = [0, 1, 0] }: { bodyRef: RefO
     const side = clamp(+k.right - +k.left + touchInput.x, -1, 1)
     const [dx, dz] = moveDir(fwd, side, camState.yaw)
     // joystick ditekan penuh = lari, seperti Shift
-    const speed = k.run || Math.hypot(touchInput.x, touchInput.y) > 0.9 ? RUN : WALK
+    const running = k.run || Math.hypot(touchInput.x, touchInput.y) > 0.9
+    const speed = running ? RUN : WALK
+    motion.current = dx || dz ? (running ? 'run' : 'walk') : 'idle'
     vy.current -= GRAVITY * dt
 
     const collider = body.collider(0)
@@ -56,10 +61,9 @@ export function PlayerController({ bodyRef, start = [0, 1, 0] }: { bodyRef: RefO
   return (
     <RigidBody ref={bodyRef} type="kinematicPosition" colliders={false} position={start} enabledRotations={[false, false, false]}>
       <CapsuleCollider args={[HALF, RADIUS]} />
-      {/* placeholder karakter sampai base rig .glb siap */}
-      <group ref={model}>
-        <mesh castShadow><capsuleGeometry args={[RADIUS, HALF * 2]} /><meshStandardMaterial color="#f8fafc" /></mesh>
-        <mesh position={[0, 0.55, 0.25]}><boxGeometry args={[0.2, 0.08, 0.1]} /><meshStandardMaterial color="#0f172a" /></mesh>
+      {/* kaki di dasar kapsul */}
+      <group ref={model} position={[0, -(HALF + RADIUS), 0]}>
+        <Suspense fallback={null}><CharacterModel body={body} motion={motion} /></Suspense>
       </group>
     </RigidBody>
   )
