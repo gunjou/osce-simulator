@@ -125,3 +125,6 @@
 .shine { animation: shine 2.8s ease-in-out infinite; }
 @keyframes shine { 0%, 60% { left: -50%; } 100% { left: 150%; } }
 @media (prefers-reduced-motion: reduce) { .rotate-phone, .shine { animation: none; } }
+/* titik-titik "memuat..." */
+.loading-dots::after { content: ''; animation: loading-dots 1.2s steps(4) infinite; }
+@keyframes loading-dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
