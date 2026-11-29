@@ -2,7 +2,7 @@
   "name": "OSCE Simulator · Syndrome UKAI",
   "short_name": "OSCE Syndrome",
   "icons": [{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }],
-  "start_url": "/osce/play",
+  "start_url": "/osce",
   "display": "fullscreen",
   "orientation": "landscape",
   "theme_color": "#a11d1d",
