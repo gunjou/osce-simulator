@@ -93,20 +93,24 @@ export function PlayerController({ bodyRef, textureUrl, start = [0, 1, 0], froze
     gait.current = gaitFor(real)
 
     const sp = Math.hypot(v.x, v.z)
-    if (camState.follow && !camState.fpv && sp > 0.5 && performance.now() - camState.manualAt > FOLLOW.pauseMs) {
+    if (camState.follow && sp > 0.5 && performance.now() - camState.manualAt > FOLLOW.pauseMs) {
       camState.yaw = followYaw(camState.yaw, Math.atan2(v.x, v.z), sp / MOVE.run, dt)
     }
 
     if (!model.current) return
     // saat bercakap kamera menyorot pasien: sembunyikan pemain agar tidak menghalangi
-    model.current.visible = !dialogStore.getState().open && (!!camState.shot || (!camState.fpv && camState.arm > HIDE_ARM))
+    const fpv = camState.fpv && !camState.shot
+    model.current.visible = !dialogStore.getState().open && (!!camState.shot || fpv || camState.arm > HIDE_ARM)
+    // FPV: kepala disembunyikan (kamera di dalamnya); badan, tangan & kaki tetap terlihat berayun
+    const head = model.current.getObjectByName('head')
+    if (head) head.visible = !fpv
     squash.current = Math.max(0, squash.current - dt * 4)
     const q = Math.sin(squash.current * Math.PI) * squash.current // turun lalu memantul balik
     model.current.scale.set(1 + q * 0.25, 1 - q * 0.35, 1 + q * 0.25)
     if (frozen) model.current.rotation.y = 0 // menu: menghadap kamera (+Z)
-    // karakter menghadap arah gerak nyata
-    if (Math.hypot(v.x, v.z) > 0.3) {
-      const target = Math.atan2(v.x, v.z)
+    // TPV: menghadap arah gerak nyata; FPV: selalu menghadap arah pandang (maju = -armDir)
+    if (fpv || Math.hypot(v.x, v.z) > 0.3) {
+      const target = fpv ? camState.yaw + Math.PI : Math.atan2(v.x, v.z)
       let diff = target - model.current.rotation.y
       diff = Math.atan2(Math.sin(diff), Math.cos(diff))
       model.current.rotation.y += diff * Math.min(1, dt * TURN)

@@ -9,7 +9,7 @@ import { settingsStore } from '../state/settings'
 import { CAM, armDir, camState, clamp, clampPitch, markManualCam, nextArm } from './rig'
 
 const FOCUS_Y = 0.55 // di atas pusat kapsul ≈ tinggi bahu
-const EYE_Y = 0.62 // FPV: tinggi mata ≈ 1,42 m dari lantai
+const EYE_Y = 0.62, EYE_FWD = 0.12 // FPV: tinggi mata ≈ 1,42 m dari lantai
 // plafon tanpa collider: fokus dibatasi setinggi bahu berdiri, jadi saat karakter dijatuhkan kamera tetap di bawah plafon
 const MAX_FOCUS_Y = WALL_H - 1.9
 const SENS = 0.005 // rad per piksel geser
@@ -61,7 +61,8 @@ export function ThirdPersonCamera({ target }: { target: RefObject<RapierRigidBod
     if (k.camLeft || k.camRight || k.camUp || k.camDown) markManualCam()
     const sens = settingsStore.getState().sensitivitas
     camState.yaw += (+k.camLeft - +k.camRight) * KEY_YAW * sens * dt
-    camState.pitch = clampPitch(camState.pitch + (+k.camUp - +k.camDown) * KEY_PITCH * sens * dt)
+    // FPV: W = mendongak (pitch turun), kebalikan TPV yang menaikkan kamera
+    camState.pitch = clampPitch(camState.pitch + (+k.camUp - +k.camDown) * (camState.fpv ? -1 : 1) * KEY_PITCH * sens * dt)
     const p = body.translation()
     focus.current.lerp({ x: p.x, y: Math.min(p.y + FOCUS_Y, MAX_FOCUS_Y), z: p.z } as Vector3, Math.min(1, dt * 15))
     const [ax, ay, az] = armDir(camState.yaw, camState.pitch)
@@ -72,8 +73,10 @@ export function ThirdPersonCamera({ target }: { target: RefObject<RapierRigidBod
     const t = tmp.current
     if (camState.fpv) {
       // mata karakter; melihat berlawanan arah lengan kamera (yaw/pitch sama dengan TPV)
-      t.pos.set(p.x, p.y + EYE_Y, p.z)
-      t.look.set(p.x - ax, p.y + EYE_Y - ay, p.z - az)
+      // sedikit di depan wajah agar tangan & badan tidak terpotong bidang dekat kamera
+      const fx = -Math.sin(camState.yaw) * EYE_FWD, fz = -Math.cos(camState.yaw) * EYE_FWD
+      t.pos.set(p.x + fx, p.y + EYE_Y, p.z + fz)
+      t.look.set(t.pos.x - ax, t.pos.y - ay, t.pos.z - az)
     } else {
       t.pos.set(f.x + ax * camState.arm, f.y + ay * camState.arm, f.z + az * camState.arm)
       t.look.copy(f)

@@ -33,7 +33,7 @@ Keputusan produk/desain besar tetap di dokumen desain §Keputusan desain (ubah d
 - KCC: offset 0,05, tanpa autostep, snap-to-ground; fallback arah ±25/50/75° bila gerak tertahan di sudut.
 - Collider pintu hanya aktif saat tertutup; pintu station selesai tetap terbuka selama pemain di ruang/ambang — agar tidak terjepit/terkurung.
 
-- FPV/TPV (V) + lompat (Spasi, ±0,9 m) — user 2026-11-29. FPV: kamera di mata (1,42 m), model disembunyikan, kamera-ikuti & zoom nonaktif, pitch ±75°. Lompat di bawah ambang pintu (2,6 m) aman; plafon tanpa collider.
+- FPV/TPV (V) + lompat (Spasi, ±0,9 m) — user 2026-11-29. FPV: kamera di mata (1,42 m) +0,12 m ke depan, hanya kepala disembunyikan (badan, tangan, kaki terlihat berayun), badan menghadap arah pandang, kamera-ikuti tetap jalan (C), zoom nonaktif, pitch ±75°, W/S terbalik dari TPV (W = mendongak). Lompat di bawah ambang pintu (2,6 m) aman; plafon tanpa collider.
 
 ## Dunia & tampilan
 - Gedung = data (`world/layout.ts`), bukan model .glb — mudah diubah ke 9 station di F1.
