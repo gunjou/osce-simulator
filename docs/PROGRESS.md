@@ -47,8 +47,10 @@
 - 2026-11-29 Mode kamera Ikuti (default) / Bebas: tombol pojok kanan atas atau C; `followYaw` mengalah 1 s setelah input kamera manual, tidak berbalik saat jalan ke arah kamera
 - 2026-11-29 Interaksi & alur station: `engine/interaction.ts` + `<Interactable>`, `state/examStore.ts` (fase roam/reading/active/finished, dicek), `world/Door.tsx` (pintu geser kinematic + panah), `ui/Hud.tsx` (timer, prompt E / tombol HP, panel soal, ringkasan), bel Web Audio
 - 2026-11-29 Anti-nyangkut: offset KCC 0,05 tanpa autostep, collider pintu nonaktif saat terbuka, pintu tak menutup selama pemain di ambang, fallback arah ±25/50/75° saat gerak tertahan di sudut tajam; list kusen visual
+- 2026-11-29 Layar penuh di HP/tablet: sentuhan pertama → fullscreen + kunci landscape (Android), tombol "Layar penuh" bila keluar (`ui/Fullscreen.tsx`); meta standalone untuk iPhone (Home Screen)
 
 ## Keputusan
+- Fullscreen dipicu sentuhan pertama (browser mewajibkan gestur). iPhone Safari tak mendukung Fullscreen API halaman → jalur iPhone = Add to Home Screen (meta standalone).
 - Collider dinding tetap kotak biasa. Silinder (macet total) dan RoundCuboid (tak bisa menjauh dari dinding) bermasalah dengan character controller Rapier 0.19; sudut tajam ditangani fallback arah di `PlayerController`.
 - Logika ujian di store Zustand vanilla (`examStore`), efek samping (bel, kamera) lewat `subscribe` di `examEffects.ts` — store tetap murni & bisa dites node.
 - Pintu station selesai tetap terbuka selama pemain di dalam ruang, terkunci setelah keluar — agar pemain tidak terkurung saat bel habis.

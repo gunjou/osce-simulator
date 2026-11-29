@@ -12,6 +12,7 @@ import { InteractionManager } from '../engine/Interactable'
 import { interact } from '../engine/interaction'
 import { bindExamEffects } from '../state/examEffects'
 import { Hud } from '../ui/Hud'
+import { Fullscreen } from '../ui/Fullscreen'
 import { SPAWN } from '../world/layout'
 
 export default function OscePlay() {
@@ -46,6 +47,7 @@ export default function OscePlay() {
           </Physics>
         </Canvas>
       </KeyboardControls>
+      {touch && <Fullscreen />}
       {touch ? <TouchControls /> : (
         <div className="pointer-events-none absolute bottom-4 left-4 max-w-xs rounded bg-white/90 px-3 py-2 text-xs leading-5 text-slate-800">
           ← → ↑ ↓ jalan · Shift lari · WASD atau tahan klik + geser putar kamera · Scroll zoom · E interaksi · C mode kamera
