@@ -9,11 +9,11 @@
 -->
 
 ## Sekarang
-- Status: F0 berjalan (7/9 Todo). Bisa dimainkan: `/osce` = main menu bermerek di atas scene game (Karakter = panel kiri, karakter 3D jadi pratinjau; Mulai = jatuh ke lantai lalu main) (lorong + 3 station berpintu, panel soal, timer, bel, ringkasan). Station masih ruang kosong bertimer.
-- Setengah jadi: tombol Tas (HP & Tab) menunggu inventori; jeda Esc belum; konter & rak Konseling masih balok polos.
-- Langkah persis berikutnya: event log + scoring rubrik. Bahan sudah ada: `dialogStore.picked` (node, pilihan, tags) = event `dialog_choice`. Buat `state/scoring.ts` murni (aturan `count_tags`, `has_event`, `forbidden`, rumus skor desain §Model data) + rubrik contoh di JSON kasus, lalu layar hasil.
+- Status: F0 8/9 Todo. `/osce` = main menu di atas scene → Mulai (karakter jatuh) → lorong 3 station berpintu, panel soal papan klip, timer, bel, ringkasan. Station masih ruang kosong bertimer; NPC pasien dicabut sementara.
+- Setengah jadi: tombol Tas menunggu inventori; jeda Esc = konfirmasi keluar saja; konter & rak Konseling balok polos; meja Racik/Distribusi belum ada.
+- Langkah persis berikutnya: event log + scoring rubrik. ⚠ Gate F0 butuh 1 kasus konseling main sampai skor — tanpa NPC tak ada `dialog_choice`; tanyakan user: pulihkan NPC atau skor dari event lain dulu. Lalu `state/scoring.ts` murni (`count_tags`, `has_event`, `forbidden`, rumus desain §Model data) + rubrik di JSON kasus + layar hasil.
 - Cek cepat: `npm run build && npm run lint && for f in state/dialog ui/arrowNav engine/rig engine/interaction state/examStore world/layout character/skinPixels; do node src/features/osce/$f.check.ts; done`
-- Coba cepat: `npm run dev` → `/osce/play?cepat` (baca 5 s, station 20 s).
+- Coba cepat: `npm run dev` → `/osce?cepat` (baca 5 s, station 20 s); dev: `window.__osce.exam.getState().openBrief(Date.now())` membuka panel soal.
 
 ## Roadmap
 1. [ ] F0 Prototipe — gate: 1 kasus konseling main sampai skor, PC & HP
@@ -23,45 +23,33 @@
 
 ## Todo (fase berjalan: 0 — Prototipe)
 - [x] Setup R3F + Rapier + Zustand + Tailwind; feature folder + lazy route
-- [x] Karakter blocky + skin apoteker + animasi idle/jalan/lari (+ kustomisasi wajah/kulit/hijab/celana)
+- [x] Karakter blocky + animasi; kustomisasi 18 karakter Kenney (wajah & pakaian bebas, kulit, hijab, celana)
 - [x] Character controller third-person + kamera follow dengan collision dinding
 - [x] Kontrol PC & HP (joystick + touch kamera), overlay landscape, fullscreen
-- [x] Lorong + 3 pintu + ruang Konseling
+- [x] Lorong + 3 pintu + ruang Konseling (+ kursi, etiket per template, lembar instruksi)
 - [x] Sistem interaksi ("[E]" + kamera interaksi), timer, bel, panel soal di pintu
-- [x] (tambahan user) Menu & karakter di dalam scene game + efek jatuh saat mulai
-- [x] (tambahan user) Main menu bergaya game + logo game; 18 karakter Kenney (wajah & pakaian bebas); semua pilihan karakter berupa tile bergambar
-- [x] (tambahan user) UI in-game bergaya game (`ui/gameUi.tsx`: panel gelap, keycap, GameButton, GameDialog); panduan kontrol (H), Esc = menu/konfirmasi
-- [x] (tambahan user) Kursi tiap station, lembar instruksi (pajangan) di samping pintu, etiket station per template (`world/Props.tsx`)
-- [x] (tambahan user) Panel soal bergaya papan klip berlogo Syndrome (`ui/BriefBoard.tsx`)
-- [x] (tambahan user) Layout HP landscape: varian `short:` (tinggi ≤500 px), jarak aman notch (`left-safe`/`right-safe`/`pl-safe`), tombol Layar penuh sejak main menu, dialog bisa digulir
-- [x] (tambahan user) Tombol Layar penuh bergaya game (kilau) + layar "Putar perangkat" beranimasi (`ui/RotateHint.tsx`, tampil juga di menu)
-- [x] (tambahan user) Pengaturan bergaya game (baris ◀ nilai ▶, slider volume & sensitivitas kamera, tampilkan FPS); Karakter & Pengaturan = panel samping seragam (`ui/SidePanel.tsx`), kepala & tombol Simpan tetap, isi bergulir (HP)
-- [x] (tambahan user) Layar loading bergaya game: logo game, panel tips + progres di bawah
-- [x] (tambahan user) Navigasi ala game (`useArrowNav`): panah + Enter + Esc, hover = fokus — main menu, panel Karakter, Pengaturan; jatuh: kamera di bawah plafon + badan tergencet saat mendarat
-- [x] (tambahan user) Tema landing, tekstur dunia, loading bermaskot, main menu, pengaturan
-- [x] NPC pasien + dialog tree dari JSON lokal (`data/kasus-demam-anak.json`, `state/dialog.ts`, `ui/DialogPanel.tsx`) — NPC dicabut sementara atas permintaan user (belum dibutuhkan); `world/Patient.tsx` ada di commit 3c09451
+- [x] (tambahan user) Tampilan game profesional: menu/karakter/pengaturan di scene, logo lumpang & alu, UI in-game, navigasi panah, layout HP — rincian `docs/log/2026-11.md` §22
+- [x] NPC pasien + dialog tree dari JSON lokal — NPC dicabut sementara atas permintaan user (pulihkan `world/Patient.tsx` dari `3c09451`); data & logika dialog tetap
 - [ ] Event log + scoring rubrik di frontend (sementara) + layar hasil skor
 
 ## Antrian (urut prioritas; konfirmasi user bila ditandai ⚑)
-1. Rapikan konter & rak Konseling; NPC pasien dicabut sementara (pulihkan `world/Patient.tsx` dari 3c09451 bila dibutuhkan).
-2. Event log + scoring rubrik + layar hasil (Todo) — fungsi murni + check; aturan desain §Model data (`count_tags`, `has_event`, ...).
-3. ⚑ Hubungkan remote GitHub + push (repo baru lokal).
+1. Event log + scoring rubrik + layar hasil (Todo) — fungsi murni + check; aturan desain §Model data (`count_tags`, `has_event`, ...).
+2. ⚑ Hubungkan remote GitHub + push (repo baru lokal).
+3. Furnitur: konter & rak Konseling, meja Racik/Distribusi (posisi kursi ruang 2–3 menyesuaikan).
 4. Jeda (Esc) + tombol Tas/inventori (desain §Kontrol).
 5. Uji di perangkat nyata: joystick, tombol Interaksi, fullscreen/landscape, overlay portrait, fps HP menengah (target ≥30, grafis Rendah), suara bel.
 6. Optimasi bundle: chunk 3D ±0,9–1,1 MB gzip (peringatan Vite >500 kB).
 7. F1 (setelah gate F0): lihat desain §Fase 1; loadout & pengaturan pindah ke server.
 
 ## Belum diverifikasi
-- Dialog pasien di HP (tombol pilihan tanpa angka, panel bawah) belum dicoba di perangkat nyata. Uji cepat dev: start station lalu teleport pemain ke pasien via `window.__osce.world` (lihat log).
 - Layout HP hanya dicek dengan jendela 844×327 di desktop (tanpa sentuhan): tombol Layar penuh, joystick, notch, dan fullscreen perlu dicoba di HP nyata.
 - Kursi di dalam ruang station belum dilihat langsung; posisi kursi ruang 2–3 sementara sampai furnitur Racik/Distribusi dibuat.
-- Tampilan baru prompt [E], ringkasan, dan dialog keluar belum dilihat di browser. Uji cepat (dev): `window.__osce.exam.getState().openBrief(Date.now())` membuka panel soal tanpa berjalan.
+- Tampilan prompt [E], ringkasan, dialog keluar; sensitivitas kamera & volume bel (nilai baru) belum dicek langsung.
 - Efek mendarat (squash) belum dilihat langsung (terlalu cepat untuk screenshot); layout menu/panel karakter di HP landscape kecil.
 - Suara bel (tidak terdengar oleh tes otomatis); semua fitur sentuh di HP/tablet nyata; durasi loading di koneksi lambat; kecepatan putar kamera di touchpad nyata (`SENS`, `KEY_YAW`).
 
 ## Selesai (terbaru; lengkap di docs/log/2026-11.md)
-- 2026-11-29 Main menu + buat karakter (komposisi atlas runtime) + pengaturan + tombol Menu (`bbb02b7`)
-- 2026-11-29 Loading bermaskot, minimal 4,5 s (`bccb3af`, `2259ecc`)
-- 2026-11-29 Tekstur prosedural lantai/dinding, plafon, pencahayaan (`80e5d43`)
-- 2026-11-29 Tema landing Syndrome (`fde8a21`); fullscreen HP (`0a03a99`); anti-nyangkut (`ca4cc0c`)
-- 2026-11-29 Dokumentasi serah terima: `docs/log/2026-11.md`, `docs/DECISIONS.md`, antrian, jebakan teknis
+- 2026-11-29 Pengaturan bergaya game + volume/sensitivitas/FPS (`48805ab`, `aa20827`); hapus file tak terpakai (`2a0faeb`)
+- 2026-11-29 Logo lumpang & alu + favicon (`dd5c2c5`, `64d5bd7`); NPC + dialog lalu dicabut (`3c09451`, `300a22a`)
+- 2026-11-29 Panel soal papan klip, kursi/etiket/lembar instruksi, layout HP & layar putar (`62306a3`, `4143186`, `de31ea2`, `7c81dd1`)
+- 2026-11-29 Menu/karakter di scene + efek jatuh, 18 karakter, UI in-game & navigasi panah (`25b9eb3`…`4dfdacb`)

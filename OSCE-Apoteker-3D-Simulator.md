@@ -1,6 +1,6 @@
 # OSCE Apoteker 3D Simulator — Dokumen Proyek
 
-Versi: 29 November 2026 (rev. 4: main menu + halaman Karakter menggantikan Lemari di lobby; status F0)
+Versi: 29 November 2026 (rev. 5: main menu & Karakter jadi overlay di scene game; status F0)
 
 ## Ringkasan proyek
 
@@ -87,7 +87,7 @@ Semua keputusan di bawah ini sudah disepakati. Perubahan terhadapnya harus dicat
 | Interaksi pasien | Dialog pilihan dulu, chat AI menyusul (Fase 5) | Aman dan terukur, rubrik tetap sama karena berbasis tag |
 | Peracikan | Pilih bahan + jumlah, lalu isi etiket | Cukup untuk MVP, bisa dibuat realistis nanti |
 | Dokumen | Resep, etiket, SP, kartu stok bisa diisi dengan diketik (panel 2D) | Nyaman di HP, terasa seperti game simulator |
-| Menu & Karakter | Main menu `/osce` dengan halaman Karakter terpisah (bukan Lemari di lobby 3D) | Cepat dibuat, bisa diatur sebelum masuk gedung; lobby 3D tetap opsi nanti |
+| Menu & Karakter | Main menu, Karakter, Pengaturan = overlay di atas scene gedung `/osce` (bukan Lemari di lobby 3D, bukan halaman terpisah) | Permintaan user: terasa seperti game; karakter 3D jadi pratinjau langsung |
 | Konten | Dibuat admin dan mentor lewat CMS | Developer tidak menjadi bottleneck konten |
 | Laporan | Log aksi + isian peserta + skor otomatis | Tanpa replay dan penilaian manual di MVP |
 | Rubrik | Format umum UKAI: skor 0–3, bobot, item kritis, global rating | Belum ada standar internal, jadi kita ikuti format yang lazim |
@@ -145,7 +145,7 @@ Satu sesi meniru hari ujian: peserta mengerjakan setiap station secara berurutan
 **Alur satu sesi:**
 
 1. Peserta membuka paket ujian dari web Syndrome UKAI, lalu memilih mode Latihan atau Tryout.
-2. Main menu (`/osce`): karakter peserta tampil di kartu peserta. Dari sini peserta membuka halaman Karakter (ganti item, pengganti "Lemari"), Toko, dan Pengaturan (grafis, suara bel, kamera), lalu masuk gedung ujian.
+2. Main menu (`/osce`) tampil di atas scene gedung; karakter peserta berdiri di lorong sebagai pratinjau. Dari sini peserta membuka panel Karakter (ganti item, pengganti "Lemari"), Toko, dan Pengaturan (grafis, suara, kamera, FPS); Mulai = karakter dijatuhkan ke lantai lalu langsung bermain.
 3. Peserta berjalan ke pintu station 1. Panel soal muncul dengan timer baca (default 1 menit).
 4. Bel berbunyi, pintu terbuka, dan timer station berjalan (default 10 menit).
 5. Peserta mengerjakan tugas. Setiap aksi dicatat ke event log.
