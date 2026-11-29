@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
-import { CanvasTexture, SRGBColorSpace } from 'three'
 import { CuboidCollider, RigidBody } from '@react-three/rapier'
 import { Door } from './Door'
+import { Chair, InstructionSheet, StationSign } from './Props'
 import { PALETTE } from './palette'
 import { CORRIDOR, DOOR_H, DOOR_W, ROOM, STATIONS, WALLS, WALL_H, WALL_T, type Box } from './layout'
 import { floorTexture, wallTexture } from './textures'
@@ -47,26 +47,6 @@ function Ceiling({ x, z, w, d, lamps }: { x: number; z: number; w: number; d: nu
   )
 }
 
-/** Papan nomor station di atas pintu (canvas 2D, tanpa font eksternal). */
-function Sign({ no, nama, x }: { no: number; nama: string; x: number }) {
-  const map = useMemo(() => {
-    const c = document.createElement('canvas'); c.width = 512; c.height = 128
-    const g = c.getContext('2d')!
-    g.fillStyle = PALETTE.brand; g.fillRect(0, 0, 512, 128)
-    g.fillStyle = PALETTE.accent; g.fillRect(0, 116, 512, 12) // garis aksen kuning
-    g.fillStyle = '#fff'; g.font = "800 60px 'Plus Jakarta Sans Variable', system-ui, sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'
-    g.fillText(`${no} · ${nama}`, 256, 68)
-    const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace
-    return t
-  }, [no, nama])
-  return (
-    <mesh position={[x, DOOR_H + 0.4, 0.12]}>
-      <planeGeometry args={[2.4, 0.6]} />
-      <meshBasicMaterial map={map} />
-    </mesh>
-  )
-}
-
 /** List kusen pintu (visual saja). */
 function Jamb({ x }: { x: number }) {
   const r = WALL_T / 2
@@ -104,7 +84,11 @@ export function Building() {
         lamps={[-10, -6, -2, 2, 6, 10].map((lx) => [lx, 0] as [number, number])} />
       {STATIONS.map((s) => <Ceiling key={s.no} x={s.x} z={-ROOM.d / 2} w={ROOM.w} d={ROOM.d} lamps={[[-1.5, 0], [1.5, 0]]} />)}
       {WALLS.map((b, i) => <Solid key={i} b={b} color={PALETTE.wall} />)}
-      {STATIONS.map((s) => <Sign key={s.no} {...s} />)}
+      {STATIONS.map((s, i) => <StationSign key={s.no} i={i} x={s.x} />)}
+      {STATIONS.map((s, i) => <InstructionSheet key={s.no} i={i} x={s.x} />)}
+      {/* kursi: Konseling = kursi pasien di depan konter; ruang lain di sudut dekat meja nanti */}
+      <Chair x={STATIONS[0].x - 1} z={-3.5} rot={Math.PI} />
+      {STATIONS.slice(1).map((s) => <Chair key={s.no} x={s.x + 2.6} z={-5.5} rot={-Math.PI / 2} />)}
       {STATIONS.map((s, i) => <Door key={s.no} i={i} x={s.x} />)}
       {STATIONS.flatMap((s) => [s.x - DOOR_W / 2, s.x + DOOR_W / 2]).map((jx) => <Jamb key={jx} x={jx} />)}
       <KonselingRoom x={STATIONS[0].x} />
