@@ -20,12 +20,12 @@ export function BriefBoard({ exam, st, countdown, durasi, onStart }: { exam: Exa
       {/* papan: bingkai merah tua bertekstur + klip logam berlogo */}
       <div className="relative w-full max-w-2xl rounded-2xl bg-linear-to-br from-brand-dark via-[#6b2424] to-brand-dark p-3 pt-9 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7)] ring-1 ring-black/40 md:p-4 md:pt-10">
         <div className="absolute top-0 left-1/2 z-10 flex h-14 w-44 -translate-x-1/2 -translate-y-1/3 items-center justify-center gap-2 rounded-xl border-b-4 border-zinc-500 bg-linear-to-b from-zinc-100 via-zinc-300 to-zinc-400 shadow-lg">
-          <Logo className="size-7 text-brand" title={null} />
+          <Logo className="size-7 text-accent drop-shadow-[0_1px_0_rgb(0_0_0/0.35)]" title={null} />
           <span className="text-[11px] leading-tight font-extrabold text-zinc-700 uppercase">Syndrome<br />UKAI</span>
         </div>
 
         <article className="tone-light relative overflow-hidden rounded-lg bg-[#fffdf8] text-fg shadow-inner">
-          <Logo className="pointer-events-none absolute -right-10 -bottom-10 size-64 text-brand/5" title={null} />
+          <Logo className="pointer-events-none absolute -right-10 -bottom-10 size-64 text-accent/10" title={null} />
           {/* kop lembar */}
           <header className="flex items-start gap-4 border-b-2 border-dashed border-line px-6 pt-5 pb-4">
             <div className="min-w-0 flex-1">
