@@ -1,25 +1,23 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { useArrowNav } from '../ui/useArrowNav'
 import { ClipboardCheck, History, Play, Settings, ShoppingBag, Shirt } from 'lucide-react'
 import { GameLogo } from '../ui/GameLogo'
 import { cn } from '../../../components/ui/cn'
-import { SettingsDialog } from '../ui/SettingsDialog'
 import { demoExam } from '../data/demoExam'
 
 type Item = { label: string; desc: string; icon: ReactNode; onClick?: () => void; soon?: string; primary?: boolean }
 
 /** Main menu di atas scene game; karakter pemain berdiri di kanan sebagai pratinjau. */
-export function MainMenu({ onStart, onCharacter }: { onStart: () => void; onCharacter: () => void }) {
-  const [settings, setSettings] = useState(false)
+export function MainMenu({ onStart, onCharacter, onSettings }: { onStart: () => void; onCharacter: () => void; onSettings: () => void }) {
   const nav = useRef<HTMLElement>(null)
-  useArrowNav(nav, undefined, !settings) // ↑/↓ + Enter, hover = fokus
+  useArrowNav(nav) // ↑/↓ + Enter, hover = fokus
   const items: Item[] = [
     { label: 'Mulai Latihan', desc: `${demoExam.judul} · ${demoExam.stations.length} station`, icon: <Play className="size-5" aria-hidden />, onClick: onStart, primary: true },
     { label: 'Tryout', desc: 'Urutan tetap, timer wajib, tanpa hint', icon: <ClipboardCheck className="size-5" aria-hidden />, soon: 'Segera' },
     { label: 'Karakter', desc: '18 karakter · wajah & pakaian bebas dipadu', icon: <Shirt className="size-5" aria-hidden />, onClick: onCharacter },
     { label: 'Riwayat hasil', desc: 'Skor & log aksi tiap percobaan', icon: <History className="size-5" aria-hidden />, soon: 'Segera' },
     { label: 'Toko', desc: 'Item kosmetik premium', icon: <ShoppingBag className="size-5" aria-hidden />, soon: 'Segera' },
-    { label: 'Pengaturan', desc: 'Grafis, suara bel, kamera', icon: <Settings className="size-5" aria-hidden />, onClick: () => setSettings(true) },
+    { label: 'Pengaturan', desc: 'Grafis, suara bel, kamera', icon: <Settings className="size-5" aria-hidden />, onClick: onSettings },
   ]
 
   return (
@@ -50,7 +48,6 @@ export function MainMenu({ onStart, onCharacter }: { onStart: () => void; onChar
         ))}
         <span className="ml-auto opacity-70">Prototipe F0 · © Syndrome UKAI</span>
       </footer>
-      {settings && <SettingsDialog onClose={() => setSettings(false)} />}
     </div>
   )
 }

@@ -18,6 +18,7 @@ import { Fullscreen } from '../ui/Fullscreen'
 import { Home, Video, VideoOff } from 'lucide-react'
 import { MainMenu } from './MainMenu'
 import { CharacterCreator } from './CharacterCreator'
+import { SettingsPanel } from '../ui/SettingsPanel'
 import { useLoadout } from '../character/loadout'
 import { useSkinUrl } from '../character/composeSkin'
 import { settingsStore, useSettings } from '../state/settings'
@@ -31,7 +32,7 @@ import { SPAWN } from '../world/layout'
 export default function OscePlay() {
   const player = useRef<RapierRigidBody>(null)
   const [touch] = useState(isTouchDevice)
-  const [mode, setMode] = useState<'menu' | 'karakter' | 'play'>('menu')
+  const [mode, setMode] = useState<'menu' | 'karakter' | 'pengaturan' | 'play'>('menu')
   const skinUrl = useSkinUrl(useLoadout())
   const { grafis } = useSettings()
   const high = grafis === 'tinggi'
@@ -90,7 +91,8 @@ export default function OscePlay() {
           </Physics>
         </Canvas>
       </KeyboardControls>
-      {mode === 'menu' && <MainMenu onStart={start} onCharacter={() => setMode('karakter')} />}
+      {mode === 'menu' && <MainMenu onStart={start} onCharacter={() => setMode('karakter')} onSettings={() => setMode('pengaturan')} />}
+      {mode === 'pengaturan' && <SettingsPanel onClose={() => setMode('menu')} />}
       {mode === 'karakter' && <CharacterCreator onDone={() => setMode('menu')} />}
       {mode === 'play' && <>
       <div className="left-safe absolute top-4 z-30 short:top-2">
