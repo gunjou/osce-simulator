@@ -3,7 +3,10 @@
 export const CAM = { minPitch: -0.3, maxPitch: 1.1, minDist: 1.5, maxDist: 6, wallMargin: 0.2, minArm: 0.4 }
 
 /** Status kamera bersama: diubah input mouse/touch, dibaca kamera & player tiap frame. */
-export const camState = { yaw: 0, pitch: 0.35, dist: 4, arm: 4 }
+export const camState = { yaw: 0, pitch: 0.35, dist: 4, arm: 4, follow: true, manualAt: 0 }
+
+/** Tandai pemain sedang memutar kamera sendiri -> mode ikuti mengalah sebentar. */
+export const markManualCam = () => { camState.manualAt = performance.now() }
 
 export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
 
@@ -48,4 +51,17 @@ export function gaitFor(speed: number): Gait {
   if (speed < 0.3) return { motion: 'idle', rate: 1 }
   const motion: Motion = speed < (MOVE.walk + MOVE.run) / 2 ? 'walk' : 'run'
   return { motion, rate: clamp(speed / CLIP_SPEED[motion], 0.4, 1.5) }
+}
+
+// --- Kamera ikuti (follow) ---
+export const FOLLOW = { rate: 2.5, pauseMs: 1000, maxAngle: 2.1 } // maxAngle ±120°
+
+const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
+
+/** Yaw berikutnya: kamera berputar pelan ke belakang arah jalan `heading`. Tidak berputar bila
+ *  karakter berjalan ke arah kamera (selisih > maxAngle), supaya tidak berbalik 180°. speedFrac 0..1. */
+export function followYaw(yaw: number, heading: number, speedFrac: number, dt: number): number {
+  const diff = wrap(heading + Math.PI - yaw)
+  if (Math.abs(diff) > FOLLOW.maxAngle) return yaw
+  return yaw + diff * (1 - Math.exp(-FOLLOW.rate * speedFrac * dt))
 }

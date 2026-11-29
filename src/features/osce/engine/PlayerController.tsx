@@ -5,7 +5,7 @@ import { CapsuleCollider, RigidBody, useRapier, type RapierRigidBody } from '@re
 import type { Group } from 'three'
 import type { KinematicCharacterController } from '@dimforge/rapier3d-compat'
 import { touchInput, type Control } from './controls'
-import { MOVE, approach, camState, clamp, gaitFor, moveDir, type Gait } from './rig'
+import { FOLLOW, MOVE, approach, camState, clamp, followYaw, gaitFor, moveDir, type Gait } from './rig'
 import { Suspense } from 'react'
 import { CharacterModel } from '../character/CharacterModel'
 
@@ -57,6 +57,11 @@ export function PlayerController({ bodyRef, skin = 'apoteker', start = [0, 1, 0]
     // animasi dari kecepatan nyata (setelah tabrakan): menabrak dinding = berhenti melangkah
     const real = Math.hypot(m.x, m.z) / dt
     gait.current = gaitFor(real)
+
+    const sp = Math.hypot(v.x, v.z)
+    if (camState.follow && sp > 0.5 && performance.now() - camState.manualAt > FOLLOW.pauseMs) {
+      camState.yaw = followYaw(camState.yaw, Math.atan2(v.x, v.z), sp / MOVE.run, dt)
+    }
 
     if (!model.current) return
     model.current.visible = camState.arm > HIDE_ARM

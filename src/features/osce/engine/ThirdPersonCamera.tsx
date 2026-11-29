@@ -4,7 +4,7 @@ import { useKeyboardControls } from '@react-three/drei'
 import { useRapier, type RapierRigidBody } from '@react-three/rapier'
 import type { Control } from './controls'
 import { Vector3 } from 'three'
-import { CAM, armDir, camState, clamp, nextArm } from './rig'
+import { CAM, armDir, camState, clamp, markManualCam, nextArm } from './rig'
 
 const FOCUS_Y = 0.55 // di atas pusat kapsul ≈ tinggi bahu
 const SENS = 0.005 // rad per piksel geser
@@ -28,6 +28,7 @@ export function ThirdPersonCamera({ target }: { target: RefObject<RapierRigidBod
     const move = (e: PointerEvent) => {
       if (!last || last.id !== e.pointerId) return
       camState.yaw -= (e.clientX - last.x) * SENS
+      markManualCam()
       camState.pitch = clamp(camState.pitch + (e.clientY - last.y) * SENS, CAM.minPitch, CAM.maxPitch)
       last = { id: e.pointerId, x: e.clientX, y: e.clientY }
     }
@@ -48,6 +49,7 @@ export function ThirdPersonCamera({ target }: { target: RefObject<RapierRigidBod
     const body = target.current
     if (!body) return
     const k = getKeys()
+    if (k.camLeft || k.camRight || k.camUp || k.camDown) markManualCam()
     camState.yaw += (+k.camLeft - +k.camRight) * KEY_YAW * dt
     camState.pitch = clamp(camState.pitch + (+k.camUp - +k.camDown) * KEY_PITCH * dt, CAM.minPitch, CAM.maxPitch)
     const p = body.translation()

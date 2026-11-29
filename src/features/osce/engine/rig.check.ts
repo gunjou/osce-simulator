@@ -32,3 +32,14 @@ assert.ok(gaitFor(0.5).rate >= 0.4) // mulai melangkah tidak membeku
 const s1 = approach(0, 3, 10, 0.016); assert.ok(s1 > 0 && s1 < 3)
 near(approach(0, 3, 10, 100), 3)
 console.log('gait.check OK')
+
+// kamera ikuti
+import { armDir as arm2, followYaw } from './rig.ts'
+// jalan ke +X (heading π/2): kamera menuju sisi -X (yaw -π/2), bertahap
+const y1 = followYaw(-1.2, Math.PI / 2, 1, 0.016); assert.ok(y1 < -1.2 && y1 > -Math.PI / 2)
+const yEnd = followYaw(-1.2, Math.PI / 2, 1, 100); near(arm2(yEnd, 0)[0], -1) // kamera di belakang (-X)
+// berjalan ke arah kamera: tidak berputar
+near(followYaw(0, 0, 1, 0.016), 0) // heading 0 (+Z), kamera di +Z => menghadap kamera
+// diam = tidak berubah
+near(followYaw(0.5, 2, 0, 0.016), 0.5)
+console.log('follow.check OK')
