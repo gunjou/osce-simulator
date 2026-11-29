@@ -5,6 +5,8 @@ import { CapsuleCollider, RigidBody, useRapier, type RapierRigidBody } from '@re
 import type { Group } from 'three'
 import type { KinematicCharacterController } from '@dimforge/rapier3d-compat'
 import { touchInput, type Control } from './controls'
+import { playerPos } from './interaction'
+import { examStore } from '../state/examStore'
 import { FOLLOW, MOVE, approach, camState, clamp, followYaw, gaitFor, moveDir, type Gait } from './rig'
 import { Suspense } from 'react'
 import { CharacterModel } from '../character/CharacterModel'
@@ -35,12 +37,15 @@ export function PlayerController({ bodyRef, skin = 'apoteker', start = [0, 1, 0]
     const body = bodyRef.current, c = ctrl.current
     if (!body || !c) return
     const dt = Math.min(rawDt, 0.05)
-    const k = getKeys()
-    const fwd = clamp(+k.forward - +k.back + touchInput.y, -1, 1)
-    const side = clamp(+k.right - +k.left + touchInput.x, -1, 1)
+    const phase = examStore.getState().phase
+    const locked = phase === 'reading' || phase === 'finished' // panel soal / hasil terbuka: karakter diam
+    const k = locked ? { forward: false, back: false, left: false, right: false, run: false } : getKeys()
+    const ti = locked ? { x: 0, y: 0 } : touchInput
+    const fwd = clamp(+k.forward - +k.back + ti.y, -1, 1)
+    const side = clamp(+k.right - +k.left + ti.x, -1, 1)
     const [dx, dz] = moveDir(fwd, side, camState.yaw)
     // joystick ditekan penuh = lari, seperti Shift
-    const running = k.run || Math.hypot(touchInput.x, touchInput.y) > 0.9
+    const running = k.run || Math.hypot(ti.x, ti.y) > 0.9
     const speed = running ? MOVE.run : MOVE.walk
     // percepatan/perlambatan halus, bukan langsung melesat/berhenti
     const v = vel.current, rate = dx || dz ? MOVE.accel : MOVE.decel
@@ -53,6 +58,7 @@ export function PlayerController({ bodyRef, skin = 'apoteker', start = [0, 1, 0]
     if (c.computedGrounded()) vy.current = 0
     const m = c.computedMovement(), p = body.translation()
     body.setNextKinematicTranslation({ x: p.x + m.x, y: p.y + m.y, z: p.z + m.z })
+    playerPos.x = p.x + m.x; playerPos.z = p.z + m.z
 
     // animasi dari kecepatan nyata (setelah tabrakan): menabrak dinding = berhenti melangkah
     const real = Math.hypot(m.x, m.z) / dt

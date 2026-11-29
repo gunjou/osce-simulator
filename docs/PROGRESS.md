@@ -9,10 +9,10 @@
 -->
 
 ## Sekarang
-- Status: F0 berjalan. Gedung: lorong 26×6 m + 3 ruang station 8×8 m (pintu 2 m) & papan nomor; ruang 1 Konseling berisi konter + rak (`world/`). Karakter 1,6 m. Dicek di Chrome.
-- Setengah jadi: tombol Interaksi & Tas HP (menunggu sistem interaksi).
-- Langkah persis berikutnya: sistem interaksi (prompt "[E]" + kamera interaksi + tombol HP), timer, bel, panel soal di pintu (pintu jadi bisa terkunci/terbuka).
-- Cek cepat kondisi: `npm run build && npm run lint && node src/features/osce/engine/rig.check.ts && node src/features/osce/world/layout.check.ts`
+- Status: F0 berjalan. Alur station jalan: [E] di pintu → panel soal + waktu baca → bel → pintu terbuka + timer → bel → panah ke station berikutnya → ringkasan akhir. `?cepat` = baca 5 s, station 20 s.
+- Setengah jadi: tombol Tas (HP & Tab di PC) menunggu inventori; Esc/jeda belum; isi station (NPC, rak, form) belum ada — station masih ruang kosong bertimer.
+- Langkah persis berikutnya: NPC pasien di ruang Konseling + dialog tree dari JSON lokal (pakai `<Interactable>` + `camState.shot` untuk kamera dialog).
+- Cek cepat kondisi: `npm run build && npm run lint && for f in engine/rig engine/interaction state/examStore world/layout; do node src/features/osce/$f.check.ts; done`
 
 ## Roadmap
 1. [ ] F0 Prototipe (3–4 mgg) — gate: 1 kasus konseling main sampai skor, PC & HP
@@ -29,7 +29,7 @@
 - [x] Character controller third-person + kamera follow dengan collision dinding
 - [x] Kontrol PC & HP (joystick + touch kamera), overlay landscape
 - [x] Lorong low-poly + 3 pintu + 1 ruang Konseling (≥5×5 m)
-- [ ] Sistem interaksi ("[E]" + kamera interaksi), timer, bel, panel soal di pintu
+- [x] Sistem interaksi ("[E]" + kamera interaksi), timer, bel, panel soal di pintu
 - [ ] NPC pasien + dialog tree dari JSON lokal
 - [ ] Event log + scoring rubrik di frontend (sementara) + layar hasil sederhana
 
@@ -45,8 +45,11 @@
 - 2026-11-29 Gaya jalan: percepatan halus, laju animasi = kecepatan nyata / kecepatan klip (kaki tidak meluncur), jalan 2,8 & lari 5,2 m/s; karakter disembunyikan bila lengan kamera < 0,9 m
 - 2026-11-29 Kamera PC tanpa pointer lock: tahan klik + geser (mouse/touchpad) dan tombol panah (← → putar, ↑ ↓ sudut); WASD khusus gerak (lalu ditukar: panah jalan, WASD kamera)
 - 2026-11-29 Mode kamera Ikuti (default) / Bebas: tombol pojok kanan atas atau C; `followYaw` mengalah 1 s setelah input kamera manual, tidak berbalik saat jalan ke arah kamera
+- 2026-11-29 Interaksi & alur station: `engine/interaction.ts` + `<Interactable>`, `state/examStore.ts` (fase roam/reading/active/finished, dicek), `world/Door.tsx` (pintu geser kinematic + panah), `ui/Hud.tsx` (timer, prompt E / tombol HP, panel soal, ringkasan), bel Web Audio
 
 ## Keputusan
+- Logika ujian di store Zustand vanilla (`examStore`), efek samping (bel, kamera) lewat `subscribe` di `examEffects.ts` — store tetap murni & bisa dites node.
+- Pintu station selesai tetap terbuka selama pemain di dalam ruang, terkunci setelah keluar — agar pemain tidak terkurung saat bel habis.
 - Kontrol PC (pilihan user): panah = jalan, WASD/drag = kamera, mode kamera Ikuti default; bukan pointer lock (sulit di touchpad). HP tetap kiri = joystick, kanan = geser kamera. E dicadangkan untuk interaksi.
 - Animasi dipilih dari kecepatan nyata setelah tabrakan (`gaitFor` di `engine/rig.ts`), bukan dari tombol — menabrak dinding = berdiri, langkah sinkron.
 - Skala: karakter blocky 1,6 m (bahu ±0,64 m) → pintu ≥2 m, lorong ≥6 m, ruang station 8×8 m — ukuran 'nyata' terasa sempit untuk proporsi blocky + kamera TPV.

@@ -14,6 +14,8 @@ export function ThirdPersonCamera({ target }: { target: RefObject<RapierRigidBod
   const { camera, gl } = useThree()
   const { world, rapier } = useRapier()
   const focus = useRef(new Vector3())
+  const blend = useRef(0) // 0 = TPV, 1 = shot interaksi
+  const tmp = useRef({ pos: new Vector3(), look: new Vector3(), shotPos: new Vector3(), shotLook: new Vector3() })
   const [, getKeys] = useKeyboardControls<Control>()
 
   // tahan klik + geser (mouse/touchpad) untuk memutar kamera; tanpa pointer lock
@@ -59,8 +61,16 @@ export function ThirdPersonCamera({ target }: { target: RefObject<RapierRigidBod
     // spring arm: raycast dari bahu ke arah kamera, abaikan tubuh player
     const hit = world.castRay(new rapier.Ray(f, { x: ax, y: ay, z: az }), camState.dist, true, undefined, undefined, undefined, body)
     camState.arm = nextArm(camState.arm, camState.dist, hit ? hit.timeOfImpact : null, dt)
-    camera.position.set(f.x + ax * camState.arm, f.y + ay * camState.arm, f.z + az * camState.arm)
-    camera.lookAt(f)
+    const t = tmp.current
+    t.pos.set(f.x + ax * camState.arm, f.y + ay * camState.arm, f.z + az * camState.arm)
+    t.look.copy(f)
+    // transisi halus ke/dari kamera interaksi
+    const shot = camState.shot
+    blend.current += ((shot ? 1 : 0) - blend.current) * Math.min(1, dt * 4)
+    if (shot) { t.shotPos.set(...shot.pos); t.shotLook.set(...shot.look) }
+    const b = blend.current * blend.current * (3 - 2 * blend.current) // smoothstep
+    camera.position.copy(t.pos).lerp(t.shotPos, b)
+    camera.lookAt(t.look.lerp(t.shotLook, b))
   })
 
   return null

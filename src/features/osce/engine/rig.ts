@@ -3,7 +3,10 @@
 export const CAM = { minPitch: -0.3, maxPitch: 1.1, minDist: 1.5, maxDist: 6, wallMargin: 0.2, minArm: 0.4 }
 
 /** Status kamera bersama: diubah input mouse/touch, dibaca kamera & player tiap frame. */
-export const camState = { yaw: 0, pitch: 0.35, dist: 4, arm: 4, follow: true, manualAt: 0 }
+export type Vec3 = [number, number, number]
+/** Posisi kamera tetap untuk interaksi (panel soal, dialog, dsb.); null = kamera TPV biasa. */
+export type Shot = { pos: Vec3; look: Vec3 } | null
+export const camState = { yaw: 0, pitch: 0.35, dist: 4, arm: 4, follow: true, manualAt: 0, shot: null as Shot }
 
 /** Tandai pemain sedang memutar kamera sendiri -> mode ikuti mengalah sebentar. */
 export const markManualCam = () => { camState.manualAt = performance.now() }

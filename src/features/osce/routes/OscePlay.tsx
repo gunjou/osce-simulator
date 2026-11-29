@@ -8,6 +8,10 @@ import { PlayerController } from '../engine/PlayerController'
 import { ThirdPersonCamera } from '../engine/ThirdPersonCamera'
 import { camState } from '../engine/rig'
 import { Building } from '../world/Building'
+import { InteractionManager } from '../engine/Interactable'
+import { interact } from '../engine/interaction'
+import { bindExamEffects } from '../state/examEffects'
+import { Hud } from '../ui/Hud'
 import { SPAWN } from '../world/layout'
 
 export default function OscePlay() {
@@ -15,10 +19,15 @@ export default function OscePlay() {
   const [touch] = useState(isTouchDevice)
   // shortcut: skin dari ?skin= (apoteker | apoteker-wanita | apoteker-hijab | a..r) sampai Lemari + loadout server ada
   useEffect(() => { camState.yaw = -Math.PI / 2 }, []) // mulai menghadap sepanjang lorong (+X)
+  useEffect(bindExamEffects, [])
   const [follow, setFollow] = useState(camState.follow)
   useEffect(() => { camState.follow = follow }, [follow])
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.code === 'KeyC' && !e.repeat) setFollow((f) => !f) }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.repeat) return
+      if (e.code === 'KeyC') setFollow((f) => !f)
+      if (e.code === 'KeyE') interact()
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
@@ -33,14 +42,16 @@ export default function OscePlay() {
             <Building />
             <PlayerController bodyRef={player} skin={skin} start={SPAWN} />
             <ThirdPersonCamera target={player} />
+            <InteractionManager />
           </Physics>
         </Canvas>
       </KeyboardControls>
       {touch ? <TouchControls /> : (
-        <div className="pointer-events-none absolute top-4 left-4 rounded bg-white/90 px-3 py-2 text-xs leading-5 text-slate-800">
-          ← → ↑ ↓ jalan · Shift lari · WASD atau tahan klik + geser putar kamera · Scroll zoom · C mode kamera
+        <div className="pointer-events-none absolute bottom-4 left-4 max-w-xs rounded bg-white/90 px-3 py-2 text-xs leading-5 text-slate-800">
+          ← → ↑ ↓ jalan · Shift lari · WASD atau tahan klik + geser putar kamera · Scroll zoom · E interaksi · C mode kamera
         </div>
       )}
+      <Hud touch={touch} />
       <button
         type="button"
         onClick={() => setFollow((f) => !f)}

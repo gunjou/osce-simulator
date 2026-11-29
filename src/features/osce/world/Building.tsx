@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { CanvasTexture, SRGBColorSpace } from 'three'
 import { CuboidCollider, RigidBody } from '@react-three/rapier'
+import { Door } from './Door'
 import { CORRIDOR, DOOR_H, ROOM, STATIONS, WALLS, type Box } from './layout'
 
 function Solid({ b, color }: { b: Box; color: string }) {
@@ -56,6 +57,7 @@ export function Building() {
       ))}
       {WALLS.map((b, i) => <Solid key={i} b={b} color="#f1f5f9" />)}
       {STATIONS.map((s) => <Sign key={s.no} {...s} />)}
+      {STATIONS.map((s, i) => <Door key={s.no} i={i} x={s.x} />)}
       <KonselingRoom x={STATIONS[0].x} />
     </>
   )
