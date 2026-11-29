@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
+import { useArrowNav } from '../ui/useArrowNav'
 import { ArrowLeft, Check, RotateCcw } from 'lucide-react'
 import { Button } from '../../../components/ui/Button'
 import { cn } from '../../../components/ui/cn'
@@ -13,18 +14,20 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
-const chip = (on: boolean) => cn('h-10 rounded-lg border px-3 text-sm font-semibold transition-colors', on ? 'border-brand bg-brand-50 text-brand' : 'border-line text-fg-muted hover:bg-surface')
-const swatch = (on: boolean) => cn('relative size-10 rounded-lg border-2 transition-transform', on ? 'scale-105 border-brand' : 'border-line hover:scale-105')
+const chip = (on: boolean) => cn('h-10 rounded-lg border px-3 outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 text-sm font-semibold transition-colors', on ? 'border-brand bg-brand-50 text-brand' : 'border-line text-fg-muted hover:bg-surface')
+const swatch = (on: boolean) => cn('relative size-10 rounded-lg border-2 outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 transition-transform', on ? 'scale-105 border-brand' : 'border-line hover:scale-105')
 
 /** Buat / ubah karakter: wajah, warna kulit, hijab, celana. Item gratis (desain §Karakter custom). */
 export function CharacterCreator({ onDone }: { onDone: () => void }) {
   const l = useLoadout()
   const set = loadoutStore.getState().set
+  const panel = useRef<HTMLElement>(null)
+  useArrowNav(panel, onDone) // panah antar pilihan, Esc = kembali ke menu
 
   return (
     // panel kiri; karakter 3D di scene = pratinjau langsung
     <div className="absolute inset-y-0 left-0 z-40 flex">
-      <section className="tone-light w-80 shrink-0 overflow-auto bg-bg/95 p-5 md:w-96 md:p-6" aria-label="Pilihan karakter">
+      <section ref={panel} className="tone-light w-80 shrink-0 overflow-auto bg-bg/95 p-5 md:w-96 md:p-6" aria-label="Pilihan karakter">
         <div className="mb-4 flex items-center gap-2">
           <Button variant="secondary" size="sm" onClick={onDone} aria-label="Kembali ke menu"><ArrowLeft className="size-4" aria-hidden /></Button>
           <h1 className="text-lg font-bold tracking-tight text-fg">Karakter <span className="text-brand">kamu</span></h1>

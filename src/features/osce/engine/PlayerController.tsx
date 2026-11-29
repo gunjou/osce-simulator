@@ -11,7 +11,7 @@ import { FOLLOW, MOVE, approach, rotateXZ, camState, clamp, followYaw, gaitFor, 
 import { Suspense } from 'react'
 import { CharacterModel } from '../character/CharacterModel'
 
-const GRAVITY = 20, TURN = 10
+const GRAVITY = 20, TURN = 10, LAND_V = 6
 const SLIP_ANGLES = [25, -25, 50, -50, 75, -75]
 const HIDE_ARM = 0.9 // kamera lebih dekat dari ini -> sembunyikan karakter agar tidak menembus kepala
 const RADIUS = 0.3, HALF = 0.5 // kapsul tinggi total 1.6 m (sama dengan model)
@@ -23,6 +23,7 @@ export function PlayerController({ bodyRef, textureUrl, start = [0, 1, 0], froze
   const ctrl = useRef<KinematicCharacterController | null>(null)
   const model = useRef<Group>(null)
   const vy = useRef(0)
+  const squash = useRef(0) // 1 = baru mendarat keras, meluruh ke 0
   const [, getKeys] = useKeyboardControls<Control>()
 
   useEffect(() => {
@@ -59,7 +60,10 @@ export function PlayerController({ bodyRef, textureUrl, start = [0, 1, 0], froze
     const collider = body.collider(0)
     const want = { x: v.x * dt, y: vy.current * dt, z: v.z * dt }
     c.computeColliderMovement(collider, want)
-    if (c.computedGrounded()) vy.current = 0
+    if (c.computedGrounded()) {
+      if (vy.current < -LAND_V) squash.current = Math.min(1, -vy.current / 15) // mendarat: badan tergencet sesaat
+      vy.current = 0
+    }
     let m = c.computedMovement()
     // terjepit di sudut tajam (ujung dinding/kusen): character controller Rapier kadang menahan gerak
     // walau ada arah bebas. Coba arah yang diputar sedikit demi sedikit, pakai yang bergerak paling jauh.
@@ -90,6 +94,9 @@ export function PlayerController({ bodyRef, textureUrl, start = [0, 1, 0], froze
 
     if (!model.current) return
     model.current.visible = !!camState.shot || camState.arm > HIDE_ARM
+    squash.current = Math.max(0, squash.current - dt * 4)
+    const q = Math.sin(squash.current * Math.PI) * squash.current // turun lalu memantul balik
+    model.current.scale.set(1 + q * 0.25, 1 - q * 0.35, 1 + q * 0.25)
     if (frozen) model.current.rotation.y = 0 // menu: menghadap kamera (+Z)
     // karakter menghadap arah gerak nyata
     if (Math.hypot(v.x, v.z) > 0.3) {

@@ -12,7 +12,7 @@
 - Status: F0 berjalan (7/9 Todo). Bisa dimainkan: `/osce` = main menu bermerek di atas scene game (Karakter = panel kiri, karakter 3D jadi pratinjau; Mulai = jatuh ke lantai lalu main) (lorong + 3 station berpintu, panel soal, timer, bel, ringkasan). Station masih ruang kosong bertimer.
 - Setengah jadi: tombol Tas (HP & Tab) menunggu inventori; jeda Esc belum; konter & rak Konseling masih balok polos.
 - Langkah persis berikutnya: NPC pasien di ruang Konseling (CharacterModel dengan skin Kenney lain + klip bawaan `idle`, `emote-yes`/`emote-no`, `interact-right`) + `<Interactable>` "Bicara" → kamera dialog `camState.shot` → panel dialog tree dari `scenario_json` lokal (contoh desain §Model data). Lalu event log + scoring.
-- Cek cepat: `npm run build && npm run lint && for f in engine/rig engine/interaction state/examStore world/layout character/skinPixels; do node src/features/osce/$f.check.ts; done`
+- Cek cepat: `npm run build && npm run lint && for f in ui/arrowNav engine/rig engine/interaction state/examStore world/layout character/skinPixels; do node src/features/osce/$f.check.ts; done`
 - Coba cepat: `npm run dev` → `/osce/play?cepat` (baca 5 s, station 20 s).
 
 ## Roadmap
@@ -29,7 +29,7 @@
 - [x] Lorong + 3 pintu + ruang Konseling
 - [x] Sistem interaksi ("[E]" + kamera interaksi), timer, bel, panel soal di pintu
 - [x] (tambahan user) Menu & karakter di dalam scene game + efek jatuh saat mulai
-- [x] (tambahan user) Navigasi main menu ala game: ↑/↓ + Enter, hover = fokus
+- [x] (tambahan user) Navigasi ala game (`useArrowNav`): panah + Enter + Esc, hover = fokus — main menu, panel Karakter, Pengaturan; jatuh: kamera di bawah plafon + badan tergencet saat mendarat
 - [x] (tambahan user) Tema landing, tekstur dunia, loading bermaskot, main menu, pengaturan
 - [ ] NPC pasien + dialog tree dari JSON lokal
 - [ ] Event log + scoring rubrik di frontend (sementara) + layar hasil skor
@@ -45,7 +45,7 @@
 8. F1 (setelah gate F0): lihat desain §Fase 1; loadout & pengaturan pindah ke server.
 
 ## Belum diverifikasi
-- Saat jatuh, kamera sempat di atas plafon ±0,3 s (focus lerp); layout menu/panel karakter di HP landscape kecil.
+- Efek mendarat (squash) belum dilihat langsung (terlalu cepat untuk screenshot); layout menu/panel karakter di HP landscape kecil.
 - Suara bel (tidak terdengar oleh tes otomatis); semua fitur sentuh di HP/tablet nyata; durasi loading di koneksi lambat; kecepatan putar kamera di touchpad nyata (`SENS`, `KEY_YAW`).
 
 ## Selesai (terbaru; lengkap di docs/log/2026-11.md)

@@ -4,9 +4,12 @@ import { useKeyboardControls } from '@react-three/drei'
 import { useRapier, type RapierRigidBody } from '@react-three/rapier'
 import type { Control } from './controls'
 import { Vector3 } from 'three'
+import { WALL_H } from '../world/layout'
 import { CAM, armDir, camState, clamp, markManualCam, nextArm } from './rig'
 
 const FOCUS_Y = 0.55 // di atas pusat kapsul ≈ tinggi bahu
+// plafon tanpa collider: fokus dibatasi setinggi bahu berdiri, jadi saat karakter dijatuhkan kamera tetap di bawah plafon
+const MAX_FOCUS_Y = WALL_H - 1.9
 const SENS = 0.005 // rad per piksel geser
 const KEY_YAW = 2.2, KEY_PITCH = 1.2 // rad/s saat tombol panah ditahan
 
@@ -55,7 +58,7 @@ export function ThirdPersonCamera({ target }: { target: RefObject<RapierRigidBod
     camState.yaw += (+k.camLeft - +k.camRight) * KEY_YAW * dt
     camState.pitch = clamp(camState.pitch + (+k.camUp - +k.camDown) * KEY_PITCH * dt, CAM.minPitch, CAM.maxPitch)
     const p = body.translation()
-    focus.current.lerp({ x: p.x, y: p.y + FOCUS_Y, z: p.z } as Vector3, Math.min(1, dt * 15))
+    focus.current.lerp({ x: p.x, y: Math.min(p.y + FOCUS_Y, MAX_FOCUS_Y), z: p.z } as Vector3, Math.min(1, dt * 15))
     const [ax, ay, az] = armDir(camState.yaw, camState.pitch)
     const f = focus.current
     // spring arm: raycast dari bahu ke arah kamera, abaikan tubuh player

@@ -65,3 +65,5 @@ tools/                            skrip aset node+sharp (labcoat.mjs); jalankan 
 - Bentuk: tombol `rounded-lg`, kartu/panel `rounded-xl`, badge `rounded-md`; hindari pil. Ikon: `lucide-react` (tanpa emoji). Font: Plus Jakarta Sans.
 - Komponen dasar: `src/components/ui/` (`Button`, `Logo`, `Mascot`, `cn`). Metafora farmasi: panel soal = etiket (kepala `border-dashed`, label `tracking-widest uppercase`), stempel `.stamp`.
 - Aset merek di `public/` (favicon, apple-touch-icon, icon-512) dari landing; `site.webmanifest` = fullscreen landscape.
+
+- Plafon tidak punya collider: raycast lengan kamera tidak menahan kamera di bawah plafon. Fokus kamera dibatasi `MAX_FOCUS_Y` (ThirdPersonCamera) — naikkan bila nanti ada lantai 2/tangga.

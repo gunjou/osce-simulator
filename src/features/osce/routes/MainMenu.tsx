@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
+import { useArrowNav } from '../ui/useArrowNav'
 import { ClipboardCheck, History, Play, Settings, ShoppingBag, Shirt } from 'lucide-react'
 import { Logo } from '../../../components/ui/Logo'
 import { cn } from '../../../components/ui/cn'
@@ -11,21 +12,7 @@ type Item = { label: string; desc: string; icon: ReactNode; onClick?: () => void
 export function MainMenu({ onStart, onCharacter }: { onStart: () => void; onCharacter: () => void }) {
   const [settings, setSettings] = useState(false)
   const nav = useRef<HTMLElement>(null)
-  // navigasi ala game: ↑/↓ pindah fokus (melingkar, lewati yang "Segera"), Enter/Spasi memilih (bawaan tombol)
-  useEffect(() => {
-    if (settings) return
-    const btns = () => [...nav.current!.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')]
-    if (!nav.current!.contains(document.activeElement)) btns()[0]?.focus()
-    const onKey = (e: KeyboardEvent) => {
-      const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0
-      if (!d) return
-      e.preventDefault()
-      const b = btns(), i = b.indexOf(document.activeElement as HTMLButtonElement)
-      b[i < 0 ? 0 : (i + d + b.length) % b.length].focus()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [settings])
+  useArrowNav(nav, undefined, !settings) // ↑/↓ + Enter, hover = fokus
   const items: Item[] = [
     { label: 'Mulai Latihan', desc: `${demoExam.judul} · ${demoExam.stations.length} station`, icon: <Play className="size-5" aria-hidden />, onClick: onStart, primary: true },
     { label: 'Tryout', desc: 'Urutan tetap, timer wajib, tanpa hint', icon: <ClipboardCheck className="size-5" aria-hidden />, soon: 'Segera' },
@@ -52,7 +39,6 @@ export function MainMenu({ onStart, onCharacter }: { onStart: () => void; onChar
           <nav ref={nav} aria-label="Menu utama" className="mt-6 grid gap-2">
             {items.map((it) => (
               <button key={it.label} type="button" onClick={it.onClick} disabled={!!it.soon}
-                onMouseEnter={(e) => e.currentTarget.focus()}
                 className={cn('group flex items-center gap-3 rounded-lg px-4 py-3 text-left transition-[transform,background-color] outline-none focus:translate-x-2 focus:ring-2 focus:ring-white disabled:cursor-not-allowed',
                   it.primary ? 'bg-accent text-ink focus:bg-accent-hover' : 'border border-line bg-surface focus:bg-white/15')}>
                 <span className={cn('grid size-9 shrink-0 place-items-center rounded-md', it.primary ? 'bg-ink/10' : 'bg-white/10 text-highlight')}>{it.icon}</span>
