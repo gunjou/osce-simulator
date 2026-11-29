@@ -43,3 +43,8 @@ near(followYaw(0, 0, 1, 0.016), 0) // heading 0 (+Z), kamera di +Z => menghadap 
 // diam = tidak berubah
 near(followYaw(0.5, 2, 0, 0.016), 0.5)
 console.log('follow.check OK')
+
+import { rotateXZ } from './rig.ts'
+{ const [x, z] = rotateXZ(1, 0, 90); near(x, 0); near(z, 1) }
+{ const [x, z] = rotateXZ(0.6, 0.8, 37); near(Math.hypot(x, z), 1) } // panjang tetap
+console.log('rotate.check OK')

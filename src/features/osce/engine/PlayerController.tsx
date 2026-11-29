@@ -7,11 +7,12 @@ import type { KinematicCharacterController } from '@dimforge/rapier3d-compat'
 import { touchInput, type Control } from './controls'
 import { playerPos } from './interaction'
 import { examStore } from '../state/examStore'
-import { FOLLOW, MOVE, approach, camState, clamp, followYaw, gaitFor, moveDir, type Gait } from './rig'
+import { FOLLOW, MOVE, approach, rotateXZ, camState, clamp, followYaw, gaitFor, moveDir, type Gait } from './rig'
 import { Suspense } from 'react'
 import { CharacterModel } from '../character/CharacterModel'
 
 const GRAVITY = 20, TURN = 10
+const SLIP_ANGLES = [25, -25, 50, -50, 75, -75]
 const HIDE_ARM = 0.9 // kamera lebih dekat dari ini -> sembunyikan karakter agar tidak menembus kepala
 const RADIUS = 0.3, HALF = 0.5 // kapsul tinggi total 1.6 m (sama dengan model)
 
@@ -25,11 +26,13 @@ export function PlayerController({ bodyRef, skin = 'apoteker', start = [0, 1, 0]
   const [, getKeys] = useKeyboardControls<Control>()
 
   useEffect(() => {
-    const c = world.createCharacterController(0.02)
-    c.enableAutostep(0.3, 0.2, true)
+    // offset 0.05: jarak aman ke dinding; terlalu kecil membuat kontak dinding+lantai macet (tidak meluncur).
+    // Tanpa autostep: gedung tanpa anak tangga, dan autostep sering 'menyangkut' di sudut dinding.
+    const c = world.createCharacterController(0.05)
     c.enableSnapToGround(0.3)
     c.setSlideEnabled(true)
     ctrl.current = c
+    if (import.meta.env.DEV) Object.assign((window as unknown as { __osce: object }).__osce, { world, ctrl: c })
     return () => { world.removeCharacterController(c); ctrl.current = null }
   }, [world])
 
@@ -54,9 +57,25 @@ export function PlayerController({ bodyRef, skin = 'apoteker', start = [0, 1, 0]
     vy.current -= GRAVITY * dt
 
     const collider = body.collider(0)
-    c.computeColliderMovement(collider, { x: v.x * dt, y: vy.current * dt, z: v.z * dt })
+    const want = { x: v.x * dt, y: vy.current * dt, z: v.z * dt }
+    c.computeColliderMovement(collider, want)
     if (c.computedGrounded()) vy.current = 0
-    const m = c.computedMovement(), p = body.translation()
+    let m = c.computedMovement()
+    // terjepit di sudut tajam (ujung dinding/kusen): character controller Rapier kadang menahan gerak
+    // walau ada arah bebas. Coba arah yang diputar sedikit demi sedikit, pakai yang bergerak paling jauh.
+    const wantH = Math.hypot(want.x, want.z)
+    if (wantH > 1e-4 && Math.hypot(m.x, m.z) < wantH * 0.3) {
+      let best = { x: m.x, y: m.y, z: m.z }, bestH = Math.hypot(m.x, m.z)
+      for (const deg of SLIP_ANGLES) {
+        const [x, z] = rotateXZ(want.x, want.z, deg)
+        c.computeColliderMovement(collider, { x, y: want.y, z })
+        const a = c.computedMovement(), h = Math.hypot(a.x, a.z)
+        if (h > bestH + 1e-5) { best = { x: a.x, y: a.y, z: a.z }; bestH = h }
+        if (bestH > wantH * 0.5) break // cukup baik, hemat query
+      }
+      m = best
+    }
+    const p = body.translation()
     body.setNextKinematicTranslation({ x: p.x + m.x, y: p.y + m.y, z: p.z + m.z })
     playerPos.x = p.x + m.x; playerPos.z = p.z + m.z
 

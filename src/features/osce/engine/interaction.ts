@@ -19,3 +19,6 @@ export function nearest(px: number, pz: number, items: Map<string, Interactable>
 
 /** Jalankan interaksi objek aktif (tombol E / tombol Interaksi HP). */
 export const interact = () => { if (active.id) interactables.get(active.id)?.act() }
+
+// dev saja: posisi pemain bisa dibaca dari console/tes browser (window.__osce.playerPos)
+if (import.meta.env?.DEV) (window as unknown as { __osce: object }).__osce = { playerPos }

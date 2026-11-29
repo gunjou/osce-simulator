@@ -46,8 +46,10 @@
 - 2026-11-29 Kamera PC tanpa pointer lock: tahan klik + geser (mouse/touchpad) dan tombol panah (← → putar, ↑ ↓ sudut); WASD khusus gerak (lalu ditukar: panah jalan, WASD kamera)
 - 2026-11-29 Mode kamera Ikuti (default) / Bebas: tombol pojok kanan atas atau C; `followYaw` mengalah 1 s setelah input kamera manual, tidak berbalik saat jalan ke arah kamera
 - 2026-11-29 Interaksi & alur station: `engine/interaction.ts` + `<Interactable>`, `state/examStore.ts` (fase roam/reading/active/finished, dicek), `world/Door.tsx` (pintu geser kinematic + panah), `ui/Hud.tsx` (timer, prompt E / tombol HP, panel soal, ringkasan), bel Web Audio
+- 2026-11-29 Anti-nyangkut: offset KCC 0,05 tanpa autostep, collider pintu nonaktif saat terbuka, pintu tak menutup selama pemain di ambang, fallback arah ±25/50/75° saat gerak tertahan di sudut tajam; list kusen visual
 
 ## Keputusan
+- Collider dinding tetap kotak biasa. Silinder (macet total) dan RoundCuboid (tak bisa menjauh dari dinding) bermasalah dengan character controller Rapier 0.19; sudut tajam ditangani fallback arah di `PlayerController`.
 - Logika ujian di store Zustand vanilla (`examStore`), efek samping (bel, kamera) lewat `subscribe` di `examEffects.ts` — store tetap murni & bisa dites node.
 - Pintu station selesai tetap terbuka selama pemain di dalam ruang, terkunci setelah keluar — agar pemain tidak terkurung saat bel habis.
 - Kontrol PC (pilihan user): panah = jalan, WASD/drag = kamera, mode kamera Ikuti default; bukan pointer lock (sulit di touchpad). HP tetap kiri = joystick, kanan = geser kamera. E dicadangkan untuk interaksi.

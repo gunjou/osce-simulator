@@ -36,3 +36,4 @@ src/features/osce/engine/   PlayerController, ThirdPersonCamera, controls (keyma
 - Objek interaktif: render `<Interactable x z r label enabled act />` di scene; `InteractionManager` memilih yang terdekat, E/tombol HP memanggil `act`.
 - Kamera interaksi: set `camState.shot = { pos, look }`, kembalikan `null` untuk TPV.
 - Uji alur cepat: buka `/osce/play?cepat`.
+- Debug fisika (dev saja): `window.__osce` berisi `playerPos`, `world`, `ctrl` (character controller) untuk tes gerak dari console.

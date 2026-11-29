@@ -9,22 +9,29 @@ import { DOOR_H, DOOR_W } from './layout'
 
 /**
  * Pintu geser station ke-i. Terbuka saat station-nya aktif; setelah selesai tetap terbuka sampai
- * pemain keluar ke lorong, lalu terkunci. Pintu berikutnya bisa di-[E] untuk membaca soal.
+ * pemain menjauh dari ambang pintu, lalu terkunci. Pintu berikutnya bisa di-[E] untuk membaca soal.
  */
 export function Door({ i, x }: { i: number; x: number }) {
   const body = useRef<RapierRigidBody>(null)
   const arrow = useRef<Mesh>(null)
   const slide = useRef(0)
+  const solid = useRef(true)
   const isNext = useExam((s) => s.phase === 'roam' && s.idx === i)
   const no = useExam((s) => s.exam.stations[i]?.no ?? i + 1)
   const openBrief = useCallback(() => examStore.getState().openBrief(Date.now()), [])
 
   useFrame(({ clock }, dt) => {
     const s = examStore.getState()
-    const inRoom = playerPos.z < 0 && Math.abs(playerPos.x - x) < 4
-    const open = (s.phase === 'active' && s.idx === i) || (s.idx > i && inRoom)
+    // jangan tutup selama pemain di ruang atau masih di ambang pintu (pintu kinematic akan menjepit karakter)
+    const nearDoorway = playerPos.z < 1.5 && Math.abs(playerPos.x - x) < 4
+    const open = (s.phase === 'active' && s.idx === i) || (s.idx > i && nearDoorway)
     slide.current += ((open ? DOOR_W * 0.95 : 0) - slide.current) * Math.min(1, dt * 4)
     body.current?.setNextKinematicTranslation({ x: x + slide.current, y: DOOR_H / 2, z: 0 })
+    // panel terbuka bersembunyi di dalam dinding; collider-nya yang tumpang tindih dengan dinding
+    // membuat karakter macet saat menyusuri dinding -> hanya padat saat (hampir) tertutup
+    const shouldBeSolid = slide.current < 0.3
+    // nonaktifkan collider saja; body tetap bergerak agar panel tidak membeku setengah terbuka
+    if (body.current && shouldBeSolid !== solid.current) { body.current.collider(0)?.setEnabled(shouldBeSolid); solid.current = shouldBeSolid }
     if (arrow.current) arrow.current.position.y = 2.2 + Math.sin(clock.elapsedTime * 3) * 0.12
   })
 

@@ -2,8 +2,10 @@ import { useMemo } from 'react'
 import { CanvasTexture, SRGBColorSpace } from 'three'
 import { CuboidCollider, RigidBody } from '@react-three/rapier'
 import { Door } from './Door'
-import { CORRIDOR, DOOR_H, ROOM, STATIONS, WALLS, type Box } from './layout'
+import { CORRIDOR, DOOR_H, DOOR_W, ROOM, STATIONS, WALLS, WALL_T, type Box } from './layout'
 
+// Kotak biasa. (RoundCuboid sempat dicoba untuk membulatkan sudut kusen, tapi membuat character
+// controller tidak bisa menjauh dari dinding; sudut ditangani fallback arah di PlayerController.)
 function Solid({ b, color }: { b: Box; color: string }) {
   return (
     <RigidBody type="fixed" position={b.p}>
@@ -27,6 +29,17 @@ function Sign({ no, nama, x }: { no: number; nama: string; x: number }) {
     <mesh position={[x, DOOR_H + 0.4, 0.12]}>
       <planeGeometry args={[2.4, 0.6]} />
       <meshBasicMaterial map={map} />
+    </mesh>
+  )
+}
+
+/** List kusen pintu (visual saja). */
+function Jamb({ x }: { x: number }) {
+  const r = WALL_T / 2
+  return (
+    <mesh castShadow position={[x, DOOR_H / 2, 0]}>
+      <cylinderGeometry args={[r, r, DOOR_H, 12]} />
+      <meshStandardMaterial color="#94a3b8" />
     </mesh>
   )
 }
@@ -58,6 +71,7 @@ export function Building() {
       {WALLS.map((b, i) => <Solid key={i} b={b} color="#f1f5f9" />)}
       {STATIONS.map((s) => <Sign key={s.no} {...s} />)}
       {STATIONS.map((s, i) => <Door key={s.no} i={i} x={s.x} />)}
+      {STATIONS.flatMap((s) => [s.x - DOOR_W / 2, s.x + DOOR_W / 2]).map((jx) => <Jamb key={jx} x={jx} />)}
       <KonselingRoom x={STATIONS[0].x} />
     </>
   )

@@ -68,3 +68,9 @@ export function followYaw(yaw: number, heading: number, speedFrac: number, dt: n
   if (Math.abs(diff) > FOLLOW.maxAngle) return yaw
   return yaw + diff * (1 - Math.exp(-FOLLOW.rate * speedFrac * dt))
 }
+
+/** Putar vektor XZ sebesar `deg` derajat (dipakai fallback sudut di PlayerController). */
+export function rotateXZ(x: number, z: number, deg: number): [number, number] {
+  const r = (deg * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r)
+  return [x * c - z * s, x * s + z * c]
+}
