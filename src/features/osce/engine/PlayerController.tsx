@@ -4,8 +4,8 @@ import { useKeyboardControls } from '@react-three/drei'
 import { CapsuleCollider, RigidBody, useRapier, type RapierRigidBody } from '@react-three/rapier'
 import type { Group } from 'three'
 import type { KinematicCharacterController } from '@dimforge/rapier3d-compat'
-import type { Control } from './controls'
-import { camState, moveDir } from './rig'
+import { touchInput, type Control } from './controls'
+import { camState, clamp, moveDir } from './rig'
 
 const WALK = 2.2, RUN = 4.5, GRAVITY = 20, TURN = 12
 const RADIUS = 0.3, HALF = 0.6 // kapsul tinggi total 1.8 m
@@ -31,8 +31,11 @@ export function PlayerController({ bodyRef, start = [0, 1, 0] }: { bodyRef: RefO
     if (!body || !c) return
     const dt = Math.min(rawDt, 0.05)
     const k = getKeys()
-    const [dx, dz] = moveDir(+k.forward - +k.back, +k.right - +k.left, camState.yaw)
-    const speed = k.run ? RUN : WALK
+    const fwd = clamp(+k.forward - +k.back + touchInput.y, -1, 1)
+    const side = clamp(+k.right - +k.left + touchInput.x, -1, 1)
+    const [dx, dz] = moveDir(fwd, side, camState.yaw)
+    // joystick ditekan penuh = lari, seperti Shift
+    const speed = k.run || Math.hypot(touchInput.x, touchInput.y) > 0.9 ? RUN : WALK
     vy.current -= GRAVITY * dt
 
     const collider = body.collider(0)

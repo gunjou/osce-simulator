@@ -9,9 +9,9 @@
 -->
 
 ## Sekarang
-- Status: F0 berjalan. Player kapsul (placeholder) + kamera TPV spring-arm jalan di ruang uji `OscePlay.tsx` (dicek di Chrome: gerak W, kamera ikut). Mouse pakai pointer lock.
-- Setengah jadi: —
-- Langkah persis berikutnya: kontrol HP (nipplejs joystick kiri + drag kanan ubah `camState.yaw/pitch`) + overlay "Putar perangkat" saat portrait.
+- Status: F0 berjalan. Player + kamera TPV + kontrol PC & HP selesai. Kontrol HP (`ui/TouchControls.tsx`) belum dites di HP fisik.
+- Setengah jadi: tombol Interaksi & Tas di HP menunggu sistem interaksi.
+- Langkah persis berikutnya: tes di HP (`npm run dev -- --host`, buka IP LAN); lalu lorong low-poly + 3 pintu + ruang Konseling ≥5×5 m.
 - Cek cepat kondisi: `npm run build && npm run lint && node src/features/osce/engine/rig.check.ts`
 
 ## Roadmap
@@ -27,7 +27,7 @@
 - [x] Feature folder `osce` + lazy route `/osce/play`
 - [ ] Base character rig + 1 set item dasar + animasi idle/jalan/lari (Mixamo)
 - [x] Character controller third-person + kamera follow dengan collision dinding
-- [ ] Kontrol PC & HP (joystick + touch kamera), overlay landscape
+- [x] Kontrol PC & HP (joystick + touch kamera), overlay landscape
 - [ ] Lorong low-poly + 3 pintu + 1 ruang Konseling (≥5×5 m)
 - [ ] Sistem interaksi ("[E]" + kamera interaksi), timer, bel, panel soal di pintu
 - [ ] NPC pasien + dialog tree dari JSON lokal
@@ -37,6 +37,7 @@
 - 2026-11-29 Init project Vite React-TS + library 3D/state/UI; dokumentasi konteks (CLAUDE.md, docs/, .claude hooks)
 - 2026-11-29 Feature folder `src/features/osce/` + lazy route `/osce/play` (chunk 3D terpisah)
 - 2026-11-29 PlayerController (Rapier KinematicCharacterController) + ThirdPersonCamera (raycast spring arm) + `engine/rig.ts` (matematika murni, dicek `rig.check.ts`)
+- 2026-11-29 Kontrol HP: joystick nipplejs kiri (dorong penuh = lari), geser kanan = kamera, overlay portrait (Tailwind `portrait:`)
 
 ## Keputusan
 - Status kamera (`camState`) objek mutable di `engine/rig.ts`, bukan Zustand — dibaca tiap frame, tanpa re-render.

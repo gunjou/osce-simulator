@@ -1,8 +1,9 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { KeyboardControls } from '@react-three/drei'
 import { CuboidCollider, Physics, RigidBody, type RapierRigidBody } from '@react-three/rapier'
-import { keyMap } from '../engine/controls'
+import { isTouchDevice, keyMap } from '../engine/controls'
+import { TouchControls } from '../ui/TouchControls'
 import { PlayerController } from '../engine/PlayerController'
 import { ThirdPersonCamera } from '../engine/ThirdPersonCamera'
 
@@ -39,6 +40,7 @@ function Level() {
 
 export default function OscePlay() {
   const player = useRef<RapierRigidBody>(null)
+  const [touch] = useState(isTouchDevice)
   return (
     <div className="relative h-full bg-slate-900">
       <KeyboardControls map={keyMap}>
@@ -52,9 +54,11 @@ export default function OscePlay() {
           </Physics>
         </Canvas>
       </KeyboardControls>
-      <div className="pointer-events-none absolute top-4 left-4 rounded bg-white/90 px-3 py-2 text-xs leading-5 text-slate-800">
-        Klik layar untuk kunci mouse · WASD gerak · Shift lari · Scroll zoom · Esc lepas mouse
-      </div>
+      {touch ? <TouchControls /> : (
+        <div className="pointer-events-none absolute top-4 left-4 rounded bg-white/90 px-3 py-2 text-xs leading-5 text-slate-800">
+          Klik layar untuk kunci mouse · WASD gerak · Shift lari · Scroll zoom · Esc lepas mouse
+        </div>
+      )}
     </div>
   )
 }
