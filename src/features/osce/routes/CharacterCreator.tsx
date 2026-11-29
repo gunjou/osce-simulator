@@ -62,7 +62,7 @@ export function CharacterCreator({ onDone }: { onDone: () => void }) {
         {wantItem && (
           <div className="mb-2 rounded-lg border border-accent bg-accent-50 p-2 text-sm" role="status">
             <p className="font-bold">{want!.slot === 'face' ? 'Wajah' : 'Pakaian'} terkunci · <Coins className="inline size-3.5" aria-hidden /> {wantItem.harga}</p>
-            {err && <p className="text-xs font-semibold text-brand">{err}</p>}
+            {err && <p className="text-xs font-semibold text-brand" role="alert">{err}</p>}
             <div className="mt-1.5 flex gap-2">
               <Button size="sm" className="flex-1" onClick={buyWant} disabled={wallet.saldo < wantItem.harga}>Beli & pakai</Button>
               <Button size="sm" variant="secondary" onClick={() => { setWant(null); loadoutStore.getState().setPreview(null) }}>Batal</Button>
@@ -70,7 +70,7 @@ export function CharacterCreator({ onDone }: { onDone: () => void }) {
           </div>
         )}
         <div className="flex gap-2">
-          <Button className="flex-1" onClick={onDone}><Check className="size-4" aria-hidden />Simpan</Button>
+          <Button className="flex-1" onClick={() => wantItem ? setErr('Item yang dicoba belum dibeli. Beli dulu, atau Batal untuk kembali ke skin sebelumnya.') : onDone()}><Check className="size-4" aria-hidden />Simpan</Button>
           <Button variant="secondary" onClick={() => set(DEFAULT_LOADOUT)} aria-label="Kembalikan ke awal"><RotateCcw className="size-4" aria-hidden /></Button>
         </div>
         <p className="mt-1.5 flex items-center justify-between text-xs text-fg-subtle"><span className="short:hidden">Tersimpan otomatis di perangkat ini.</span><CoinBadge className="px-2 py-0.5 text-xs" /></p>
