@@ -9,10 +9,10 @@
 -->
 
 ## Sekarang
-- Status: **F0 9/9 Todo** — gate F0 (1 kasus konseling main sampai skor) tercapai di browser. Konseling = menu aksi terbuka (22 aksi, 5 kategori, termasuk pengecoh) + pasien NPC + asesor diam di tiap ruang; event log `dialog_choice` → `state/scoring.ts` → skor, GR, gagal kritis, rincian per aspek di layar akhir.
+- Status: **F0 9/9 Todo** — gate F0 (1 kasus konseling main sampai skor) tercapai di browser. Konseling = menu aksi terbuka (22 aksi, 5 kategori, termasuk pengecoh) + pasien NPC + asesor diam di tiap ruang; event log `dialog_choice` → `state/scoring.ts` → skor, GR, gagal kritis, rincian per aspek di layar akhir = `ui/ReportSheet.tsx` (lembar hasil bergaya dokumen game, kop logo Syndrome UKAI, stempel Kompeten/Perlu latihan; permintaan user, tidak perlu format resmi).
 - Keputusan baru: menu aksi menggantikan dialog tree; chat AI tetap F5 (DECISIONS §Ujian, desain §Keputusan & §Model data).
 - Setengah jadi: tombol Tas; jeda Esc; konter & rak polos; meja Racik/Distribusi belum ada (station 2–3 tanpa rubrik → skor "–").
-- Langkah berikutnya: tanya user ⚑ push ke GitHub, lalu furnitur / validasi isi kasus & rubrik dengan mentor apoteker (isi kasus demam anak dan ambang global rating <50/65/80 masih tebakan).
+- Langkah berikutnya: tanya user ⚑ push ke GitHub, lalu furnitur / validasi isi kasus & rubrik dengan mentor apoteker (isi kasus demam anak dan ambang global rating <50/65/80 + stempel Kompeten (rata-rata ≥65 & tanpa gagal kritis) masih tebakan).
 - Cek cepat: `npm run build && npm run lint && for f in state/dialog state/scoring ui/arrowNav engine/rig engine/interaction state/examStore world/layout character/skinPixels; do node src/features/osce/$f.check.ts; done`
 - Coba cepat: `npm run dev` → `/osce?cepat`; dev: `window.__osce.exam` / `window.__osce.dialog` (`.getState().start(scenario)`, `.ask(id)`).
 

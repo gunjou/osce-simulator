@@ -1,7 +1,8 @@
-import { Fragment, useEffect, useState } from 'react'
-import { ArrowRight, Hand, RotateCcw } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowRight, Hand } from 'lucide-react'
 import { BriefBoard } from './BriefBoard'
-import { GameButton, GameDialog, Key, panel } from './gameUi'
+import { ReportSheet } from './ReportSheet'
+import { GameButton, Key, panel } from './gameUi'
 import { cn } from '../../../components/ui/cn'
 import { interact } from '../engine/interaction'
 import { usePrompt } from '../engine/prompt'
@@ -70,35 +71,7 @@ export function Hud({ touch }: { touch: boolean }) {
         <BriefBoard exam={exam} st={st} countdown={mmss(left)} durasi={durasi(exam.stationDetik)} onStart={() => examStore.getState().start(Date.now())} />
       )}
 
-      {phase === 'finished' && (
-        <GameDialog id="done-title" kicker={exam.judul} title="Semua station selesai"
-          actions={<GameButton primary autoFocus hotkey="Enter" onClick={() => location.reload()}><RotateCcw className="size-4" aria-hidden />Ulangi</GameButton>}>
-          <span className="stamp absolute top-6 right-6 -rotate-8 rounded-md border-4 border-accent px-2.5 py-0.5 text-lg font-extrabold tracking-wider text-accent" aria-hidden>SELESAI</span>
-          <p>Skor dihitung otomatis dari rubrik (sementara di browser).</p>
-          <table className="mt-4 w-full">
-            <thead><tr className="text-left text-[10px] tracking-[0.2em] text-accent uppercase"><th className="py-1.5 font-bold">Station</th><th className="font-bold">Waktu</th><th className="font-bold">Status</th><th className="font-bold">Skor</th></tr></thead>
-            <tbody>
-              {results.map((r) => (
-                <Fragment key={r.no}>
-                <tr className="border-t border-white/10 text-white">
-                  <td className="py-2 font-semibold">{r.no} · {exam.stations.find((s) => s.no === r.no)?.judul}</td>
-                  <td className="font-mono tabular-nums">{mmss(r.dipakaiMs)}</td>
-                  <td className={r.selesaiDini ? 'text-emerald-300' : 'text-red-300'}>{r.selesaiDini ? 'Selesai' : 'Waktu habis'}</td>
-                  <td className="font-mono tabular-nums">{r.nilai ? <span className={r.nilai.lulusKritis ? '' : 'text-red-300'}>{r.nilai.skor} · GR {r.nilai.global}{!r.nilai.lulusKritis && ' · gagal kritis'}</span> : '–'}</td>
-                </tr>
-                {r.nilai && (
-                  <tr className="text-xs text-white/70"><td colSpan={4} className="pb-2">
-                    <ul className="grid gap-0.5">{r.nilai.items.map((it) => (
-                      <li key={it.aspek} className="flex gap-2"><span className={cn('w-8 font-mono', it.skor === 0 && 'text-red-300')}>{it.skor}/3</span><span>{it.aspek}{it.kritis && ' (kritis)'}</span></li>
-                    ))}</ul>
-                  </td></tr>
-                )}
-                </Fragment>
-              ))}
-            </tbody>
-          </table>
-        </GameDialog>
-      )}
+      {phase === 'finished' && <ReportSheet exam={exam} results={results} onRetry={() => location.reload()} />}
     </>
   )
 }

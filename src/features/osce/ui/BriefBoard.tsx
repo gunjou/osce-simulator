@@ -3,14 +3,8 @@ import { Logo } from '../../../components/ui/Logo'
 import { cn } from '../../../components/ui/cn'
 import type { Exam, StationBrief } from '../data/demoExam'
 import { GameButton } from './gameUi'
+import { KIND, label } from './templateStyle'
 
-// Warna & nama per template (selaras etiket pintu di world/Props.tsx)
-const KIND = {
-  konseling: { nama: 'Konseling', bg: 'bg-brand', text: 'text-brand', ring: 'border-brand' },
-  racik: { nama: 'Racik', bg: 'bg-accent-dark', text: 'text-accent-dark', ring: 'border-accent-dark' },
-  distribusi: { nama: 'Distribusi', bg: 'bg-green-700', text: 'text-green-700', ring: 'border-green-700' },
-} as const
-const label = 'text-[10px] font-extrabold tracking-[0.22em] uppercase'
 
 /** Lembar soal station di atas papan klip (layout "papan"), dengan identitas Syndrome. */
 export function BriefBoard({ exam, st, countdown, durasi, onStart }: { exam: Exam; st: StationBrief; countdown: string; durasi: string; onStart: () => void }) {
