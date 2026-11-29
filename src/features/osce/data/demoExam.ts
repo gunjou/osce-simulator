@@ -3,6 +3,7 @@
 // urut per kelompok blueprint; istirahat di tengah sirkuit.
 import type { Scenario } from '../state/dialog.ts'
 import kasusDemamAnak from './kasus-demam-anak.json' with { type: 'json' }
+import kasusBatukKaptopril from './kasus-batuk-kaptopril.json' with { type: 'json' }
 
 // pembuatan = placeholder sampai template Industri/Lab (F4); istirahat = hanya timer jeda
 export type Template = 'konseling' | 'racik' | 'distribusi' | 'pembuatan' | 'istirahat'
@@ -77,6 +78,7 @@ export const demoExam: Exam = {
       tujuan: 'Menyerahkan obat disertai informasi dan memantau efek samping.',
       kompetensi: ['Penyerahan obat & PIO', 'Pemantauan terapi obat', 'Monitoring efek samping (MESO)'],
       instruksi: 'Pasien hipertensi kembali menebus resep dan mengeluh batuk kering. Serahkan obat dengan informasi yang lengkap dan tindak lanjuti keluhan efek sampingnya.',
+      scenario: kasusBatukKaptopril as Scenario,
     },
   ],
 }

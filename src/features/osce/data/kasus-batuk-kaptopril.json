@@ -1,0 +1,43 @@
+{
+  "pasien": { "nama": "Pak Budi", "usia": 56, "avatar": "q" },
+  "keluhan_awal": "Selamat pagi. Saya mau menebus resep obat darah tinggi saya lagi. Oh ya, akhir-akhir ini saya batuk terus.",
+  "aksi": [
+    { "id": "salam", "kategori": "Pembuka", "text": "Memberi salam dan memperkenalkan diri sebagai apoteker", "jawaban": "Pagi. Baik.", "tags": ["salam"] },
+    { "id": "verifikasi", "kategori": "Pembuka", "text": "Memastikan identitas pasien (nama, alamat) sesuai resep", "jawaban": "Betul, Budi Santoso, Jalan Melati 12.", "tags": ["verifikasi_identitas"] },
+    { "id": "tanya_obat", "kategori": "Gali informasi", "text": "Obat apa saja yang Bapak minum sekarang?", "jawaban": "Kaptopril 25 mg dua kali sehari. Itu saja.", "tags": ["tanya_obat"] },
+    { "id": "tanya_mulai", "kategori": "Gali informasi", "text": "Sejak kapan minum kaptopril, dan kapan batuknya mulai?", "jawaban": "Kaptopril dari bulan lalu. Batuknya kira-kira dua minggu setelah itu.", "tags": ["tanya_onset"] },
+    { "id": "tanya_batuk", "kategori": "Gali informasi", "text": "Batuknya berdahak atau kering? Ada demam atau pilek?", "jawaban": "Kering, gatal di tenggorokan. Tidak demam, tidak pilek.", "tags": ["tanya_karakter_batuk"] },
+    { "id": "tanya_patuh", "kategori": "Gali informasi", "text": "Apakah obatnya diminum teratur? Pernah lupa?", "jawaban": "Teratur, pagi dan malam.", "tags": ["tanya_kepatuhan"] },
+    { "id": "tanya_tensi", "kategori": "Gali informasi", "text": "Tekanan darah terakhir berapa?", "jawaban": "Kemarin di puskesmas 135/85.", "tags": ["tanya_tekanan_darah"] },
+    { "id": "tanya_rokok", "kategori": "Gali informasi", "text": "Apakah Bapak merokok?", "jawaban": "Sudah berhenti lima tahun lalu.", "tags": ["tanya_riwayat"] },
+    { "id": "tanya_hobi", "kategori": "Gali informasi", "text": "Apa hobi Bapak?", "jawaban": "Memancing. Ada hubungannya dengan batuk saya?" },
+    { "id": "identifikasi_eso", "kategori": "Analisis", "text": "Jelaskan bahwa batuk kering kemungkinan efek samping kaptopril", "jawaban": "Oh, jadi dari obatnya? Saya kira masuk angin.", "tags": ["identifikasi_eso"] },
+    { "id": "salah_flu", "kategori": "Analisis", "text": "Katakan batuknya karena flu biasa", "jawaban": "Begitu ya? Tapi saya tidak pilek...", "tags": ["salah_analisis"] },
+    { "id": "rujuk_dokter", "kategori": "Tindak lanjut", "text": "Sarankan konsultasi ke dokter untuk pertimbangan ganti obat (mis. golongan ARB)", "jawaban": "Baik, nanti saya sampaikan ke dokter.", "tags": ["rekomendasi_dokter"] },
+    { "id": "lanjut_minum", "kategori": "Tindak lanjut", "text": "Minta tetap minum obat sampai bertemu dokter", "jawaban": "Jadi jangan berhenti sendiri ya. Baik.", "tags": ["lanjut_terapi"] },
+    { "id": "hentikan", "kategori": "Tindak lanjut", "text": "Sarankan berhenti minum kaptopril sekarang", "jawaban": "Berhenti saja? Tensi saya tidak naik nanti?", "tags": ["hentikan_sendiri"] },
+    { "id": "obat_batuk", "kategori": "Tindak lanjut", "text": "Sarankan membeli obat batuk dekstrometorfan", "jawaban": "Oh, minum obat batuk saja ya?", "tags": ["tutupi_eso"] },
+    { "id": "lapor_meso", "kategori": "Tindak lanjut", "text": "Catat dan laporkan di formulir MESO", "jawaban": "Dicatat ya, baik.", "tags": ["lapor_meso"] },
+    { "id": "pio_obat", "kategori": "PIO", "text": "Serahkan obat: kaptopril 25 mg, 2 kali sehari, 1 jam sebelum makan", "jawaban": "Satu jam sebelum makan, baik.", "tags": ["pio_dosis"] },
+    { "id": "pio_simpan", "kategori": "PIO", "text": "Jelaskan penyimpanan dan apa yang dilakukan bila lupa minum", "jawaban": "Kalau lupa diminum saat ingat, kecuali sudah dekat jadwal berikutnya. Paham.", "tags": ["pio_aturan_pakai"] },
+    { "id": "pio_gaya_hidup", "kategori": "PIO", "text": "Anjurkan kurangi garam, olahraga teratur, cek tensi rutin", "jawaban": "Iya, garam memang masih banyak.", "tags": ["pio_non_farmakologi"] },
+    { "id": "konfirmasi", "kategori": "Penutup", "text": "Minta pasien mengulang informasi penting", "jawaban": "Obat tetap diminum dua kali sehari sebelum makan, batuknya saya ceritakan ke dokter.", "tags": ["konfirmasi_pemahaman"] },
+    { "id": "tutup", "kategori": "Penutup", "text": "Akhiri pelayanan", "jawaban": "Terima kasih, sangat membantu.", "tags": ["penutup"], "akhir": true }
+  ],
+  "rubrik": [
+    { "aspek": "Salam dan verifikasi identitas pasien", "bobot": 1,
+      "rule": { "type": "count_tags", "tags": ["salam", "verifikasi_identitas"], "map": { "0": 0, "1": 2, "2": 3 } } },
+    { "aspek": "Menggali riwayat obat dan keluhan (obat, onset, karakter batuk, kepatuhan, tekanan darah)", "bobot": 2,
+      "rule": { "type": "count_tags", "tags": ["tanya_obat", "tanya_onset", "tanya_karakter_batuk", "tanya_kepatuhan", "tanya_tekanan_darah"], "map": { "0": 0, "1": 1, "2": 1, "3": 2, "4": 3, "5": 3 } } },
+    { "aspek": "Menggali onset batuk sebelum menyimpulkan efek samping", "bobot": 1, "rule": { "type": "order_before", "a": "tanya_onset", "b": "identifikasi_eso" } },
+    { "aspek": "Mengidentifikasi batuk kering sebagai efek samping kaptopril", "bobot": 2, "rule": { "type": "has_event", "tag": "identifikasi_eso" } },
+    { "aspek": "Tidak salah analisis / menutupi efek samping dengan obat batuk", "bobot": 1, "rule": { "type": "forbidden", "tags": ["salah_analisis", "tutupi_eso"] } },
+    { "aspek": "Tidak menyuruh pasien menghentikan antihipertensi sendiri", "bobot": 2, "kritis": true, "rule": { "type": "forbidden", "tags": ["hentikan_sendiri"] } },
+    { "aspek": "Tindak lanjut: rujuk ke dokter, terapi tetap jalan, laporan MESO", "bobot": 2,
+      "rule": { "type": "count_tags", "tags": ["rekomendasi_dokter", "lanjut_terapi", "lapor_meso"], "map": { "0": 0, "1": 1, "2": 2, "3": 3 } } },
+    { "aspek": "PIO dosis dan waktu minum yang benar", "bobot": 2, "kritis": true, "rule": { "type": "has_event", "tag": "pio_dosis" } },
+    { "aspek": "PIO aturan pakai dan gaya hidup", "bobot": 1,
+      "rule": { "type": "count_tags", "tags": ["pio_aturan_pakai", "pio_non_farmakologi"], "map": { "0": 0, "1": 2, "2": 3 } } },
+    { "aspek": "Konfirmasi pemahaman pasien", "bobot": 1, "rule": { "type": "has_event", "tag": "konfirmasi_pemahaman" } }
+  ]
+}

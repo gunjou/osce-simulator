@@ -11,7 +11,7 @@
 ## Sekarang
 - Status: **F0 9/9 Todo**; gate F0 tercapai di PC (konseling → skor), HP baru dicek di iframe 844×390 + sentuh tiruan. Ditambah atas permintaan user: FPV/TPV + lompat, pengaturan persist, lembar hasil bergaya dokumen, UI toko/coin prototipe (API tiruan). Rincian & file: `docs/log/2026-11.md` §29.
 - Baru: paket 10 station (3 Pembuatan placeholder, 2 Distribusi, Istirahat, 4 Pelayanan) + hitung mundur jeda pindah station 60 s — DECISIONS §Ujian.
-- Setengah jadi: tombol Tas; jeda Esc; konter & rak polos; meja Racik/Distribusi belum ada; hanya station 7 (swamedikasi) berrubrik, lainnya skor "–"; station 10 (dispensing) belum punya skenario pasien.
+- Setengah jadi: tombol Tas; jeda Esc; konter & rak polos; meja Racik/Distribusi belum ada; station 7 (swamedikasi demam anak) & 10 (dispensing kaptopril → batuk kering/MESO) berrubrik, lainnya skor "–".
 - Langkah persis berikutnya: tanya user ⚑ push GitHub (Antrian 1), lalu furnitur. Isi kasus, rubrik, ambang GR (<50/65/80) & stempel Kompeten (≥65, tanpa gagal kritis) masih tebakan → ⚑ mentor.
 - Cek cepat: `npm run build && npm run lint && for f in state/dialog state/scoring state/shop ui/arrowNav engine/rig engine/interaction state/examStore world/layout character/skinPixels; do node src/features/osce/$f.check.ts; done`
 - Coba cepat: `npm run dev` → `/osce?cepat`; dev: `window.__osce.exam` / `.dialog` (`.getState().start(scenario)`, `.ask(id)`). Uji HP di desktop: DEVELOPMENT §Jebakan.
@@ -54,6 +54,7 @@
 - Suara bel (tidak terdengar oleh tes otomatis); semua fitur sentuh di HP/tablet nyata; durasi loading di koneksi lambat; kecepatan putar kamera di touchpad nyata (`SENS`, `KEY_YAW`).
 
 ## Selesai (terbaru; lengkap di docs/log/2026-11.md)
+- 2026-11-29 Kasus station 10: dispensing kaptopril + ESO batuk (`data/kasus-batuk-kaptopril.json`)
 - 2026-11-29 Gedung 2 baris, lorong lebar, station 1 berhadapan 10
 - 2026-11-29 10 station sesuai blueprint UKAI-OSCE + jeda pindah station; asesor skin I
 - 2026-11-29 Konseling menu aksi + asesor + scoring rubrik + lembar hasil (`34745c1`, `52b2882`, `b7957ef`)
