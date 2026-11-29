@@ -32,6 +32,10 @@ import { RotateHint } from '../ui/RotateHint'
 import { FpsMeter } from '../ui/FpsMeter'
 import { SPAWN } from '../world/layout'
 
+// tombol C/V di game langsung mengubah pengaturan tersimpan (localStorage)
+const setFollow = (f: (v: boolean) => boolean) => settingsStore.getState().set({ kameraIkuti: f(settingsStore.getState().kameraIkuti) })
+const setFpv = (f: (v: boolean) => boolean) => settingsStore.getState().set({ fpv: f(settingsStore.getState().fpv) })
+
 export default function OscePlay() {
   const player = useRef<RapierRigidBody>(null)
   const [touch] = useState(isTouchDevice)
@@ -63,9 +67,8 @@ export default function OscePlay() {
   useEffect(bindDialogCamera, [])
   const ready = useReady()
   const { progress } = useProgress()
-  const [follow, setFollow] = useState(() => settingsStore.getState().kameraIkuti)
+  const { kameraIkuti: follow, fpv } = useSettings()
   useEffect(() => { camState.follow = follow }, [follow])
-  const [fpv, setFpv] = useState(false)
   useEffect(() => { camState.fpv = fpv; camState.pitch = clampPitch(fpv ? 0 : 0.35) }, [fpv]) // ganti mode: pandangan lurus / sudut TPV default
   useEffect(() => {
     if (mode !== 'play') return

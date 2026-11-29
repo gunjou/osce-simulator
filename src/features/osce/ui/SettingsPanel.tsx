@@ -1,5 +1,5 @@
 import type { KeyboardEvent, PointerEvent, ReactNode } from 'react'
-import { Activity, Bell, Check, ChevronLeft, ChevronRight, Monitor, MousePointer2, Video, Volume2 } from 'lucide-react'
+import { Activity, Bell, Eye, Check, ChevronLeft, ChevronRight, Monitor, MousePointer2, Video, Volume2 } from 'lucide-react'
 import { Button } from '../../../components/ui/Button'
 import { cn } from '../../../components/ui/cn'
 import { useSettings } from '../state/settings'
@@ -110,8 +110,10 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
           hint={s.volume ? 'Kekerasan suara bel' : 'Senyap'} onChange={(v) => s.set({ volume: v })} />
       </Section>
       <Section title="Kamera">
-        <Row icon={<Video className="size-4" aria-hidden />} label="Mode awal" value={s.kameraIkuti} onChange={(v) => s.set({ kameraIkuti: v })}
+        <Row icon={<Video className="size-4" aria-hidden />} label="Mode kamera" value={s.kameraIkuti} onChange={(v) => s.set({ kameraIkuti: v })}
           options={[{ v: true, t: 'Ikuti', d: 'Kamera berputar ke belakang karakter' }, { v: false, t: 'Bebas', d: 'Kamera diatur sendiri' }]} />
+        <Row icon={<Eye className="size-4" aria-hidden />} label="Sudut pandang" value={s.fpv} onChange={(v) => s.set({ fpv: v })}
+          options={[{ v: false, t: 'TPV', d: 'Orang ketiga, karakter terlihat' }, { v: true, t: 'FPV', d: 'Orang pertama, dari mata karakter' }]} />
         <SliderRow icon={<MousePointer2 className="size-4" aria-hidden />} label="Sensitivitas" value={s.sensitivitas} min={0.5} max={2} step={0.1} fmt={(v) => `${v.toFixed(1)}×`}
           hint="Kecepatan putar kamera (geser, WASD, layar sentuh)" onChange={(v) => s.set({ sensitivitas: v })} />
       </Section>

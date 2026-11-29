@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
+import { settingsStore, useSettings } from '../state/settings'
 import { cn } from '../../../components/ui/cn'
 import { Key, panel } from './gameUi'
 import { useDialog } from '../state/dialog'
@@ -11,9 +12,10 @@ const ROWS: [string[], string][] = [
 /** Panduan kontrol PC (pojok kiri bawah); H = sembunyikan/tampilkan. */
 export function ControlsHelp() {
   const talking = useDialog((d) => d.open)
-  const [open, setOpen] = useState(() => !matchMedia('(max-height: 500px)').matches) // layar pendek: tertutup agar tidak menimpa logo
+  const saved = useSettings().tampilKontrol
+  const open = saved ?? !matchMedia('(max-height: 500px)').matches // belum pernah diatur: layar pendek tertutup agar tidak menimpa logo
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.code === 'KeyH' && !e.repeat) setOpen((o) => !o) }
+    const onKey = (e: KeyboardEvent) => { if (e.code === 'KeyH' && !e.repeat) settingsStore.getState().set({ tampilKontrol: !(settingsStore.getState().tampilKontrol ?? !matchMedia('(max-height: 500px)').matches) }) }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])

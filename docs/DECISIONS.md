@@ -35,6 +35,8 @@ Keputusan produk/desain besar tetap di dokumen desain §Keputusan desain (ubah d
 
 - FPV/TPV (V) + lompat (Spasi, ±0,9 m) — user 2026-11-29. FPV: kamera di mata (1,42 m) +0,12 m ke depan, hanya kepala disembunyikan (badan, tangan, kaki terlihat berayun), badan menghadap arah pandang, kamera-ikuti tetap jalan (C), zoom nonaktif, pitch ±75°, W/S terbalik dari TPV (W = mendongak). Lompat di bawah ambang pintu (2,6 m) aman; plafon tanpa collider.
 
+- Toggle in-game C (ikuti), V (FPV), H (panel kontrol) = pengaturan tersimpan (`osce-settings`), bukan state sesi — user 2026-11-29. `tampilKontrol` null = otomatis.
+
 ## Dunia & tampilan
 - Gedung = data (`world/layout.ts`), bukan model .glb — mudah diubah ke 9 station di F1.
 - Tekstur dunia prosedural (canvas), warna dari `world/palette.ts` — tanpa aset gambar. Dinding penuh harus setinggi `WALL_H` (tekstur dipetakan ke tinggi).
