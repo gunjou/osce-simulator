@@ -40,8 +40,12 @@ export default function OscePlay() {
     <div className="relative h-full bg-linear-to-b from-brand-dark to-ink">
       <KeyboardControls map={keyMap}>
         <Canvas shadows camera={{ fov: 60, near: 0.1 }} className="cursor-grab active:cursor-grabbing">
-          <ambientLight intensity={0.6} />
-          <directionalLight position={[5, 10, 4]} intensity={1.2} castShadow />
+          {/* langit hangat dari atas, pantulan lantai dari bawah; satu matahari ber-bayangan meliputi gedung */}
+          <hemisphereLight args={['#fffaf0', '#e9e6e3', 1.1]} />
+          <ambientLight intensity={0.15} />
+          <directionalLight position={[6, 12, 5]} intensity={1.3} castShadow
+            shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.03}
+            shadow-camera-left={-16} shadow-camera-right={16} shadow-camera-top={12} shadow-camera-bottom={-12} shadow-camera-far={40} />
           <Physics>
             <Building />
             <PlayerController bodyRef={player} skin={skin} start={SPAWN} />

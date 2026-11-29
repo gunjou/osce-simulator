@@ -3,15 +3,47 @@ import { CanvasTexture, SRGBColorSpace } from 'three'
 import { CuboidCollider, RigidBody } from '@react-three/rapier'
 import { Door } from './Door'
 import { PALETTE } from './palette'
-import { CORRIDOR, DOOR_H, DOOR_W, ROOM, STATIONS, WALLS, WALL_T, type Box } from './layout'
+import { CORRIDOR, DOOR_H, DOOR_W, ROOM, STATIONS, WALLS, WALL_H, WALL_T, type Box } from './layout'
+import { floorTexture, wallTexture } from './textures'
 
 // Kotak biasa. (RoundCuboid sempat dicoba untuk membulatkan sudut kusen, tapi membuat character
 // controller tidak bisa menjauh dari dinding; sudut ditangani fallback arah di PlayerController.)
 function Solid({ b, color }: { b: Box; color: string }) {
+  // dinding setinggi penuh memakai tekstur dua warna (dipetakan ke tinggi); ambang pintu polos
+  const full = Math.abs(b.s[1] - WALL_H) < 1e-6
   return (
     <RigidBody type="fixed" position={b.p}>
-      <mesh castShadow receiveShadow><boxGeometry args={b.s} /><meshStandardMaterial color={color} /></mesh>
+      <mesh castShadow receiveShadow>
+        <boxGeometry args={b.s} />
+        {full ? <meshStandardMaterial map={wallTexture()} roughness={0.9} /> : <meshStandardMaterial color={color} roughness={0.9} />}
+      </mesh>
     </RigidBody>
+  )
+}
+
+/** Lantai bertekstur ubin. */
+function Floor({ x, z, w, d, tint }: { x: number; z: number; w: number; d: number; tint: string }) {
+  const map = useMemo(() => floorTexture(tint, w, d), [tint, w, d])
+  return (
+    <mesh receiveShadow rotation-x={-Math.PI / 2} position={[x, 0.001, z]}>
+      <planeGeometry args={[w, d]} />
+      <meshStandardMaterial map={map} roughness={0.55} />
+    </mesh>
+  )
+}
+
+/** Plafon (hanya terlihat dari bawah; kamera dari atas tembus) + lampu panel menyala. */
+function Ceiling({ x, z, w, d, lamps }: { x: number; z: number; w: number; d: number; lamps: [number, number][] }) {
+  return (
+    <group position={[x, WALL_H - 0.001, z]}>
+      <mesh rotation-x={Math.PI / 2}><planeGeometry args={[w, d]} /><meshStandardMaterial color={PALETTE.ceiling} /></mesh>
+      {lamps.map(([lx, lz]) => (
+        <mesh key={`${lx},${lz}`} position={[lx, -0.02, lz]} rotation-x={Math.PI / 2}>
+          <planeGeometry args={[1.2, 0.6]} />
+          <meshStandardMaterial color={PALETTE.lamp} emissive={PALETTE.lamp} emissiveIntensity={1.2} />
+        </mesh>
+      ))}
+    </group>
   )
 }
 
@@ -66,10 +98,11 @@ export function Building() {
         <CuboidCollider args={[20, 0.5, 20]} position={[0, -0.5, 0]} />
       </RigidBody>
       {/* lantai lorong + tiap ruang (warna penanda template) */}
-      <mesh receiveShadow rotation-x={-Math.PI / 2} position={[0, 0.001, CORRIDOR.z1 / 2]}><planeGeometry args={[CORRIDOR.x1 - CORRIDOR.x0, CORRIDOR.z1]} /><meshStandardMaterial color={PALETTE.floor} /></mesh>
-      {STATIONS.map((s) => (
-        <mesh key={s.no} receiveShadow rotation-x={-Math.PI / 2} position={[s.x, 0.001, -ROOM.d / 2]}><planeGeometry args={[ROOM.w, ROOM.d]} /><meshStandardMaterial color={s.warna} /></mesh>
-      ))}
+      <Floor x={0} z={CORRIDOR.z1 / 2} w={CORRIDOR.x1 - CORRIDOR.x0} d={CORRIDOR.z1} tint={PALETTE.floor} />
+      {STATIONS.map((s) => <Floor key={s.no} x={s.x} z={-ROOM.d / 2} w={ROOM.w} d={ROOM.d} tint={s.warna} />)}
+      <Ceiling x={0} z={CORRIDOR.z1 / 2} w={CORRIDOR.x1 - CORRIDOR.x0} d={CORRIDOR.z1}
+        lamps={[-10, -6, -2, 2, 6, 10].map((lx) => [lx, 0] as [number, number])} />
+      {STATIONS.map((s) => <Ceiling key={s.no} x={s.x} z={-ROOM.d / 2} w={ROOM.w} d={ROOM.d} lamps={[[-1.5, 0], [1.5, 0]]} />)}
       {WALLS.map((b, i) => <Solid key={i} b={b} color={PALETTE.wall} />)}
       {STATIONS.map((s) => <Sign key={s.no} {...s} />)}
       {STATIONS.map((s, i) => <Door key={s.no} i={i} x={s.x} />)}

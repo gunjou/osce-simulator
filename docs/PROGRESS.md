@@ -49,8 +49,10 @@
 - 2026-11-29 Anti-nyangkut: offset KCC 0,05 tanpa autostep, collider pintu nonaktif saat terbuka, pintu tak menutup selama pemain di ambang, fallback arah ±25/50/75° saat gerak tertahan di sudut tajam; list kusen visual
 - 2026-11-29 Layar penuh di HP/tablet: sentuhan pertama → fullscreen + kunci landscape (Android), tombol "Layar penuh" bila keluar (`ui/Fullscreen.tsx`); meta standalone untuk iPhone (Home Screen)
 - 2026-11-29 Tema Syndrome dari landing: token warna, Plus Jakarta Sans, lucide-react, logo/favicon/manifest; HUD, panel soal (etiket), ringkasan (stempel), overlay portrait, dunia 3D (`world/palette.ts`)
+- 2026-11-29 Realisme: tekstur prosedural canvas (`world/textures.ts`) — ubin lantai 60 cm + nat, dinding dua warna (plint, panel bawah, list kuning); plafon + lampu panel; hemisphere light + bayangan 2048 meliputi gedung
 
 ## Keputusan
+- Tekstur dunia dibuat prosedural (canvas) — tanpa aset gambar/unduhan, file tetap kecil, warna ikut palet merek. Tekstur dinding dipetakan ke tinggi, jadi semua dinding penuh harus setinggi `WALL_H`.
 - Gaya visual mengikuti `v2-landing-ukaisyndrome` (token disalin, bukan paket bersama) — satu merek; sinkronkan manual bila landing berubah.
 - Fullscreen dipicu sentuhan pertama (browser mewajibkan gestur). iPhone Safari tak mendukung Fullscreen API halaman → jalur iPhone = Add to Home Screen (meta standalone).
 - Collider dinding tetap kotak biasa. Silinder (macet total) dan RoundCuboid (tak bisa menjauh dari dinding) bermasalah dengan character controller Rapier 0.19; sudut tajam ditangani fallback arah di `PlayerController`.

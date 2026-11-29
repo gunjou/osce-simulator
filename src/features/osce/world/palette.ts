@@ -4,6 +4,10 @@ export const PALETTE = {
   brandDark: '#531d1d',
   accent: '#eab308',
   wall: '#f7f6f5', // surface
+  wainscot: '#f9dede', // brand-100: panel bawah dinding
+  baseboard: '#531d1d', // brand-dark: plint
+  ceiling: '#fbfaf9',
+  lamp: '#fffbeb',
   floor: '#e9e6e3', // line
   trim: '#736b68', // fg-subtle: kusen
   door: '#531d1d', // brand-dark
