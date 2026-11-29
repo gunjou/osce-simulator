@@ -8,7 +8,7 @@ export const panel = 'tone-brand-dark bg-ink/75! backdrop-blur-md border border-
 export function Key({ k, accent, className }: { k: string; accent?: boolean; className?: string }) {
   return (
     <kbd className={cn('inline-grid h-6 min-w-6 place-items-center rounded-md border border-b-[3px] px-1.5 font-sans text-[11px] leading-none font-extrabold',
-      accent ? 'border-accent-dark bg-accent text-ink' : 'border-white/25 border-b-black/50 bg-white/15 text-white', className)}>{k}</kbd>
+      accent ? 'border-accent-dark bg-accent text-white text-shadow-xs text-shadow-accent-dark/80' : 'border-white/25 border-b-black/50 bg-white/15 text-white', className)}>{k}</kbd>
   )
 }
 
@@ -16,8 +16,8 @@ export function Key({ k, accent, className }: { k: string; accent?: boolean; cla
 export function GameButton({ hotkey, primary, children, className, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { hotkey?: string; primary?: boolean; children: ReactNode }) {
   return (
     <button type="button" {...p} className={cn('flex h-10 items-center gap-2 rounded-lg border px-3 text-sm font-bold tracking-wide uppercase outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent',
-      primary ? 'border-accent bg-accent text-ink hover:bg-accent-hover' : 'border-white/15 bg-ink/70 text-white backdrop-blur-md hover:border-accent hover:text-accent', className)}>
-      {children}{hotkey && <Key k={hotkey} className={primary ? 'border-ink/30 bg-ink/15 text-ink' : ''} />}
+      primary ? 'border-accent bg-accent text-white text-shadow-xs text-shadow-accent-dark/80 hover:bg-accent-hover' : 'border-white/15 bg-ink/70 text-white backdrop-blur-md hover:border-accent hover:text-accent', className)}>
+      {children}{hotkey && <Key k={hotkey} className={primary ? 'border-white/40 bg-white/20 text-white' : ''} />}
     </button>
   )
 }

@@ -3,7 +3,7 @@ import { cn } from './cn'
 
 // Varian & ukuran sama dengan Button landing.
 const variants = {
-  primary: 'bg-accent text-ink hover:bg-accent-hover',
+  primary: 'bg-accent text-white text-shadow-xs text-shadow-accent-dark/80 hover:bg-accent-hover',
   brand: 'bg-brand text-white hover:bg-brand-dark',
   secondary: 'tone-light border border-line bg-bg text-fg hover:bg-surface', // tone-light: tetap terbaca di area merah
   ghost: 'text-fg-muted hover:bg-fg/5 hover:text-fg',

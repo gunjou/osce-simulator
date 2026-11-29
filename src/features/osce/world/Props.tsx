@@ -105,7 +105,7 @@ export function StationSign({ i, x }: { i: number; x: number }) {
     drawIcon(g, k.icon, 140, 150)
     // nomor station dalam lingkaran emas
     g.fillStyle = PALETTE.accent; g.beginPath(); g.arc(912, 144, 74, 0, Math.PI * 2); g.fill()
-    g.fillStyle = '#1f1a1a'; g.font = `800 96px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(st?.no ?? i + 1), 912, 150)
+    g.fillStyle = '#fff'; g.font = `800 96px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(st?.no ?? i + 1), 912, 150)
     g.textAlign = 'left'; g.textBaseline = 'alphabetic'
     g.fillStyle = k.color; g.font = `800 28px ${FONT}`; g.fillText(`STATION ${st?.no ?? i + 1}`, 312, 92)
     g.fillStyle = '#1f1a1a'; g.font = `800 80px ${FONT}`; g.fillText(k.nama, 308, 170)

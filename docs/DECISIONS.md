@@ -14,6 +14,7 @@ Keputusan produk/desain besar tetap di dokumen desain §Keputusan desain (ubah d
 - Kenney Blocky Characters 2.0 (CC0, gaya Roblox) — user minta blocky gratis; Quaternius dibuang (tanpa outfit).
 - Kosmetik = tekstur atlas 1024 px, bukan mesh per item; aksesori menonjol nanti = mesh kecil di node bagian tubuh (rigid).
 - Semua 18 karakter Kenney bisa dipakai (permintaan user): wajah (kepala) & pakaian (badan) dipilih bebas dan boleh dipadu; jas apoteker tetap default. Wajah non-manusia (robot/zombi/orc/topeng) = warna kulit & hijab nonaktif. Recolor celana hanya mengenai celana gelap.
+- Teks di atas latar/kartu kuning (accent) = putih + bayangan tipis accent-dark (permintaan user; kontras putih-kuning rendah, bayangan menjaga keterbacaan). Penanda ▶ di main menu dihapus agar tidak rancu dengan ikon Play "Mulai Latihan".
 - Logo game = SVG `ui/GameLogo.tsx` (perisai merah-emas + emblem Syndrome + wordmark OSCE + pita SIMULATOR), warna dari token tema.
 - Kustomisasi = komposisi atlas di browser (kepala skin Kenney + badan jas apoteker, recolor kulit/hijab/celana) — tanpa file per kombinasi.
 - Loadout & pengaturan di localStorage (zustand `persist`) sampai API `char_loadout` (F1).

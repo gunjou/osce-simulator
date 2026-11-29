@@ -28,10 +28,9 @@ export function MainMenu({ onStart, onCharacter, onSettings }: { onStart: () => 
       <nav ref={nav} aria-label="Menu utama" className="mt-6 flex max-w-sm flex-col md:mt-10 short:mt-2">
         {items.map((it) => (
           <button key={it.label} type="button" onClick={it.onClick} disabled={!!it.soon}
-            className="group relative flex items-center gap-3 py-2 pr-4 pl-8 short:py-0.5 text-left outline-none disabled:cursor-not-allowed">
-            {/* pita sorotan + penanda ▶ muncul pada item yang difokus */}
+            className="group relative flex items-center gap-3 py-2 pr-4 pl-3 short:py-0.5 text-left outline-none disabled:cursor-not-allowed">
+            {/* pita sorotan muncul pada item yang difokus */}
             <span aria-hidden className="absolute inset-y-0 left-0 w-full origin-left scale-x-0 -skew-x-12 bg-linear-to-r from-accent/30 to-transparent transition-transform group-focus:scale-x-100" />
-            <span aria-hidden className="absolute left-1 text-accent opacity-0 transition-opacity group-focus:animate-pulse group-focus:opacity-100">▶</span>
             <span className={cn('relative grid size-8 place-items-center text-fg-muted transition-colors short:size-6 group-focus:text-accent', it.soon && 'opacity-50')}>{it.icon}</span>
             <span className="relative min-w-0 flex-1">
               <span className={cn('block text-xl font-extrabold tracking-wide uppercase transition-[color,transform] group-focus:translate-x-1 group-focus:text-accent md:text-2xl short:text-base', it.soon && 'opacity-50', it.primary && 'text-white')}>{it.label}</span>

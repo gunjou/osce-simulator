@@ -54,7 +54,7 @@ export function LoadingScreen({ progress, done = false }: { progress?: number; d
       {/* panel bawah: tips + progres, seperti layar loading game */}
       <div className="pl-safe relative bg-linear-to-t from-ink/90 to-transparent px-6 pt-10 pb-6 short:pt-6 short:pb-4">
         <p key={tip} className="max-w-2xl text-sm text-white/80 motion-safe:animate-[fade-in_0.4s_ease-out]">
-          <span className="mr-2 rounded-sm bg-accent px-1.5 py-0.5 text-[10px] font-extrabold tracking-[0.2em] text-ink uppercase">Tips</span>{TIPS[tip]}
+          <span className="mr-2 rounded-sm bg-accent px-1.5 py-0.5 text-[10px] font-extrabold tracking-[0.2em] text-white text-shadow-xs text-shadow-accent-dark/80 uppercase">Tips</span>{TIPS[tip]}
         </p>
         <div className="mt-4 flex items-end justify-between gap-4">
           <p className="text-xs font-extrabold tracking-[0.25em] uppercase">{status}<span className="loading-dots" aria-hidden /></p>

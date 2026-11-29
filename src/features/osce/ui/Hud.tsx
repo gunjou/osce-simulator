@@ -47,7 +47,7 @@ export function Hud({ touch }: { touch: boolean }) {
 
       {phase === 'roam' && idx > 0 && st && (
         <div className={cn(panel, 'pointer-events-none absolute top-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 py-2 pr-4 pl-2')}>
-          <span className="rounded-md bg-accent px-2 py-1 text-[10px] font-extrabold tracking-[0.2em] text-ink uppercase">Tujuan</span>
+          <span className="rounded-md bg-accent px-2 py-1 text-[10px] font-extrabold tracking-[0.2em] text-white text-shadow-xs text-shadow-accent-dark/80 uppercase">Tujuan</span>
           <span className="text-sm font-bold">Menuju station {st.no} · {TEMPLATE[st.template]}</span>
           <ArrowRight className="size-4 animate-pulse text-accent" aria-hidden />
         </div>
@@ -55,7 +55,7 @@ export function Hud({ touch }: { touch: boolean }) {
 
       {prompt && phase === 'roam' && (touch ? (
         <button type="button" onClick={interact}
-          className="right-safe absolute bottom-6 z-30 flex size-20 short:bottom-4 flex-col items-center justify-center gap-1 rounded-full border-4 border-accent-dark bg-accent text-xs font-extrabold text-ink uppercase shadow-lg active:scale-95 active:bg-accent-hover">
+          className="right-safe absolute bottom-6 z-30 flex size-20 short:bottom-4 flex-col items-center justify-center gap-1 rounded-full border-4 border-accent-dark bg-accent text-xs font-extrabold text-white text-shadow-xs text-shadow-accent-dark/80 uppercase shadow-lg active:scale-95 active:bg-accent-hover">
           <Hand className="size-7" aria-hidden />Interaksi
         </button>
       ) : (
