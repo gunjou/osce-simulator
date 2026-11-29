@@ -24,7 +24,7 @@ Simulator ujian UKAI-OSCE apoteker berbasis web (PC & HP, landscape), third-pers
 
 ## Batasan (jangan melebar)
 - Kerjakan hanya yang ada di roadmap/todo `docs/PROGRESS.md`. Ide baru → tawarkan sebagai opsi (masuk backlog).
-- **Di luar cakupan sekarang**: Industri/Lab (F4), pasien AI/suara (F5), toko & coin (F3), gacha/trading/cash-out (tidak pernah), item yang memengaruhi gameplay (tidak pernah), replay 3D, penilaian manual, multiplayer, leaderboard, native app, offline.
+- **Di luar cakupan sekarang**: Industri/Lab (F4), pasien AI/suara (F5), toko & coin **nyata** (F3: server, pembayaran — UI prototipe dengan API tiruan `shopApi.ts` sudah diizinkan user 2026-11-29), gacha/trading/cash-out (tidak pernah), item yang memengaruhi gameplay (tidak pernah), replay 3D, penilaian manual, multiplayer, leaderboard, native app, offline.
 - Keputusan desain di dokumen desain §Keputusan desain: ubah dokumen dulu sebelum mengerjakan perubahan.
 - Tidak menambah dependency/infrastruktur tanpa persetujuan user.
 

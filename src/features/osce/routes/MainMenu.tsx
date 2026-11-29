@@ -4,24 +4,26 @@ import { ClipboardCheck, History, Play, Settings, ShoppingBag, Shirt } from 'luc
 import { GameLogo } from '../ui/GameLogo'
 import { cn } from '../../../components/ui/cn'
 import { demoExam } from '../data/demoExam'
+import { CoinBadge } from '../ui/CoinBadge'
 
 type Item = { label: string; desc: string; icon: ReactNode; onClick?: () => void; soon?: string; primary?: boolean }
 
 /** Main menu di atas scene game; karakter pemain berdiri di kanan sebagai pratinjau. */
-export function MainMenu({ onStart, onCharacter, onSettings }: { onStart: () => void; onCharacter: () => void; onSettings: () => void }) {
+export function MainMenu({ onStart, onCharacter, onShop, onSettings }: { onStart: () => void; onCharacter: () => void; onShop: () => void; onSettings: () => void }) {
   const nav = useRef<HTMLElement>(null)
   useArrowNav(nav) // ↑/↓ + Enter, hover = fokus
   const items: Item[] = [
     { label: 'Mulai Latihan', desc: `${demoExam.judul} · ${demoExam.stations.length} station`, icon: <Play className="size-5" aria-hidden />, onClick: onStart, primary: true },
     { label: 'Tryout', desc: 'Urutan tetap, timer wajib, tanpa hint', icon: <ClipboardCheck className="size-5" aria-hidden />, soon: 'Segera' },
-    { label: 'Karakter', desc: '18 karakter · wajah & pakaian bebas dipadu', icon: <Shirt className="size-5" aria-hidden />, onClick: onCharacter },
+    { label: 'Karakter', desc: 'Skin basic gratis, premium di Toko', icon: <Shirt className="size-5" aria-hidden />, onClick: onCharacter },
     { label: 'Riwayat hasil', desc: 'Skor & log aksi tiap percobaan', icon: <History className="size-5" aria-hidden />, soon: 'Segera' },
-    { label: 'Toko', desc: 'Item kosmetik premium', icon: <ShoppingBag className="size-5" aria-hidden />, soon: 'Segera' },
+    { label: 'Toko', desc: 'Skin premium dengan coin', icon: <ShoppingBag className="size-5" aria-hidden />, onClick: onShop },
     { label: 'Pengaturan', desc: 'Grafis, suara bel, kamera', icon: <Settings className="size-5" aria-hidden />, onClick: onSettings },
   ]
 
   return (
     <div className="tone-brand absolute inset-0 z-40 flex flex-col overflow-auto bg-transparent! bg-linear-to-r from-ink/90 via-brand-dark/60 to-transparent p-6 pl-safe md:p-10 md:pl-safe short:py-3">
+      <CoinBadge className="absolute top-6 right-6 z-10 md:top-10 md:right-10 short:top-3" />
       <GameLogo className="w-64 shrink-0 drop-shadow-lg md:w-96 short:w-40" />
       <p className="mt-1 ml-1 text-xs font-semibold tracking-[0.3em] text-fg-muted uppercase short:hidden">by Syndrome UKAI</p>
 

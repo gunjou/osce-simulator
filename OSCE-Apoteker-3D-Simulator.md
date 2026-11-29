@@ -384,7 +384,7 @@ Setiap fase ditutup dengan demo ke pemilik produk. Fase berikutnya dimulai hanya
 
 - [ ] Backend modul `shop`: katalog item, inventory, loadout, wallet, ledger
 - [ ] Integrasi payment gateway (sandbox → produksi): order, webhook, verifikasi signature, idempotensi
-- [ ] UI Toko: daftar item per slot, preview pada karakter, beli dengan coin, beli paket coin
+- [ ] UI Toko: daftar item per slot, preview pada karakter, beli dengan coin, beli paket coin (prototipe UI dengan API tiruan dikerjakan lebih awal, setelah F0 — saldo demo di localStorage, bukan sumber kebenaran)
 - [ ] Admin: kelola katalog item, harga, paket coin, laporan transaksi, grant coin/item manual
 - [ ] Produksi set item premium pertama (sekitar 15–20 item lintas slot)
 - [ ] Halaman syarat & ketentuan coin dan kebijakan refund

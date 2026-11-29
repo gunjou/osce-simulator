@@ -20,6 +20,7 @@ import { Fullscreen } from '../ui/Fullscreen'
 import { Eye, Home, PersonStanding, Video, VideoOff } from 'lucide-react'
 import { MainMenu } from './MainMenu'
 import { CharacterCreator } from './CharacterCreator'
+import { ShopPanel } from './ShopPanel'
 import { SettingsPanel } from '../ui/SettingsPanel'
 import { useLoadout } from '../character/loadout'
 import { useSkinUrl } from '../character/composeSkin'
@@ -39,7 +40,7 @@ const setFpv = (f: (v: boolean) => boolean) => settingsStore.getState().set({ fp
 export default function OscePlay() {
   const player = useRef<RapierRigidBody>(null)
   const [touch] = useState(isTouchDevice)
-  const [mode, setMode] = useState<'menu' | 'karakter' | 'pengaturan' | 'play'>('menu')
+  const [mode, setMode] = useState<'menu' | 'karakter' | 'toko' | 'pengaturan' | 'play'>('menu')
   const skinUrl = useSkinUrl(useLoadout())
   const { grafis, tampilFps } = useSettings()
   const high = grafis === 'tinggi'
@@ -105,9 +106,10 @@ export default function OscePlay() {
           </Physics>
         </Canvas>
       </KeyboardControls>
-      {mode === 'menu' && <MainMenu onStart={start} onCharacter={() => setMode('karakter')} onSettings={() => setMode('pengaturan')} />}
+      {mode === 'menu' && <MainMenu onStart={start} onCharacter={() => setMode('karakter')} onShop={() => setMode('toko')} onSettings={() => setMode('pengaturan')} />}
       {mode === 'pengaturan' && <SettingsPanel onClose={() => setMode('menu')} />}
       {mode === 'karakter' && <CharacterCreator onDone={() => setMode('menu')} />}
+      {mode === 'toko' && <ShopPanel onBack={() => setMode('menu')} />}
       {mode === 'play' && <>
       <div className="left-safe absolute top-4 z-30 short:top-2">
         <GameLogo className="w-36 drop-shadow-lg md:w-44 short:w-28" />

@@ -49,3 +49,7 @@ Keputusan produk/desain besar tetap di dokumen desain §Keputusan desain (ubah d
 - Isi soal F0 = data lokal contoh (`data/demoExam.ts`), belum divalidasi mentor/apoteker.
 - Scoring F0 (nanti) di frontend sementara; tulis sebagai fungsi murni agar mudah dipindah ke server F1.
 - Layar loading tampil minimal 4,5 s agar 1 tips terbaca — permintaan user.
+
+## Toko & coin (prototipe)
+- F3 UI dimajukan (user 2026-11-29): skin terkunci + Toko + saldo coin + top-up **demo tanpa pembayaran**. Semua lewat `state/shopApi.ts` (API tiruan, localStorage `osce-shop-demo`) agar nanti tinggal diganti endpoint Flask `shop`; saldo di browser hanya demo, server tetap sumber kebenaran.
+- Gratis = skin basic: jas apoteker + beberapa wajah/pakaian manusia; warna kulit, hijab, celana tetap gratis. Lainnya 150 coin (manusia) / 300 coin (robot, zombi, dll.). Saldo awal demo 500.
