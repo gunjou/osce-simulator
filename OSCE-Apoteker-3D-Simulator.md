@@ -79,7 +79,7 @@ Semua keputusan di bawah ini sudah disepakati. Perubahan terhadapnya harus dicat
 | Aspek | Keputusan | Alasan |
 | --- | --- | --- |
 | Platform | Web, untuk PC dan HP, orientasi landscape | Satu codebase, akses langsung dari web Syndrome UKAI |
-| Sudut pandang | **Third-person**, kamera di belakang bahu, bebas bergerak | Karakter custom peserta terlihat sepanjang permainan |
+| Sudut pandang | **Third-person** (default), kamera di belakang bahu; tombol **V** / tombol HUD beralih ke **first-person** (mata karakter, gaya game blok) dan kembali | Karakter custom terlihat di TPV; FPV atas permintaan user untuk melihat detail ruang |
 | Karakter | Karakter blocky low-poly (Kenney Blocky Characters, CC0): satu model, tampilan ditentukan tekstur atlas (skin) | Gratis, gaya mirip Roblox, kosmetik cukup gambar 2D tanpa modeling 3D, file sangat kecil |
 | Monetisasi | Coin dibeli dengan uang, hanya untuk item kosmetik | Pendapatan tambahan tanpa merusak keadilan penilaian |
 | Gaya visual | Low-poly | Ringan di HP kelas menengah, produksi aset cepat |
@@ -102,8 +102,8 @@ Semua keputusan di bawah ini sudah disepakati. Perubahan terhadapnya harus dicat
 
 **Kontrol:**
 
-- **PC:** tombol panah ← → ↑ ↓ untuk bergerak (karakter menghadap arah gerak), WASD atau tahan klik + geser (mouse atau touchpad) untuk memutar kamera (W/S naik-turun), scroll untuk zoom, Shift untuk lari, **C** untuk mode kamera Ikuti (default)/Bebas, **E** untuk interaksi, **Tab** untuk tas/dokumen, **Esc** untuk jeda.
-- **HP:** joystick virtual di kiri, geser di area kanan untuk memutar kamera, tombol Interaksi dan Tas. Saat portrait, tampil overlay "Putar perangkat".
+- **PC:** tombol panah ← → ↑ ↓ untuk bergerak (karakter menghadap arah gerak), WASD atau tahan klik + geser (mouse atau touchpad) untuk memutar kamera (W/S naik-turun), scroll untuk zoom, Shift untuk lari, **Spasi** untuk lompat, **V** untuk FPV/TPV, **C** untuk mode kamera Ikuti (default)/Bebas, **E** untuk interaksi, **Tab** untuk tas/dokumen, **Esc** untuk jeda.
+- **HP:** joystick virtual di kiri, geser di area kanan untuk memutar kamera, tombol Lompat, FPV/TPV, Interaksi, dan Tas. Saat portrait, tampil overlay "Putar perangkat".
 - **Grafis:** preset rendah/sedang/tinggi (resolusi render, bayangan, anti-aliasing), dipilih otomatis berdasarkan perangkat.
 
 ## Karakter custom dan coin
