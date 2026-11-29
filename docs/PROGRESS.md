@@ -11,7 +11,7 @@
 ## Sekarang
 - Status: **F0 9/9 Todo**; gate F0 tercapai di PC (konseling → skor), HP baru dicek di iframe 844×390 + sentuh tiruan. Ditambah atas permintaan user: FPV/TPV + lompat, pengaturan persist, lembar hasil bergaya dokumen, UI toko/coin prototipe (API tiruan). Rincian & file: `docs/log/2026-11.md` §29.
 - Baru: paket 10 station (3 Pembuatan placeholder, 2 Distribusi, Istirahat, 4 Pelayanan) + hitung mundur jeda pindah station 60 s — DECISIONS §Ujian.
-- Setengah jadi: tombol Tas; jeda Esc; konter & rak polos; meja Racik/Distribusi belum ada; station 7 (swamedikasi demam anak) & 10 (dispensing kaptopril → batuk kering/MESO) berrubrik, lainnya skor "–".
+- Setengah jadi: tombol Tas; jeda Esc; furnitur tiap template sudah ada tapi pajangan (belum bisa diinteraksi; Racik/Distribusi butuh mekanik isian sendiri); station 7 (swamedikasi demam anak) & 10 (dispensing kaptopril → batuk kering/MESO) berrubrik, lainnya skor "–".
 - Langkah persis berikutnya: tanya user ⚑ push GitHub (Antrian 1), lalu furnitur. Isi kasus, rubrik, ambang GR (<50/65/80) & stempel Kompeten (≥65, tanpa gagal kritis) masih tebakan → ⚑ mentor.
 - Cek cepat: `npm run build && npm run lint && for f in state/dialog state/scoring state/shop ui/arrowNav engine/rig engine/interaction state/examStore world/layout character/skinPixels; do node src/features/osce/$f.check.ts; done`
 - Coba cepat: `npm run dev` → `/osce?cepat`; dev: `window.__osce.exam` / `.dialog` (`.getState().start(scenario)`, `.ask(id)`). Uji HP di desktop: DEVELOPMENT §Jebakan.
@@ -35,7 +35,7 @@
 
 ## Antrian (urut prioritas; konfirmasi user bila ditandai ⚑)
 1. ⚑ Hubungkan remote GitHub + push (repo baru lokal).
-2. Furnitur: konter & rak Konseling, meja Racik/Distribusi (posisi kursi ruang 2–3 menyesuaikan).
+2. Mekanik station Racik (ambil bahan, timbang, etiket) & Distribusi (isi SP, kartu stok) di atas furnitur yang ada.
 3. Jeda (Esc) + tombol Tas/inventori (desain §Kontrol).
 4. Uji di perangkat nyata: joystick, tombol Interaksi, fullscreen/landscape, overlay portrait, fps HP menengah (target ≥30, grafis Rendah), suara bel.
 5. Optimasi bundle: chunk 3D ±0,9–1,1 MB gzip (peringatan Vite >500 kB).
@@ -48,12 +48,13 @@
 - Tombol Lompat & FPV di HP nyata belum dicoba.
 - Toko, Karakter, menu dicek di iframe 844×390 (bukan HP nyata, tanpa sentuhan).
 - Posisi asesor (sudut belakang kanan tiap ruang) dan tab kategori menu aksi di HP belum dilihat langsung; skor hanya dicoba lewat `window.__osce`, belum dimainkan dengan berjalan + [E].
-- Kursi di dalam ruang station belum dilihat langsung; posisi kursi ruang 2–3 sementara sampai furnitur Racik/Distribusi dibuat.
+- Furnitur Pembuatan & Istirahat belum dilihat langsung (Racik/Distribusi sekilas via teleport); tabrakan dengan furnitur belum dicoba berjalan.
 - Tampilan prompt [E], ringkasan, dialog keluar; sensitivitas kamera & volume bel (nilai baru) belum dicek langsung.
 - Efek mendarat (squash) belum dilihat langsung (terlalu cepat untuk screenshot); layout menu/panel karakter di HP landscape kecil.
 - Suara bel (tidak terdengar oleh tes otomatis); semua fitur sentuh di HP/tablet nyata; durasi loading di koneksi lambat; kecepatan putar kamera di touchpad nyata (`SENS`, `KEY_YAW`).
 
 ## Selesai (terbaru; lengkap di docs/log/2026-11.md)
+- 2026-11-29 Furnitur per template: Racik, Distribusi, Pembuatan, Istirahat (`world/Building.tsx`)
 - 2026-11-29 Kasus station 10: dispensing kaptopril + ESO batuk (`data/kasus-batuk-kaptopril.json`)
 - 2026-11-29 Gedung 2 baris, lorong lebar, station 1 berhadapan 10
 - 2026-11-29 10 station sesuai blueprint UKAI-OSCE + jeda pindah station; asesor skin I
