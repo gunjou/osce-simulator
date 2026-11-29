@@ -29,6 +29,7 @@
 - [x] Lorong + 3 pintu + ruang Konseling
 - [x] Sistem interaksi ("[E]" + kamera interaksi), timer, bel, panel soal di pintu
 - [x] (tambahan user) Menu & karakter di dalam scene game + efek jatuh saat mulai
+- [x] (tambahan user) Navigasi main menu ala game: ↑/↓ + Enter, hover = fokus
 - [x] (tambahan user) Tema landing, tekstur dunia, loading bermaskot, main menu, pengaturan
 - [ ] NPC pasien + dialog tree dari JSON lokal
 - [ ] Event log + scoring rubrik di frontend (sementara) + layar hasil skor
