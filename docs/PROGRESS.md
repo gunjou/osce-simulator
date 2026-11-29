@@ -47,7 +47,7 @@
 ## Belum diverifikasi
 - Layout HP hanya dicek dengan jendela 844×327 di desktop (tanpa sentuhan): tombol Layar penuh, joystick, notch, dan fullscreen perlu dicoba di HP nyata.
 - Tombol Lompat & FPV di HP nyata belum dicoba.
-- Toko/gembok di HP landscape kecil belum dilihat.
+- Toko, Karakter, menu dicek di iframe 844×390 (bukan HP nyata, tanpa sentuhan).
 - Posisi asesor (sudut belakang kanan tiap ruang) dan tab kategori menu aksi di HP belum dilihat langsung; skor hanya dicoba lewat `window.__osce`, belum dimainkan dengan berjalan + [E].
 - Kursi di dalam ruang station belum dilihat langsung; posisi kursi ruang 2–3 sementara sampai furnitur Racik/Distribusi dibuat.
 - Tampilan prompt [E], ringkasan, dialog keluar; sensitivitas kamera & volume bel (nilai baru) belum dicek langsung.

@@ -23,9 +23,12 @@ export function MainMenu({ onStart, onCharacter, onShop, onSettings }: { onStart
 
   return (
     <div className="tone-brand absolute inset-0 z-40 flex flex-col overflow-auto bg-transparent! bg-linear-to-r from-ink/90 via-brand-dark/60 to-transparent p-6 pl-safe md:p-10 md:pl-safe short:py-3">
-      <CoinBadge className="absolute top-6 right-6 z-10 md:top-10 md:right-10 short:top-3" />
       <GameLogo className="w-64 shrink-0 drop-shadow-lg md:w-96 short:w-40" />
-      <p className="mt-1 ml-1 text-xs font-semibold tracking-[0.3em] text-fg-muted uppercase short:hidden">by Syndrome UKAI</p>
+      <div className="mt-1 ml-1 flex items-center gap-3">
+        <p className="text-xs font-semibold tracking-[0.3em] text-fg-muted uppercase short:hidden">by Syndrome UKAI</p>
+        {/* saldo di kolom menu, tidak menimpa scene/papan station */}
+        <CoinBadge className="px-2.5 py-0.5 text-xs" />
+      </div>
 
       <nav ref={nav} aria-label="Menu utama" className="mt-6 flex max-w-sm flex-col md:mt-10 short:mt-2">
         {items.map((it) => (

@@ -78,13 +78,13 @@ export function CharacterCreator({ onDone }: { onDone: () => void }) {
           <Group title={`Wajah · ${FACES.length} karakter`}>
             {FACES.map((f, i) => (
               <button key={f.id} type="button" aria-label={`Wajah ${i + 1}${owns(wallet, 'face', f.id) ? '' : ' (terkunci)'}`} aria-pressed={l.face === f.id} onClick={() => pick('face', f.id, () => set({ face: f.id, skin: f.kulit ?? l.skin }))}
-                className={cn(tile(l.face === f.id || (want?.slot === 'face' && want.ref === f.id)), 'relative')} style={thumb(f.id, 'wajah')}>{lockBadge('face', f.id)}</button>
+                className={cn(tile(want?.slot === 'face' ? want.ref === f.id : l.face === f.id), 'relative')} style={thumb(f.id, 'wajah')}>{lockBadge('face', f.id)}</button>
             ))}
           </Group>
           <Group title="Pakaian">
             {OUTFITS.map((o, i) => (
               <button key={o} type="button" aria-label={(o === 'apoteker' ? 'Jas apoteker' : `Pakaian ${i}`) + (owns(wallet, 'outfit', o) ? '' : ' (terkunci)')} aria-pressed={(l.outfit ?? 'apoteker') === o} onClick={() => pick('outfit', o, () => set({ outfit: o }))}
-                className={cn(tile((l.outfit ?? 'apoteker') === o || (want?.slot === 'outfit' && want.ref === o)), 'relative h-14')} style={thumb(o, 'badan')}>{lockBadge('outfit', o)}</button>
+                className={cn(tile(want?.slot === 'outfit' ? want.ref === o : (l.outfit ?? 'apoteker') === o), 'relative h-14')} style={thumb(o, 'badan')}>{lockBadge('outfit', o)}</button>
             ))}
           </Group>
           <Group title="Warna kulit">
