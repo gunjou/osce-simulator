@@ -10,7 +10,8 @@
 
 ## Sekarang
 - Status: **F0 9/9 Todo**; gate F0 tercapai di PC (konseling → skor), HP baru dicek di iframe 844×390 + sentuh tiruan. Ditambah atas permintaan user: FPV/TPV + lompat, pengaturan persist, lembar hasil bergaya dokumen, UI toko/coin prototipe (API tiruan). Rincian & file: `docs/log/2026-11.md` §29.
-- Setengah jadi: tombol Tas; jeda Esc; konter & rak polos; meja Racik/Distribusi belum ada (station 2–3 tanpa rubrik → skor "–").
+- Baru: paket 10 station (3 Pembuatan placeholder, 2 Distribusi, Istirahat, 4 Pelayanan) + hitung mundur jeda pindah station 60 s — DECISIONS §Ujian.
+- Setengah jadi: tombol Tas; jeda Esc; konter & rak polos; meja Racik/Distribusi belum ada; hanya station 7 (swamedikasi) berrubrik, lainnya skor "–"; station 10 (dispensing) belum punya skenario pasien.
 - Langkah persis berikutnya: tanya user ⚑ push GitHub (Antrian 1), lalu furnitur. Isi kasus, rubrik, ambang GR (<50/65/80) & stempel Kompeten (≥65, tanpa gagal kritis) masih tebakan → ⚑ mentor.
 - Cek cepat: `npm run build && npm run lint && for f in state/dialog state/scoring state/shop ui/arrowNav engine/rig engine/interaction state/examStore world/layout character/skinPixels; do node src/features/osce/$f.check.ts; done`
 - Coba cepat: `npm run dev` → `/osce?cepat`; dev: `window.__osce.exam` / `.dialog` (`.getState().start(scenario)`, `.ask(id)`). Uji HP di desktop: DEVELOPMENT §Jebakan.
@@ -42,6 +43,7 @@
 7. F1 (setelah gate F0): lihat desain §Fase 1; loadout & pengaturan pindah ke server.
 
 ## Belum diverifikasi
+- Lorong 82 m: bayangan (satu shadow map) mungkin kasar, fps HP dengan 10 ruang; jeda habis saat pemain jauh dari pintu (kamera melompat ke pintu) belum dicoba dimainkan.
 - Layout HP hanya dicek dengan jendela 844×327 di desktop (tanpa sentuhan): tombol Layar penuh, joystick, notch, dan fullscreen perlu dicoba di HP nyata.
 - Tombol Lompat & FPV di HP nyata belum dicoba.
 - Toko, Karakter, menu dicek di iframe 844×390 (bukan HP nyata, tanpa sentuhan).
@@ -52,6 +54,7 @@
 - Suara bel (tidak terdengar oleh tes otomatis); semua fitur sentuh di HP/tablet nyata; durasi loading di koneksi lambat; kecepatan putar kamera di touchpad nyata (`SENS`, `KEY_YAW`).
 
 ## Selesai (terbaru; lengkap di docs/log/2026-11.md)
+- 2026-11-29 10 station sesuai blueprint UKAI-OSCE + jeda pindah station; asesor skin I
 - 2026-11-29 Konseling menu aksi + asesor + scoring rubrik + lembar hasil (`34745c1`, `52b2882`, `b7957ef`)
 - 2026-11-29 FPV/TPV + lompat + pengaturan persist (`167c818`, `2c35d81`, `b3a1897`); tangan FPV dibatalkan (`212469a`)
 - 2026-11-29 Toko/coin prototipe + coba item + peringatan Simpan (`22bc7e4`, `25fd92d`, `667c5c6`, `373117d`)

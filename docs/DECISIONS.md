@@ -40,7 +40,7 @@ Keputusan produk/desain besar tetap di dokumen desain §Keputusan desain (ubah d
 - Dokumen (lembar soal & hasil) di layar kecil diskala seragam lewat CSS `zoom` (`ui/useFitScale.ts`, min 0,6 lalu gulir), bukan ukuran `short:` per elemen — user 2026-11-29: tetap proporsional. `zoom` butuh Firefox ≥126.
 
 ## Dunia & tampilan
-- Gedung = data (`world/layout.ts`), bukan model .glb — mudah diubah ke 9 station di F1.
+- Gedung = data (`world/layout.ts`), bukan model .glb. Sejak 2026-11-29 (user): 10 ruang berjajar satu lorong (82 m); template tiap ruang dari paket ujian.
 - Tekstur dunia prosedural (canvas), warna dari `world/palette.ts` — tanpa aset gambar. Dinding penuh harus setinggi `WALL_H` (tekstur dipetakan ke tinggi).
 - Gaya visual mengikuti `../v2-landing-ukaisyndrome` (token disalin, bukan paket bersama) — satu merek; sinkronkan manual.
 - Grafis Rendah = tanpa bayangan + dpr 1 (untuk HP).
@@ -50,6 +50,8 @@ Keputusan produk/desain besar tetap di dokumen desain §Keputusan desain (ubah d
 - Logika ujian di store Zustand vanilla (`examStore`) murni; efek samping (bel, kamera) lewat `subscribe` di `examEffects.ts`.
 - Isi soal F0 = data lokal contoh (`data/demoExam.ts`), belum divalidasi mentor/apoteker.
 - Scoring F0 (nanti) di frontend sementara; tulis sebagai fungsi murni agar mudah dipindah ke server F1.
+- Paket 10 station (user 2026-11-29, Blueprint UKAI-OSCE 2017): 1–3 Pembuatan (placeholder, template Industri tetap F4), 4–5 Distribusi, 6 Istirahat (di tengah sirkuit; OSCE asli berotasi, tak ada urutan baku), 7–10 Pelayanan. Waktu tetap 10 menit/station (blueprint: 8 menit efektif) — pilihan user.
+- Jeda pindah station 60 s dengan hitung mundur; habis = waktu baca station berikutnya dimulai otomatis di mana pun pemain berada (meniru bel rotasi).
 - Layar loading tampil minimal 4,5 s agar 1 tips terbaca — permintaan user.
 
 ## Toko & coin (prototipe)

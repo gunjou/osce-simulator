@@ -6,7 +6,7 @@ import { Interactable } from '../engine/Interactable'
 import type { Gait } from '../engine/rig'
 import { dialogStore, useDialog } from '../state/dialog'
 import { useExam } from '../state/examStore'
-import { NPC_POS } from './layout'
+import { npcPos } from './layout'
 
 /** Pasien NPC station ke-i (template Konseling): berdiri menghadap pintu; [E] "Bicara" saat station berjalan. */
 export function Patient({ i }: { i: number }) {
@@ -17,7 +17,7 @@ export function Patient({ i }: { i: number }) {
   const sc = st?.scenario
   const talk = useCallback(() => { if (sc) dialogStore.getState().start(sc) }, [sc])
   if (!sc) return null
-  const [x, , z] = NPC_POS
+  const [x, , z] = npcPos(i)
   return (
     <>
       <RigidBody type="fixed" colliders={false} position={[x, 0.8, z]}>

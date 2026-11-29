@@ -72,9 +72,11 @@ const KIND = {
   konseling: { nama: 'Konseling', color: PALETTE.brand, sub: 'Konseling & swamedikasi', icon: 'bubble' },
   racik: { nama: 'Racik', color: '#a16207', sub: 'Skrining & peracikan resep', icon: 'mortar' },
   distribusi: { nama: 'Distribusi', color: '#15803d', sub: 'Pengadaan & distribusi', icon: 'box' },
+  pembuatan: { nama: 'Pembuatan', color: '#1d4ed8', sub: 'Perancangan, produksi, QC/QA', icon: 'flask' },
+  istirahat: { nama: 'Istirahat', color: '#736b68', sub: 'Tanpa tugas', icon: 'pause' },
 } as const
 
-function drawIcon(g: CanvasRenderingContext2D, kind: 'bubble' | 'mortar' | 'box', cx: number, cy: number) {
+function drawIcon(g: CanvasRenderingContext2D, kind: 'bubble' | 'mortar' | 'box' | 'flask' | 'pause', cx: number, cy: number) {
   g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineWidth = 10; g.lineCap = 'round'; g.lineJoin = 'round'
   if (kind === 'bubble') {
     rr(g, cx - 52, cy - 42, 104, 72, 20); g.fill()
@@ -84,6 +86,11 @@ function drawIcon(g: CanvasRenderingContext2D, kind: 'bubble' | 'mortar' | 'box'
     g.beginPath(); g.moveTo(cx + 8, cy - 4); g.lineTo(cx + 46, cy - 52); g.stroke() // alu
     g.beginPath(); g.moveTo(cx - 56, cy - 6); g.lineTo(cx + 56, cy - 6); g.arc(cx, cy - 6, 56, 0, Math.PI); g.fill() // lumpang
     g.fillRect(cx - 30, cy + 44, 60, 12)
+  } else if (kind === 'flask') {
+    g.fillRect(cx - 14, cy - 56, 28, 36) // leher labu
+    g.beginPath(); g.moveTo(cx - 14, cy - 22); g.lineTo(cx - 54, cy + 52); g.lineTo(cx + 54, cy + 52); g.lineTo(cx + 14, cy - 22); g.fill()
+  } else if (kind === 'pause') {
+    g.fillRect(cx - 38, cy - 50, 26, 100); g.fillRect(cx + 12, cy - 50, 26, 100)
   } else {
     g.fillRect(cx - 50, cy - 30, 100, 80)
     g.beginPath(); g.moveTo(cx - 50, cy - 30); g.lineTo(cx - 30, cy - 54); g.lineTo(cx + 70, cy - 54); g.lineTo(cx + 50, cy - 30); g.fill()

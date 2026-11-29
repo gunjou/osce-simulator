@@ -7,6 +7,7 @@ import { cn } from '../../../components/ui/cn'
 import { interact } from '../engine/interaction'
 import { usePrompt } from '../engine/prompt'
 import { examStore, useExam } from '../state/examStore'
+import { KIND } from './templateStyle'
 import { useDialog } from '../state/dialog'
 
 const mmss = (ms: number) => {
@@ -14,7 +15,6 @@ const mmss = (ms: number) => {
   return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`
 }
 const durasi = (d: number) => (d >= 60 ? `${Math.round(d / 60)} menit` : `${d} detik`)
-const TEMPLATE: Record<string, string> = { konseling: 'Konseling', racik: 'Racik', distribusi: 'Distribusi' }
 
 /** HUD ujian: timer, prompt interaksi, panel soal, dan ringkasan akhir. Juga menjalankan tick timer. */
 export function Hud({ touch }: { touch: boolean }) {
@@ -39,7 +39,7 @@ export function Hud({ touch }: { touch: boolean }) {
             <span className="text-2xl leading-none font-extrabold">{st.no}<span className="text-sm text-white/60">/{exam.stations.length}</span></span>
           </div>
           <div className="flex flex-col justify-center px-4 py-1.5">
-            <span className="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">{phase === 'reading' ? 'Waktu baca' : TEMPLATE[st.template]}</span>
+            <span className="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">{phase === 'reading' ? 'Waktu baca' : KIND[st.template].nama}</span>
             <span className={cn('font-mono text-3xl leading-none font-bold tabular-nums', left < 60_000 && 'animate-pulse text-red-400')} aria-live="off">{mmss(left)}</span>
           </div>
           {phase === 'active' && (
@@ -51,8 +51,10 @@ export function Hud({ touch }: { touch: boolean }) {
       {phase === 'roam' && idx > 0 && st && (
         <div className={cn(panel, 'pointer-events-none absolute top-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 py-2 pr-4 pl-2')}>
           <span className="rounded-md bg-accent px-2 py-1 text-[10px] font-extrabold tracking-[0.2em] text-white text-shadow-xs text-shadow-accent-dark/80 uppercase">Tujuan</span>
-          <span className="text-sm font-bold">Menuju station {st.no} · {TEMPLATE[st.template]}</span>
+          <span className="text-sm font-bold">Menuju station {st.no} · {KIND[st.template].nama}</span>
           <ArrowRight className="size-4 animate-pulse text-accent" aria-hidden />
+          {/* jeda pindah station: habis = soal station berikutnya dibuka otomatis */}
+          <span className={cn('font-mono text-xl leading-none font-bold tabular-nums', left < 10_000 && 'animate-pulse text-red-400')} aria-live="off">{mmss(left)}</span>
         </div>
       )}
 

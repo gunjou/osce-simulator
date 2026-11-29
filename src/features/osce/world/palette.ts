@@ -18,4 +18,6 @@ export const PALETTE = {
   roomKonseling: '#fdf3f3', // brand-50
   roomRacik: '#fefbe8', // accent-50
   roomDistribusi: '#f0fdf4', // success-50
+  roomPembuatan: '#eff6ff', // blue-50
+  roomIstirahat: '#f7f6f5', // surface
 } as const

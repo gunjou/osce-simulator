@@ -150,7 +150,7 @@ Satu sesi meniru hari ujian: peserta mengerjakan setiap station secara berurutan
 3. Peserta berjalan ke pintu station 1. Panel soal muncul dengan timer baca (default 1 menit).
 4. Bel berbunyi, pintu terbuka, dan timer station berjalan (default 10 menit).
 5. Peserta mengerjakan tugas. Setiap aksi dicatat ke event log.
-6. Bel habis: pintu terkunci, isian dikunci, lalu panah penunjuk mengarah ke station berikutnya. Peserta juga bisa menekan "Selesai" lebih awal.
+6. Bel habis: pintu terkunci, isian dikunci, lalu panah penunjuk mengarah ke station berikutnya dan hitung mundur jeda pindah station berjalan (default 1 menit). Saat jeda habis, waktu baca station berikutnya dimulai otomatis. Peserta juga bisa menekan "Selesai" lebih awal.
 7. Langkah 3–6 diulang untuk semua station. Rest station hanya berisi timer jeda.
 8. Layar hasil: skor per station, item rubrik yang terpenuhi/terlewat, dan isian peserta.
 
