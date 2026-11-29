@@ -1,4 +1,5 @@
 // Data & geometri gedung (murni, tanpa three) supaya bisa dicek dengan node.
+import { PALETTE } from './palette.ts'
 
 export type Box = { p: [number, number, number]; s: [number, number, number] }
 
@@ -24,9 +25,9 @@ export const wallZ = (x: number, z0: number, z1: number): Box => ({ p: [x, WALL_
 
 // Lorong x -13..13, z 0..6. Ruang station di utara (z -8..0), lebar 8 m, pintu di tengah tiap ruang.
 export const STATIONS = [
-  { no: 1, nama: 'Konseling', x: -8, warna: '#d1fae5' },
-  { no: 2, nama: 'Racik', x: 0, warna: '#fef3c7' },
-  { no: 3, nama: 'Distribusi', x: 8, warna: '#e0e7ff' },
+  { no: 1, nama: 'Konseling', x: -8, warna: PALETTE.roomKonseling },
+  { no: 2, nama: 'Racik', x: 0, warna: PALETTE.roomRacik },
+  { no: 3, nama: 'Distribusi', x: 8, warna: PALETTE.roomDistribusi },
 ] as const
 export const ROOM = { w: 8, d: 8 }
 export const CORRIDOR = { x0: -13, x1: 13, z1: 6 }

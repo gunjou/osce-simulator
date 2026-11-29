@@ -14,6 +14,7 @@ Simulator ujian UKAI-OSCE apoteker berbasis web (PC & HP, landscape), third-pers
 
 ## Arsitektur
 - FE: React 19 + Vite, R3F/drei (render), Rapier (fisika, collision kamera), Zustand (state), React+Tailwind (HUD/form/toko), nipplejs (HP), react-router.
+- Tema: token & komponen dari proyek landing `../v2-landing-ukaisyndrome` (lihat `docs/DEVELOPMENT.md` §Tema & UI).
 - Struktur usulan: `src/features/osce/{routes,engine,character,stations,ui,state,api,assets}` (desain §Arsitektur).
 - BE (belum di repo ini): Flask Syndrome UKAI, blueprint `osce` & `shop`, PostgreSQL (JSONB), aset .glb di CDN, payment gateway lokal.
 - Auth & role: pakai login Syndrome UKAI (Peserta, Mentor, Admin); tidak ada role baru.

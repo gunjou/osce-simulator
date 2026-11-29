@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { CanvasTexture, SRGBColorSpace } from 'three'
 import { CuboidCollider, RigidBody } from '@react-three/rapier'
 import { Door } from './Door'
+import { PALETTE } from './palette'
 import { CORRIDOR, DOOR_H, DOOR_W, ROOM, STATIONS, WALLS, WALL_T, type Box } from './layout'
 
 // Kotak biasa. (RoundCuboid sempat dicoba untuk membulatkan sudut kusen, tapi membuat character
@@ -19,8 +20,9 @@ function Sign({ no, nama, x }: { no: number; nama: string; x: number }) {
   const map = useMemo(() => {
     const c = document.createElement('canvas'); c.width = 512; c.height = 128
     const g = c.getContext('2d')!
-    g.fillStyle = '#0f766e'; g.fillRect(0, 0, 512, 128)
-    g.fillStyle = '#fff'; g.font = 'bold 64px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'
+    g.fillStyle = PALETTE.brand; g.fillRect(0, 0, 512, 128)
+    g.fillStyle = PALETTE.accent; g.fillRect(0, 116, 512, 12) // garis aksen kuning
+    g.fillStyle = '#fff'; g.font = "800 60px 'Plus Jakarta Sans Variable', system-ui, sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'
     g.fillText(`${no} · ${nama}`, 256, 68)
     const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace
     return t
@@ -39,7 +41,7 @@ function Jamb({ x }: { x: number }) {
   return (
     <mesh castShadow position={[x, DOOR_H / 2, 0]}>
       <cylinderGeometry args={[r, r, DOOR_H, 12]} />
-      <meshStandardMaterial color="#94a3b8" />
+      <meshStandardMaterial color={PALETTE.trim} />
     </mesh>
   )
 }
@@ -48,10 +50,10 @@ function Jamb({ x }: { x: number }) {
 function KonselingRoom({ x }: { x: number }) {
   return (
     <>
-      <Solid b={{ p: [x - 1, 0.5, -4.5], s: [4.4, 1, 0.7] }} color="#0e7490" />
-      <Solid b={{ p: [x, 1, -ROOM.d + 0.35], s: [5, 2, 0.5] }} color="#a16207" />
+      <Solid b={{ p: [x - 1, 0.5, -4.5], s: [4.4, 1, 0.7] }} color={PALETTE.counter} />
+      <Solid b={{ p: [x, 1, -ROOM.d + 0.35], s: [5, 2, 0.5] }} color={PALETTE.shelf} />
       {[-2, -1, 0, 1, 2].map((dx) => (
-        <mesh key={dx} position={[x + dx, 1.3, -ROOM.d + 0.65]}><boxGeometry args={[0.3, 0.25, 0.15]} /><meshStandardMaterial color="#f87171" /></mesh>
+        <mesh key={dx} position={[x + dx, 1.3, -ROOM.d + 0.65]}><boxGeometry args={[0.3, 0.25, 0.15]} /><meshStandardMaterial color={PALETTE.stock} /></mesh>
       ))}
     </>
   )
@@ -64,11 +66,11 @@ export function Building() {
         <CuboidCollider args={[20, 0.5, 20]} position={[0, -0.5, 0]} />
       </RigidBody>
       {/* lantai lorong + tiap ruang (warna penanda template) */}
-      <mesh receiveShadow rotation-x={-Math.PI / 2} position={[0, 0.001, CORRIDOR.z1 / 2]}><planeGeometry args={[CORRIDOR.x1 - CORRIDOR.x0, CORRIDOR.z1]} /><meshStandardMaterial color="#cbd5e1" /></mesh>
+      <mesh receiveShadow rotation-x={-Math.PI / 2} position={[0, 0.001, CORRIDOR.z1 / 2]}><planeGeometry args={[CORRIDOR.x1 - CORRIDOR.x0, CORRIDOR.z1]} /><meshStandardMaterial color={PALETTE.floor} /></mesh>
       {STATIONS.map((s) => (
         <mesh key={s.no} receiveShadow rotation-x={-Math.PI / 2} position={[s.x, 0.001, -ROOM.d / 2]}><planeGeometry args={[ROOM.w, ROOM.d]} /><meshStandardMaterial color={s.warna} /></mesh>
       ))}
-      {WALLS.map((b, i) => <Solid key={i} b={b} color="#f1f5f9" />)}
+      {WALLS.map((b, i) => <Solid key={i} b={b} color={PALETTE.wall} />)}
       {STATIONS.map((s) => <Sign key={s.no} {...s} />)}
       {STATIONS.map((s, i) => <Door key={s.no} i={i} x={s.x} />)}
       {STATIONS.flatMap((s) => [s.x - DOOR_W / 2, s.x + DOOR_W / 2]).map((jx) => <Jamb key={jx} x={jx} />)}

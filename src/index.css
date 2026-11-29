@@ -1,3 +1,77 @@
 @import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
 
-html, body, #root { height: 100%; margin: 0; }
+/* Token desain — disalin dari v2-landing-ukaisyndrome (src/index.css, docs/design-tokens.md).
+   Jaga tetap sinkron dengan landing. Jangan memakai hex langsung di komponen. */
+@theme {
+  /* Merah Syndrome — warna utama (latar dominan) */
+  --color-brand: #a11d1d;
+  --color-brand-dark: #531d1d;
+  --color-brand-100: #f9dede;
+  --color-brand-50: #fdf3f3;
+
+  /* Kuning Syndrome — tombol utama & sorotan */
+  --color-accent: #eab308;
+  --color-accent-hover: #facc15;
+  --color-accent-dark: #a16207;
+  --color-accent-50: #fefbe8;
+
+  /* Teks tetap gelap, tidak ikut tone (dipakai di atas kuning) */
+  --color-ink: #1f1a1a;
+
+  --color-success: #16a34a;
+  --color-success-50: #f0fdf4;
+
+  /* Netral hangat */
+  --color-bg: #ffffff;
+  --color-surface: #f7f6f5;
+  --color-line: #e9e6e3;
+  --color-fg: #1f1a1a;
+  --color-fg-muted: #5f5755;
+  --color-fg-subtle: #736b68;
+
+  --color-highlight: #a16207;
+
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html, body, #root { height: 100%; margin: 0; }
+  body {
+    @apply bg-brand-dark font-sans text-fg antialiased;
+  }
+  ::selection {
+    @apply bg-brand-100 text-brand-dark;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-highlight;
+  }
+}
+
+/* Tone: area berlatar merah — token netral ditimpa agar komponen otomatis terbaca. */
+.tone-brand,
+.tone-brand-dark {
+  --color-fg: #ffffff;
+  --color-fg-muted: #f3dada;
+  --color-fg-subtle: #e8c4c4;
+  --color-line: rgb(255 255 255 / 0.18);
+  --color-surface: rgb(255 255 255 / 0.08);
+  --color-highlight: #facc15;
+  color: var(--color-fg);
+}
+.tone-brand { background-color: var(--color-brand); }
+.tone-brand-dark { background-color: var(--color-brand-dark); }
+.tone-light {
+  --color-fg: #1f1a1a;
+  --color-fg-muted: #5f5755;
+  --color-fg-subtle: #736b68;
+  --color-line: #e9e6e3;
+  --color-surface: #f7f6f5;
+  --color-highlight: #a16207;
+  color: var(--color-fg);
+}
+
+/* Stempel farmasi (metafora landing): dicap saat muncul; mati saat reduced-motion */
+.stamp { animation: stamp-in 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) 0.3s both; }
+@keyframes stamp-in { from { opacity: 0; transform: scale(1.6) rotate(-8deg); } }
+@media (prefers-reduced-motion: reduce) { .stamp { animation: none; } }

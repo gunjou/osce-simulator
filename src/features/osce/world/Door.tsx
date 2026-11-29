@@ -6,6 +6,7 @@ import { Interactable } from '../engine/Interactable'
 import { playerPos } from '../engine/interaction'
 import { examStore, useExam } from '../state/examStore'
 import { DOOR_H, DOOR_W } from './layout'
+import { PALETTE } from './palette'
 
 /**
  * Pintu geser station ke-i. Terbuka saat station-nya aktif; setelah selesai tetap terbuka sampai
@@ -38,12 +39,12 @@ export function Door({ i, x }: { i: number; x: number }) {
   return (
     <>
       <RigidBody ref={body} type="kinematicPosition" position={[x, DOOR_H / 2, 0]}>
-        <mesh castShadow><boxGeometry args={[DOOR_W, DOOR_H, 0.12]} /><meshStandardMaterial color="#64748b" /></mesh>
+        <mesh castShadow><boxGeometry args={[DOOR_W, DOOR_H, 0.12]} /><meshStandardMaterial color={PALETTE.door} /></mesh>
       </RigidBody>
       {isNext && (
         <mesh ref={arrow} position={[x, 2.2, 0.9]} rotation-x={Math.PI}>
           <coneGeometry args={[0.25, 0.5, 4]} />
-          <meshStandardMaterial color="#f59e0b" emissive="#f59e0b" emissiveIntensity={0.4} />
+          <meshStandardMaterial color={PALETTE.accent} emissive={PALETTE.accent} emissiveIntensity={0.4} />
         </mesh>
       )}
       <Interactable x={x} z={1.2} r={2} label={`Baca soal station ${no}`} enabled={isNext} act={openBrief} />

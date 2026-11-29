@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { Maximize } from 'lucide-react'
+import { Button } from '../../../components/ui/Button'
 
 type FsDoc = Document & { webkitFullscreenElement?: Element | null }
 type FsEl = HTMLElement & { webkitRequestFullscreen?: () => Promise<void> | void }
@@ -40,9 +42,8 @@ export function Fullscreen() {
 
   if (full || !supported()) return null
   return (
-    <button type="button" onClick={() => void enterFullscreen()}
-      className="absolute top-4 left-4 z-30 rounded bg-white/90 px-3 py-2 text-xs font-semibold text-slate-800 shadow active:bg-white">
-      ⛶ Layar penuh
-    </button>
+    <Button variant="secondary" size="sm" onClick={() => void enterFullscreen()} className="shadow-sm">
+      <Maximize className="size-4" aria-hidden />Layar penuh
+    </Button>
   )
 }

@@ -13,6 +13,9 @@ import { interact } from '../engine/interaction'
 import { bindExamEffects } from '../state/examEffects'
 import { Hud } from '../ui/Hud'
 import { Fullscreen } from '../ui/Fullscreen'
+import { Video, VideoOff } from 'lucide-react'
+import { Button } from '../../../components/ui/Button'
+import { Logo } from '../../../components/ui/Logo'
 import { SPAWN } from '../world/layout'
 
 export default function OscePlay() {
@@ -34,7 +37,7 @@ export default function OscePlay() {
   }, [])
   const skin = new URLSearchParams(location.search).get('skin') ?? 'apoteker'
   return (
-    <div className="relative h-full bg-slate-900">
+    <div className="relative h-full bg-linear-to-b from-brand-dark to-ink">
       <KeyboardControls map={keyMap}>
         <Canvas shadows camera={{ fov: 60, near: 0.1 }} className="cursor-grab active:cursor-grabbing">
           <ambientLight intensity={0.6} />
@@ -47,21 +50,24 @@ export default function OscePlay() {
           </Physics>
         </Canvas>
       </KeyboardControls>
-      {touch && <Fullscreen />}
-      {touch ? <TouchControls /> : (
-        <div className="pointer-events-none absolute bottom-4 left-4 max-w-xs rounded bg-white/90 px-3 py-2 text-xs leading-5 text-slate-800">
-          ← → ↑ ↓ jalan · Shift lari · WASD atau tahan klik + geser putar kamera · Scroll zoom · E interaksi · C mode kamera
+      <div className="absolute top-4 left-4 z-30 flex items-center gap-2">
+        <div className="tone-brand flex items-center gap-2 rounded-lg py-1.5 pr-3 pl-2 shadow-sm">
+          <Logo className="size-6" />
+          <span className="text-sm leading-tight font-bold">OSCE <span className="text-highlight">Simulator</span></span>
         </div>
+        {touch && <Fullscreen />}
+      </div>
+      {touch ? <TouchControls /> : (
+        <dl className="tone-light pointer-events-none absolute bottom-4 left-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-lg border border-line bg-bg/95 px-3 py-2.5 text-xs">
+          {[['← → ↑ ↓', 'Jalan'], ['Shift', 'Lari'], ['W A S D', 'Putar kamera (atau tahan klik + geser)'], ['Scroll', 'Zoom'], ['E', 'Interaksi'], ['C', 'Mode kamera']].map(([k, v]) => (
+            <div key={k} className="contents"><dt><kbd className="rounded-md border border-line bg-surface px-1.5 py-0.5 font-sans font-semibold text-fg">{k}</kbd></dt><dd className="text-fg-muted">{v}</dd></div>
+          ))}
+        </dl>
       )}
       <Hud touch={touch} />
-      <button
-        type="button"
-        onClick={() => setFollow((f) => !f)}
-        aria-pressed={follow}
-        className="absolute top-4 right-4 z-10 rounded bg-white/90 px-3 py-2 text-xs font-semibold text-slate-800 shadow hover:bg-white focus-visible:outline-2 focus-visible:outline-teal-600"
-      >
-        Kamera: {follow ? 'Ikuti' : 'Bebas'}
-      </button>
+      <Button variant="secondary" size="sm" onClick={() => setFollow((f) => !f)} aria-pressed={follow} className="absolute top-4 right-4 z-10 shadow-sm">
+        {follow ? <Video className="size-4" aria-hidden /> : <VideoOff className="size-4" aria-hidden />}Kamera: {follow ? 'Ikuti' : 'Bebas'}
+      </Button>
     </div>
   )
 }

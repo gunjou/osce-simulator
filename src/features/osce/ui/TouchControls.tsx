@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
 import nipplejs from 'nipplejs'
+import { RotateCw } from 'lucide-react'
+import { Logo } from '../../../components/ui/Logo'
 import { touchInput } from '../engine/controls'
 import { CAM, camState, clamp, markManualCam } from '../engine/rig'
 
@@ -13,7 +15,7 @@ export function TouchControls() {
   useEffect(() => {
     const zone = left.current
     if (!zone) return
-    const joy = nipplejs.create({ zone, mode: 'dynamic', size: 110, color: 'white' })
+    const joy = nipplejs.create({ zone, mode: 'dynamic', size: 110, color: { front: '#eab308', back: 'rgb(255 255 255 / 0.35)' } }) // accent
     joy.on('move', (e) => { touchInput.x = e.data.vector.x; touchInput.y = e.data.vector.y })
     joy.on('end', () => { touchInput.x = 0; touchInput.y = 0 })
     return () => { joy.destroy(); touchInput.x = 0; touchInput.y = 0 }
@@ -36,9 +38,11 @@ export function TouchControls() {
         onPointerUp={() => { last.current = null }}
         onPointerCancel={() => { last.current = null }}
       />
-      <div className="absolute inset-0 z-50 hidden flex-col items-center justify-center gap-3 bg-slate-900 text-white portrait:flex">
-        <div className="text-5xl">⟳</div>
-        <p className="text-lg font-semibold">Putar perangkat ke mode landscape</p>
+      <div className="tone-brand absolute inset-0 z-50 hidden flex-col items-center justify-center gap-4 p-6 text-center portrait:flex">
+        <Logo className="size-14" />
+        <RotateCw className="size-10 text-highlight" aria-hidden />
+        <p className="text-lg font-bold">Putar perangkat ke mode landscape</p>
+        <p className="text-sm text-fg-muted">Simulator OSCE dimainkan dalam posisi mendatar.</p>
       </div>
     </>
   )
