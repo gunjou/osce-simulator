@@ -5,6 +5,7 @@ import { categories, createDialogStore, validateScenario, type Scenario } from '
 import kasus from '../data/kasus-demam-anak.json' with { type: 'json' }
 import kasus2 from '../data/kasus-batuk-kaptopril.json' with { type: 'json' }
 import { scoreStation } from './scoring.ts'
+import { demoExam } from '../data/demoExam.ts'
 
 const sc = kasus as Scenario
 assert.deepEqual(validateScenario(sc), []) // kasus contoh utuh
@@ -32,4 +33,16 @@ s().close(); s().start(sc) // dibuka lagi: lanjut
 assert.equal(s().picked.length, 2); assert.equal(s().open, true)
 s().ask('tutup'); assert.equal(s().ended, true)
 s().ask('salam'); assert.equal(s().picked.length, 3) // setelah penutup: diabaikan
+// semua kasus paket contoh: valid; jalur ideal (tanpa aksi bertag terlarang) = 100 & lulus kritis; tiap aksi terlarang ber-kritis menggagalkan
+for (const st of demoExam.stations) {
+  const c = st.scenario
+  if (!c) { assert.equal(st.template, 'istirahat'); continue }
+  assert.deepEqual(validateScenario(c), [], `station ${st.no}`)
+  assert.equal(!!c.pasien, st.template === 'konseling', `station ${st.no}: pasien hanya di Konseling`)
+  const bad = new Set(c.rubrik.flatMap((r) => r.rule.type === 'forbidden' ? r.rule.tags : []))
+  const ideal = c.aksi.map((a) => a.tags ?? []).filter((t) => !t.some((x) => bad.has(x)))
+  const sk = scoreStation(c.rubrik, ideal)
+  assert.equal(sk.skor, 100, `station ${st.no}`); assert.equal(sk.lulusKritis, true)
+  for (const r of c.rubrik) if (r.kritis && r.rule.type === 'forbidden') assert.equal(scoreStation(c.rubrik, [...ideal, [r.rule.tags[0]]]).lulusKritis, false)
+}
 console.log('dialog.check OK')

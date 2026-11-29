@@ -68,7 +68,7 @@ Game mengikuti komposisi Blueprint UKAI-OSCE 2017: 9 station (3 pembuatan, 2 dis
 | --- | --- | --- | --- |
 | Pelayanan | 4 | Swamedikasi, KIE/dispensing, PIO, konseling, monitoring ESO | Konseling, Racik |
 | Distribusi | 2 | Surat pesanan narkotika/psikotropika/prekursor, kartu stok | Distribusi |
-| Pembuatan/Industri | 3 | CPOB, QC, pengemasan dan pelabelan | Industri/Lab (Fase 4) |
+| Pembuatan/Industri | 3 | Perancangan formula, produksi CPOB, QC/QA | Pembuatan (menu aksi di meja lab); simulasi industri 3D Fase 4 |
 
 Sumber: [Blueprint UKAI-OSCE 2017 (UGM)](https://apoteker.farmasi.ugm.ac.id/wp-content/uploads/sites/467/2019/11/Blueprint-UKAI_OSCE-2017.pdf), [Blueprint UKAI-OSCE (UNS)](https://mipa.uns.ac.id/wp-content/uploads/2026/02/Blueprint-UKAI-OSCE-.pdf), [OSCE Examination, Farmasi Unpad](https://farmasi.unpad.ac.id/?p=28770), [Contoh soal OSCE swamedikasi](https://id.scribd.com/document/421078733/CND).
 
@@ -86,8 +86,8 @@ Semua keputusan di bawah ini sudah disepakati. Perubahan terhadapnya harus dicat
 | Integrasi | Route di app React yang ada (`/osce/...`), lazy load | Login dan role terpakai langsung, bundle 3D hanya dimuat saat dibuka |
 | Interaksi pasien | **Menu aksi terbuka** dulu (daftar panjang pertanyaan/aksi per kategori, tanpa urutan, termasuk aksi tak relevan/keliru; pasien hanya menjawab yang ditanya), **chat AI menyusul (Fase 5, tetap direncanakan)** | Seperti OSCE asli: yang dinilai inisiatif peserta, bukan memilih jawaban benar dari 2–3 opsi. Rubrik tetap sama karena berbasis tag, AI nanti memetakan pesan bebas ke tag yang sama |
 | Asesor | Figur asesor diam di tiap ruang station (tanpa interaksi); penilaian tetap otomatis dari event log | OSCE asli: asesor mengamati dengan checklist, tidak berbicara |
-| Peracikan | Pilih bahan + jumlah, lalu isi etiket | Cukup untuk MVP, bisa dibuat realistis nanti |
-| Dokumen | Resep, etiket, SP, kartu stok bisa diisi dengan diketik (panel 2D) | Nyaman di HP, terasa seperti game simulator |
+| Peracikan | F0: menu aksi di meja racik (hitung, timbang, gerus, bagi, etiket — termasuk pilihan keliru). F1: pilih bahan + jumlah diketik, lalu isi etiket | User 2026-11-29: semua station bisa dimainkan & dinilai dulu memakai mesin yang sama; isian ketik menyusul |
+| Dokumen | F0: SP, kartu stok, berita acara sebagai aksi di meja administrasi. F1: diisi dengan diketik (panel 2D) | Sama dengan Peracikan |
 | Menu & Karakter | Main menu, Karakter, Pengaturan = overlay di atas scene gedung `/osce` (bukan Lemari di lobby 3D, bukan halaman terpisah) | Permintaan user: terasa seperti game; karakter 3D jadi pratinjau langsung |
 | Konten | Dibuat admin dan mentor lewat CMS | Developer tidak menjadi bottleneck konten |
 | Laporan | Log aksi + isian peserta + skor otomatis | Tanpa replay dan penilaian manual di MVP |
@@ -140,6 +140,26 @@ Setiap peserta punya satu karakter yang dipakai di semua sesi. Item dasar gratis
 - Loadout peserta disimpan di server dan dimuat saat game dibuka. Item yang dipakai divalidasi server (harus dimiliki).
 
 ## Gameplay dan alur sesi
+
+### Mekanik station (F0)
+
+Semua station memakai satu mesin: **menu aksi terbuka**. Peserta membuka menu dengan [E], memilih aksi per kategori dalam urutan bebas, lalu tiap aksi memunculkan respons netral (ucapan pasien atau hasil kerja, tanpa label benar/salah). Tiap aksi yang dipilih tercatat sebagai event bertag, dan rubrik menilai dari tag itu. Dengan begitu mentor cukup menulis kasus (`scenario_json`), sedangkan developer tidak perlu menulis kode per kasus.
+
+| Template | Titik interaksi | Kategori aksi (contoh) | Yang dinilai (contoh) |
+| --- | --- | --- | --- |
+| Konseling (Pelayanan) | Pasien terstandar (`pasien`) | Pembuka, Gali informasi, Analisis, Rekomendasi/Tindak lanjut, KIE/PIO, Penutup | Kelengkapan penggalian informasi, urutan gali → rekomendasi, obat tepat, KIE, konfirmasi; kritis: obat berbahaya, menghentikan terapi sendiri |
+| Racik (Pelayanan) | Meja racik (`meja`) | Skrining administratif/farmasetik/klinis, Perhitungan, Penyiapan, Etiket, Tindak lanjut | Skrining lengkap, identifikasi DRP, hitung sebelum timbang, higiene & pembagian rata, etiket; kritis: salah hitung, melayani DRP tanpa konfirmasi dokter |
+| Distribusi | Meja administrasi (`meja`) | Perencanaan, Surat pesanan, Isi SP, Penerimaan, Penyimpanan, Kedaluwarsa, Pemusnahan | Jenis SP tepat, SP sah, penerimaan & kartu stok, penyimpanan khusus/suhu/FEFO, prosedur pemusnahan; kritis: SP salah/tidak sah, menjual obat ED |
+| Pembuatan | Meja lab (`meja`) | Preformulasi, Metode, Eksipien, Perhitungan, Persiapan, Pengolahan, Dokumentasi, Baca hasil, Evaluasi, Keputusan | Formula & metode tepat, urutan proses CPOB, dokumentasi, evaluasi hasil uji vs spesifikasi; kritis: kadar eksipien keliru, melompati tahap, meluluskan batch OOS |
+| Istirahat | — | — | Tidak dinilai; hanya timer |
+
+- Kasus berisi tepat satu dari `pasien` (Konseling) atau `meja` (template lain); divalidasi `validateScenario`.
+- Aksi pengecoh (tidak relevan atau keliru) sengaja ada di menu; aksi keliru diberi tag yang dilarang rubrik (`forbidden`, bisa kritis).
+- Kamera: pasien = wajah pasien di tengah; meja = dari belakang bahu, permukaan meja terlihat.
+- Paket contoh F0 (`data/demoExam.ts`): 1 formula tablet, 2 produksi CPOB, 3 QC batch, 4 SP psikotropika, 5 penyimpanan & pemusnahan, 6 istirahat, 7 swamedikasi demam anak, 8 skrining resep & DRP, 9 puyer anak, 10 dispensing kaptopril + MESO. Semua draf, perlu validasi mentor.
+- F1: Racik dan Distribusi menambah isian ketik (jumlah bahan, etiket, SP) sebagai event bertag yang sama.
+
+### Alur sesi
 
 Satu sesi meniru hari ujian: peserta mengerjakan setiap station secara berurutan dengan timer, lalu melihat hasil di akhir.
 

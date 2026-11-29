@@ -2,10 +2,10 @@ import { createStore } from 'zustand/vanilla'
 import { useStore } from 'zustand'
 import type { RubricItem } from './scoring.ts'
 
-// Konseling = menu aksi terbuka (desain §Model data, DECISIONS §Ujian). Murni + store; dicek di dialog.check.ts.
+// Semua station = menu aksi terbuka (Konseling: dengan pasien; Racik/Distribusi/Pembuatan: di meja kerja, `meja`) (desain §Model data, DECISIONS §Ujian). Murni + store; dicek di dialog.check.ts.
 // F5: chat AI menggantikan menu dan memetakan pesan ke tag yang sama, rubrik tidak berubah.
 export type Aksi = { id: string; kategori: string; text: string; jawaban: string; tags?: string[]; akhir?: boolean }
-export type Scenario = { pasien: { nama: string; usia: number; avatar: string }; keluhan_awal: string; aksi: Aksi[]; rubrik: RubricItem[] }
+export type Scenario = { pasien?: { nama: string; usia: number; avatar: string }; meja?: string; keluhan_awal: string; aksi: Aksi[]; rubrik: RubricItem[] }
 
 /** Daftar masalah kasus (dipakai juga nanti untuk validasi CMS). Kosong = valid. */
 export function validateScenario(s: Scenario): string[] {
@@ -17,6 +17,7 @@ export function validateScenario(s: Scenario): string[] {
     if (!a.kategori || !a.text || !a.jawaban) err.push(`aksi "${a.id}" belum lengkap`)
   }
   if (!s.aksi.some((a) => a.akhir)) err.push('tidak ada aksi penutup (akhir)')
+  if (!s.pasien === !s.meja) err.push('isi tepat satu: pasien atau meja')
   const tags = new Set(s.aksi.flatMap((a) => a.tags ?? []))
   for (const it of s.rubrik) {
     const r = it.rule

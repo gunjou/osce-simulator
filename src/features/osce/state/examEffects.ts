@@ -1,6 +1,6 @@
 import { ring } from '../engine/bell'
 import { camState } from '../engine/rig'
-import { NPC_LOCAL, roomPt } from '../world/layout'
+import { BENCH_LOCAL, NPC_LOCAL, roomPt } from '../world/layout'
 import { examStore } from './examStore'
 import { dialogStore } from './dialog'
 import { settingsStore } from './settings'
@@ -22,6 +22,10 @@ export const bindDialogCamera = () => dialogStore.subscribe((d, prev) => {
   // tiap aksi baru = event dialog_choice
   if (d.picked.length > prev.picked.length) examStore.getState().log('dialog_choice', d.picked.at(-1)!.tags, Date.now())
   if (d.open === prev.open) return
-  const i = examStore.getState().idx, { lx, lz } = NPC_LOCAL
-  camState.shot = d.open ? { pos: roomPt(i, lx + 1.6, 1.75, lz + 2.4), look: roomPt(i, lx - 0.3, 1.2, lz) } : null
+  const { idx: i, exam } = examStore.getState()
+  const bench = !d.scenario?.pasien && BENCH_LOCAL[exam.stations[i]?.template]
+  const { lx, lz } = bench || NPC_LOCAL
+  // pasien: wajah di tengah; meja: dari belakang bahu peserta, permukaan meja terlihat
+  camState.shot = !d.open ? null : bench ? { pos: roomPt(i, lx + 0.6, 2.3, lz + 2.4), look: roomPt(i, lx, 0.9, lz) }
+    : { pos: roomPt(i, lx + 1.6, 1.75, lz + 2.4), look: roomPt(i, lx - 0.3, 1.2, lz) }
 })

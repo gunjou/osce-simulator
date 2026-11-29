@@ -4,13 +4,18 @@
 import type { Scenario } from '../state/dialog.ts'
 import kasusDemamAnak from './kasus-demam-anak.json' with { type: 'json' }
 import kasusBatukKaptopril from './kasus-batuk-kaptopril.json' with { type: 'json' }
+import kasusFormula from './kasus-pembuatan-formula-tablet.json' with { type: 'json' }
+import kasusProduksi from './kasus-pembuatan-produksi-cpob.json' with { type: 'json' }
+import kasusQc from './kasus-pembuatan-qc-batch.json' with { type: 'json' }
+import kasusSp from './kasus-distribusi-sp-psikotropika.json' with { type: 'json' }
+import kasusSimpan from './kasus-distribusi-simpan-musnah.json' with { type: 'json' }
+import kasusDrp from './kasus-racik-skrining-drp.json' with { type: 'json' }
+import kasusPuyer from './kasus-racik-puyer-anak.json' with { type: 'json' }
 
-// pembuatan = placeholder sampai template Industri/Lab (F4); istirahat = hanya timer jeda
+// pembuatan = menu aksi di meja lab (simulasi industri 3D tetap F4); istirahat = hanya timer jeda
 export type Template = 'konseling' | 'racik' | 'distribusi' | 'pembuatan' | 'istirahat'
 export type StationBrief = { no: number; judul: string; template: Template; tujuan: string; kompetensi: string[]; instruksi: string; scenario?: Scenario }
 export type Exam = { judul: string; bacaDetik: number; stationDetik: number; jedaDetik: number; stations: StationBrief[] }
-
-const SEGERA = ' (Simulasi interaktif station pembuatan belum tersedia; gunakan waktu untuk menyusun jawaban di kertas.)'
 
 export const demoExam: Exam = {
   judul: 'Paket Latihan Contoh',
@@ -22,31 +27,36 @@ export const demoExam: Exam = {
       no: 1, judul: 'Perancangan formula tablet', template: 'pembuatan',
       tujuan: 'Merancang formula sediaan tablet yang memenuhi persyaratan.',
       kompetensi: ['Memilih eksipien', 'Menghitung komposisi formula', 'Memilih metode pembuatan'],
-      instruksi: 'Anda diminta merancang formula tablet parasetamol 500 mg. Tentukan eksipien beserta fungsinya, hitung komposisi untuk satu batch, dan pilih metode pembuatan yang sesuai.' + SEGERA,
+      instruksi: 'Anda diminta merancang formula tablet parasetamol 500 mg. Tentukan eksipien beserta fungsinya, hitung komposisi untuk satu batch, dan pilih metode pembuatan yang sesuai.',
+      scenario: kasusFormula as Scenario,
     },
     {
       no: 2, judul: 'Proses produksi sesuai CPOB', template: 'pembuatan',
       tujuan: 'Melaksanakan proses produksi sesuai Cara Pembuatan Obat yang Baik.',
       kompetensi: ['Membaca catatan pengolahan batch', 'Penimbangan & pencampuran', 'Dokumentasi produksi'],
-      instruksi: 'Anda bertugas di bagian produksi. Periksa catatan pengolahan batch, tentukan langkah proses yang benar, dan lengkapi dokumentasinya.' + SEGERA,
+      instruksi: 'Anda bertugas di bagian produksi. Periksa catatan pengolahan batch, tentukan langkah proses yang benar, dan lengkapi dokumentasinya.',
+      scenario: kasusProduksi as Scenario,
     },
     {
       no: 3, judul: 'Pengawasan mutu (QC/QA)', template: 'pembuatan',
       tujuan: 'Mengevaluasi mutu produk berdasarkan hasil pengujian.',
       kompetensi: ['Membaca hasil uji IPC', 'Membandingkan dengan spesifikasi', 'Memutuskan pelulusan batch'],
-      instruksi: 'Diberikan hasil uji keseragaman bobot, kekerasan, dan waktu hancur sebuah batch tablet. Bandingkan dengan spesifikasi lalu putuskan apakah batch diluluskan.' + SEGERA,
+      instruksi: 'Diberikan hasil uji keseragaman bobot, kekerasan, waktu hancur, dan friabilitas sebuah batch tablet. Bandingkan dengan spesifikasi lalu putuskan apakah batch diluluskan.',
+      scenario: kasusQc as Scenario,
     },
     {
       no: 4, judul: 'Pengadaan obat psikotropika', template: 'distribusi',
       tujuan: 'Menyusun surat pesanan sesuai ketentuan.',
       kompetensi: ['Memilih jenis surat pesanan', 'Mengisi SP dengan benar', 'Mencatat kartu stok'],
       instruksi: 'Stok alprazolam di apotek menipis. Buat surat pesanan yang sesuai ke PBF dan catat penerimaan di kartu stok.',
+      scenario: kasusSp as Scenario,
     },
     {
       no: 5, judul: 'Penyimpanan & pemusnahan obat', template: 'distribusi',
       tujuan: 'Mengelola penyimpanan dan pemusnahan sediaan farmasi sesuai ketentuan.',
       kompetensi: ['Penyimpanan sesuai suhu & FEFO', 'Identifikasi obat kedaluwarsa', 'Berita acara pemusnahan'],
       instruksi: 'Saat stock opname ditemukan beberapa obat kedaluwarsa dan obat yang disimpan tidak sesuai suhu. Atur penyimpanan yang benar dan siapkan berita acara pemusnahan.',
+      scenario: kasusSimpan as Scenario,
     },
     {
       no: 6, judul: 'Station istirahat', template: 'istirahat',
@@ -66,12 +76,14 @@ export const demoExam: Exam = {
       tujuan: 'Melakukan skrining resep dan mengidentifikasi masalah terkait obat.',
       kompetensi: ['Skrining administratif, farmasetik, klinis', 'Identifikasi DRP', 'Rekomendasi penyelesaian'],
       instruksi: 'Anda menerima resep dewasa dengan beberapa obat. Lakukan skrining resep, identifikasi masalah terkait obat, dan tuliskan rekomendasi untuk dokter.',
+      scenario: kasusDrp as Scenario,
     },
     {
       no: 9, judul: 'Peracikan resep (compounding)', template: 'racik',
       tujuan: 'Menyiapkan sediaan racikan sesuai resep.',
       kompetensi: ['Perhitungan dosis & bahan', 'Peracikan', 'Penulisan etiket'],
       instruksi: 'Anda menerima resep racikan puyer untuk pasien anak. Hitung dosis, ambil bahan dan jumlah yang tepat, racik, lalu tuliskan etiket.',
+      scenario: kasusPuyer as Scenario,
     },
     {
       no: 10, judul: 'Dispensing & pemantauan terapi', template: 'konseling',

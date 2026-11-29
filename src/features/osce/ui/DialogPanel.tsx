@@ -23,19 +23,20 @@ export function DialogPanel({ touch }: { touch: boolean }) {
   }, [open, ended, scenario, cat])
   if (!open || !scenario) return null
   const p = scenario.pasien
+  const who = p ? `${p.nama} · ${p.usia} th` : scenario.meja!
   const asked = new Set(picked.map((x) => x.id))
   return (
-    <div ref={box} className="pl-safe absolute inset-x-0 bottom-0 z-40 flex justify-center p-4 short:p-2" role="dialog" aria-label={`Percakapan dengan ${p.nama}`}>
+    <div ref={box} className="pl-safe absolute inset-x-0 bottom-0 z-40 flex justify-center p-4 short:p-2" role="dialog" aria-label={p ? `Percakapan dengan ${p.nama}` : scenario.meja}>
       <div className={cn(panel, 'w-full max-w-3xl overflow-hidden')}>
         {/* ucapan pasien */}
         <div className="relative border-b border-white/10 px-5 pt-5 pb-4 short:pt-3 short:pb-2">
-          <span className="absolute -top-px left-5 rounded-b-md bg-brand px-3 py-1 text-[11px] font-extrabold tracking-[0.15em] uppercase">{p.nama} · {p.usia} th</span>
+          <span className="absolute -top-px left-5 rounded-b-md bg-brand px-3 py-1 text-[11px] font-extrabold tracking-[0.15em] uppercase">{who}</span>
           <p key={picked.length} aria-live="polite" className="mt-4 flex gap-2 text-base font-semibold motion-safe:animate-[fade-in_0.3s_ease-out] md:text-lg short:mt-3 short:text-sm">
-            <MessageCircle className="mt-1 size-4 shrink-0 text-accent" aria-hidden />“{reply}”
+            <MessageCircle className="mt-1 size-4 shrink-0 text-accent" aria-hidden />{p ? `“${reply}”` : reply}
           </p>
         </div>
         {ended ? (
-          <div className="flex justify-end p-3 short:p-2"><GameButton primary autoFocus onClick={close}>Akhiri percakapan</GameButton></div>
+          <div className="flex justify-end p-3 short:p-2"><GameButton primary autoFocus onClick={close}>{p ? 'Akhiri percakapan' : 'Tutup meja kerja'}</GameButton></div>
         ) : (
           <>
             {/* kategori aksi */}

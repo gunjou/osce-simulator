@@ -1,0 +1,210 @@
+{
+ "meja": "Meja racik",
+ "keluhan_awal": "Resep: An. Rafi, 3 th, BB 14 kg. R/ Parasetamol 120 mg; Ambroksol 7,5 mg; m.f. pulv. dtd no. X; s.3.d.d. pulv. I. Tersedia: parasetamol tab 500 mg, ambroksol tab 30 mg.",
+ "aksi": [
+  {
+   "id": "cek_dosis",
+   "kategori": "Perhitungan",
+   "text": "Cek dosis per kgBB (parasetamol 10–15 mg/kg/kali)",
+   "jawaban": "120 mg ≈ 8,6 mg/kg — sedikit di bawah lazim, masih aman; ambroksol sesuai.",
+   "tags": [
+    "cek_dosis"
+   ]
+  },
+  {
+   "id": "hit_pct",
+   "kategori": "Perhitungan",
+   "text": "Parasetamol: 10 × 120 mg = 1200 mg = 2,4 tablet",
+   "jawaban": "2,4 tablet 500 mg.",
+   "tags": [
+    "hitung_pct"
+   ]
+  },
+  {
+   "id": "hit_amb",
+   "kategori": "Perhitungan",
+   "text": "Ambroksol: 10 × 7,5 mg = 75 mg = 2,5 tablet",
+   "jawaban": "2,5 tablet 30 mg.",
+   "tags": [
+    "hitung_ambroksol"
+   ]
+  },
+  {
+   "id": "hit_salah",
+   "kategori": "Perhitungan",
+   "text": "Parasetamol: 120 mg × 10 = 24 tablet",
+   "jawaban": "Jumlah tablet jauh berlebih!",
+   "tags": [
+    "hitung_salah"
+   ]
+  },
+  {
+   "id": "higiene",
+   "kategori": "Penyiapan",
+   "text": "Cuci tangan, pakai sarung tangan & masker, bersihkan mortir",
+   "jawaban": "Alat & tangan bersih.",
+   "tags": [
+    "higiene"
+   ]
+  },
+  {
+   "id": "timbang",
+   "kategori": "Penyiapan",
+   "text": "Ambil 3 tablet parasetamol & 3 tablet ambroksol, timbang setara jumlah hasil hitung",
+   "jawaban": "Serbuk ditimbang sesuai: setara 2,4 dan 2,5 tablet.",
+   "tags": [
+    "timbang"
+   ]
+  },
+  {
+   "id": "gerus",
+   "kategori": "Penyiapan",
+   "text": "Gerus dalam mortir hingga halus dan homogen",
+   "jawaban": "Serbuk halus dan homogen.",
+   "tags": [
+    "gerus"
+   ]
+  },
+  {
+   "id": "bagi_rata",
+   "kategori": "Penyiapan",
+   "text": "Bagi menjadi 10 bagian sama berat (timbang/visual di atas kertas perkamen)",
+   "jawaban": "10 bungkus seragam.",
+   "tags": [
+    "bagi_rata"
+   ]
+  },
+  {
+   "id": "bagi_kira",
+   "kategori": "Penyiapan",
+   "text": "Bagi kira-kira langsung ke kertas tanpa meratakan",
+   "jawaban": "Bungkus tidak seragam.",
+   "tags": [
+    "bagi_kira"
+   ]
+  },
+  {
+   "id": "etiket_putih",
+   "kategori": "Etiket",
+   "text": "Etiket putih: nama pasien, tanggal, 3 × sehari 1 bungkus, sesudah makan",
+   "jawaban": "Etiket benar.",
+   "tags": [
+    "etiket_benar"
+   ]
+  },
+  {
+   "id": "etiket_biru",
+   "kategori": "Etiket",
+   "text": "Etiket biru (obat luar)",
+   "jawaban": "Etiket biru untuk obat luar — keliru untuk puyer oral.",
+   "tags": [
+    "etiket_salah"
+   ]
+  },
+  {
+   "id": "selesai",
+   "kategori": "Selesai",
+   "text": "Serahkan racikan ke petugas penyerahan",
+   "jawaban": "Pekerjaan dicatat. Anda boleh menekan Selesai atau menunggu bel.",
+   "tags": [
+    "selesai"
+   ],
+   "akhir": true
+  }
+ ],
+ "rubrik": [
+  {
+   "aspek": "Cek dosis anak per kgBB",
+   "bobot": 1,
+   "rule": {
+    "type": "has_event",
+    "tag": "cek_dosis"
+   }
+  },
+  {
+   "aspek": "Perhitungan bahan benar",
+   "bobot": 2,
+   "rule": {
+    "type": "count_tags",
+    "tags": [
+     "hitung_pct",
+     "hitung_ambroksol"
+    ],
+    "map": {
+     "0": 0,
+     "1": 2,
+     "2": 3
+    }
+   }
+  },
+  {
+   "aspek": "Tidak salah hitung",
+   "bobot": 2,
+   "rule": {
+    "type": "forbidden",
+    "tags": [
+     "hitung_salah"
+    ]
+   },
+   "kritis": true
+  },
+  {
+   "aspek": "Menghitung sebelum menimbang",
+   "bobot": 1,
+   "rule": {
+    "type": "order_before",
+    "a": "hitung_pct",
+    "b": "timbang"
+   }
+  },
+  {
+   "aspek": "Penyiapan (higiene, timbang, gerus, bagi rata)",
+   "bobot": 2,
+   "rule": {
+    "type": "count_tags",
+    "tags": [
+     "higiene",
+     "timbang",
+     "gerus",
+     "bagi_rata"
+    ],
+    "map": {
+     "0": 0,
+     "1": 1,
+     "2": 2,
+     "3": 2,
+     "4": 3
+    }
+   }
+  },
+  {
+   "aspek": "Tidak membagi puyer dengan perkiraan",
+   "bobot": 1,
+   "rule": {
+    "type": "forbidden",
+    "tags": [
+     "bagi_kira"
+    ]
+   }
+  },
+  {
+   "aspek": "Etiket benar",
+   "bobot": 2,
+   "rule": {
+    "type": "has_event",
+    "tag": "etiket_benar"
+   },
+   "kritis": true
+  },
+  {
+   "aspek": "Tidak memakai etiket salah",
+   "bobot": 1,
+   "rule": {
+    "type": "forbidden",
+    "tags": [
+     "etiket_salah"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "meja": "Meja lab",
+ "keluhan_awal": "Rancang tablet parasetamol 500 mg, bobot tablet 650 mg, batch 10.000 tablet. Parasetamol: kompresibilitas & alir buruk, dosis besar.",
+ "aksi": [
+  {
+   "id": "kaji",
+   "kategori": "Preformulasi",
+   "text": "Kaji sifat zat aktif (alir, kompresibilitas, stabilitas)",
+   "jawaban": "Alir & kompresibilitas buruk → perlu granulasi.",
+   "tags": [
+    "kaji_zat_aktif"
+   ]
+  },
+  {
+   "id": "metode_basah",
+   "kategori": "Metode",
+   "text": "Pilih granulasi basah",
+   "jawaban": "Tepat untuk zat aktif dosis besar dengan kompresibilitas buruk.",
+   "tags": [
+    "metode_tepat"
+   ]
+  },
+  {
+   "id": "metode_langsung",
+   "kategori": "Metode",
+   "text": "Pilih kempa langsung",
+   "jawaban": "Kurang sesuai: campuran sulit dicetak, tablet rapuh.",
+   "tags": [
+    "metode_kurang"
+   ]
+  },
+  {
+   "id": "pengisi",
+   "kategori": "Eksipien",
+   "text": "Pengisi: laktosa secukupnya hingga bobot 650 mg",
+   "jawaban": "Pengisi dipilih.",
+   "tags": [
+    "pengisi"
+   ]
+  },
+  {
+   "id": "pengikat",
+   "kategori": "Eksipien",
+   "text": "Pengikat: PVP 2–5% atau mucilago amili",
+   "jawaban": "Pengikat dipilih.",
+   "tags": [
+    "pengikat"
+   ]
+  },
+  {
+   "id": "penghancur",
+   "kategori": "Eksipien",
+   "text": "Penghancur: amilum 5–10% (sebagian dalam, sebagian luar)",
+   "jawaban": "Penghancur dipilih.",
+   "tags": [
+    "penghancur"
+   ]
+  },
+  {
+   "id": "pelicin",
+   "kategori": "Eksipien",
+   "text": "Pelicin: Mg stearat 0,5–1% + talk 1–2%",
+   "jawaban": "Pelicin dipilih.",
+   "tags": [
+    "pelicin"
+   ]
+  },
+  {
+   "id": "pelicin_banyak",
+   "kategori": "Eksipien",
+   "text": "Pelicin: Mg stearat 10%",
+   "jawaban": "Berlebihan: waktu hancur memanjang, tablet lunak.",
+   "tags": [
+    "pelicin_salah"
+   ]
+  },
+  {
+   "id": "hitung",
+   "kategori": "Perhitungan",
+   "text": "Hitung komposisi per tablet & per batch (×10.000), tambah ±5% kehilangan",
+   "jawaban": "Parasetamol 5 kg; total massa 6,5 kg (+5%).",
+   "tags": [
+    "hitung_batch"
+   ]
+  },
+  {
+   "id": "selesai",
+   "kategori": "Selesai",
+   "text": "Serahkan rancangan formula",
+   "jawaban": "Pekerjaan dicatat. Anda boleh menekan Selesai atau menunggu bel.",
+   "tags": [
+    "selesai"
+   ],
+   "akhir": true
+  }
+ ],
+ "rubrik": [
+  {
+   "aspek": "Kajian preformulasi",
+   "bobot": 1,
+   "rule": {
+    "type": "has_event",
+    "tag": "kaji_zat_aktif"
+   }
+  },
+  {
+   "aspek": "Kajian sebelum memilih metode",
+   "bobot": 1,
+   "rule": {
+    "type": "order_before",
+    "a": "kaji_zat_aktif",
+    "b": "metode_tepat"
+   }
+  },
+  {
+   "aspek": "Metode pembuatan tepat",
+   "bobot": 2,
+   "rule": {
+    "type": "has_event",
+    "tag": "metode_tepat"
+   }
+  },
+  {
+   "aspek": "Tidak memilih metode kurang sesuai",
+   "bobot": 1,
+   "rule": {
+    "type": "forbidden",
+    "tags": [
+     "metode_kurang"
+    ]
+   }
+  },
+  {
+   "aspek": "Eksipien lengkap (pengisi, pengikat, penghancur, pelicin)",
+   "bobot": 2,
+   "rule": {
+    "type": "count_tags",
+    "tags": [
+     "pengisi",
+     "pengikat",
+     "penghancur",
+     "pelicin"
+    ],
+    "map": {
+     "0": 0,
+     "1": 1,
+     "2": 2,
+     "3": 2,
+     "4": 3
+    }
+   }
+  },
+  {
+   "aspek": "Kadar pelicin wajar",
+   "bobot": 2,
+   "rule": {
+    "type": "forbidden",
+    "tags": [
+     "pelicin_salah"
+    ]
+   },
+   "kritis": true
+  },
+  {
+   "aspek": "Perhitungan batch",
+   "bobot": 2,
+   "rule": {
+    "type": "has_event",
+    "tag": "hitung_batch"
+   }
+  }
+ ]
+}

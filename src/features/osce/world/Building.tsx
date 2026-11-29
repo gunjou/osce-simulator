@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { CuboidCollider, RigidBody } from '@react-three/rapier'
 import { Door } from './Door'
-import { Assessor, Patient } from './Patient'
+import { Assessor, Patient, Workbench } from './Patient'
 import { Chair, InstructionSheet, StationSign } from './Props'
 import { PALETTE } from './palette'
 import { CORRIDOR, DOOR_H, DOOR_W, ROOM, STATIONS, WALLS, WALL_H, WALL_T, type Box } from './layout'
@@ -201,6 +201,7 @@ export function Building() {
       {/* pintu & pasien memakai koordinat dunia (body kinematic & titik interaksi) */}
       {rooms.map((s) => <Door key={s.no} i={s.i} />)}
       {rooms.filter((s) => s.t === 'konseling').map((s) => <Patient key={s.no} i={s.i} />)}
+      {rooms.map((s) => <Workbench key={s.no} i={s.i} />)}
     </>
   )
 }

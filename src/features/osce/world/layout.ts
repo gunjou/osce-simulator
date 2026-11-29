@@ -55,5 +55,9 @@ export const WALLS: Box[] = [
 // pasien ruang Konseling: di sisi pengunjung konter, di samping kursi pasien
 export const NPC_LOCAL = { lx: -2.4, lz: -3.3 }
 export const npcPos = (i: number) => roomPt(i, NPC_LOCAL.lx, 0, NPC_LOCAL.lz)
+// titik kerja meja per template (lokal; sisi peserta meja, selaras furnitur di Building.tsx)
+export const BENCH_LOCAL: Record<string, { lx: number; lz: number }> = {
+  racik: { lx: -0.6, lz: -5.6 }, distribusi: { lx: -1.2, lz: -5.6 }, pembuatan: { lx: 0.6, lz: -5.8 },
+}
 
 export const SPAWN: [number, number, number] = [STATIONS[0].x - 1, 1, W / 2]

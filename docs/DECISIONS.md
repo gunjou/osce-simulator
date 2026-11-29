@@ -51,6 +51,8 @@ Keputusan produk/desain besar tetap di dokumen desain §Keputusan desain (ubah d
 - Isi soal F0 = data lokal contoh (`data/demoExam.ts`), belum divalidasi mentor/apoteker.
 - Scoring F0 (nanti) di frontend sementara; tulis sebagai fungsi murni agar mudah dipindah ke server F1.
 - Paket 10 station (user 2026-11-29, Blueprint UKAI-OSCE 2017): 1–3 Pembuatan (placeholder, template Industri tetap F4), 4–5 Distribusi, 6 Istirahat (di tengah sirkuit; OSCE asli berotasi, tak ada urutan baku), 7–10 Pelayanan. Waktu tetap 10 menit/station (blueprint: 8 menit efektif) — pilihan user.
+- Semua template memakai mesin menu aksi yang sama (user 2026-11-29): Konseling dengan `pasien`, Racik/Distribusi/Pembuatan dengan `meja` (titik [E] di meja kerja, `BENCH_LOCAL`). Respons aksi netral (tanpa "benar/salah") agar tidak membocorkan kunci. Isian ketik Racik/Distribusi ditunda ke F1. Rincian: desain §Mekanik station.
+- Rubrik `forbidden` memberi skor penuh bila tidak dilanggar → station tanpa aksi apa pun tetap dapat skor >0 (mis. 27). Perilaku lama, belum diubah.
 - Jeda pindah station 60 s dengan hitung mundur; habis = waktu baca station berikutnya dimulai otomatis di mana pun pemain berada (meniru bel rotasi).
 - Layar loading tampil minimal 4,5 s agar 1 tips terbaca — permintaan user.
 

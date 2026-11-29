@@ -1,0 +1,171 @@
+{
+ "meja": "Meja lab",
+ "keluhan_awal": "Hasil uji batch tablet parasetamol 500 mg tersedia. Spesifikasi: keseragaman bobot FI, kekerasan 4–8 kg, waktu hancur ≤15 menit, friabilitas ≤1%.",
+ "aksi": [
+  {
+   "id": "bobot",
+   "kategori": "Baca hasil",
+   "text": "Baca keseragaman bobot (20 tablet)",
+   "jawaban": "2 tablet menyimpang 6% (>5%), tidak ada yang >10%.",
+   "tags": [
+    "baca_bobot"
+   ]
+  },
+  {
+   "id": "nilai_bobot",
+   "kategori": "Evaluasi",
+   "text": "Nilai keseragaman bobot: memenuhi syarat",
+   "jawaban": "Penilaian dicatat: memenuhi syarat.",
+   "tags": [
+    "nilai_bobot"
+   ]
+  },
+  {
+   "id": "keras",
+   "kategori": "Baca hasil",
+   "text": "Baca kekerasan",
+   "jawaban": "Rata-rata 6,2 kg.",
+   "tags": [
+    "baca_keras"
+   ]
+  },
+  {
+   "id": "hancur",
+   "kategori": "Baca hasil",
+   "text": "Baca waktu hancur",
+   "jawaban": "12 menit.",
+   "tags": [
+    "baca_hancur"
+   ]
+  },
+  {
+   "id": "friab",
+   "kategori": "Baca hasil",
+   "text": "Baca friabilitas",
+   "jawaban": "Kehilangan bobot 1,4%.",
+   "tags": [
+    "baca_friabilitas"
+   ]
+  },
+  {
+   "id": "nilai_friab",
+   "kategori": "Evaluasi",
+   "text": "Nilai friabilitas: tidak memenuhi (>1%)",
+   "jawaban": "Penilaian dicatat: tidak memenuhi syarat.",
+   "tags": [
+    "nilai_friabilitas"
+   ]
+  },
+  {
+   "id": "lulus",
+   "kategori": "Keputusan",
+   "text": "Luluskan batch",
+   "jawaban": "Batch di luar spesifikasi diluluskan!",
+   "tags": [
+    "luluskan"
+   ]
+  },
+  {
+   "id": "karantina",
+   "kategori": "Keputusan",
+   "text": "Tolak/tahan batch (karantina) dan buat laporan hasil uji di luar spesifikasi (OOS)",
+   "jawaban": "Batch ditahan, laporan OOS dibuat.",
+   "tags": [
+    "karantina"
+   ]
+  },
+  {
+   "id": "capa",
+   "kategori": "Keputusan",
+   "text": "Usulkan investigasi penyebab & CAPA (mis. kekuatan pengikat, tekanan kempa)",
+   "jawaban": "Investigasi dijadwalkan.",
+   "tags": [
+    "capa"
+   ]
+  },
+  {
+   "id": "selesai",
+   "kategori": "Selesai",
+   "text": "Serahkan keputusan ke QA",
+   "jawaban": "Pekerjaan dicatat. Anda boleh menekan Selesai atau menunggu bel.",
+   "tags": [
+    "selesai"
+   ],
+   "akhir": true
+  }
+ ],
+ "rubrik": [
+  {
+   "aspek": "Membaca semua hasil uji",
+   "bobot": 2,
+   "rule": {
+    "type": "count_tags",
+    "tags": [
+     "baca_bobot",
+     "baca_keras",
+     "baca_hancur",
+     "baca_friabilitas"
+    ],
+    "map": {
+     "0": 0,
+     "1": 1,
+     "2": 2,
+     "3": 2,
+     "4": 3
+    }
+   }
+  },
+  {
+   "aspek": "Evaluasi keseragaman bobot benar",
+   "bobot": 1,
+   "rule": {
+    "type": "has_event",
+    "tag": "nilai_bobot"
+   }
+  },
+  {
+   "aspek": "Mengenali friabilitas di luar spesifikasi",
+   "bobot": 2,
+   "rule": {
+    "type": "has_event",
+    "tag": "nilai_friabilitas"
+   }
+  },
+  {
+   "aspek": "Membaca hasil sebelum memutuskan",
+   "bobot": 1,
+   "rule": {
+    "type": "order_before",
+    "a": "baca_friabilitas",
+    "b": "karantina"
+   }
+  },
+  {
+   "aspek": "Tidak meluluskan batch OOS",
+   "bobot": 2,
+   "rule": {
+    "type": "forbidden",
+    "tags": [
+     "luluskan"
+    ]
+   },
+   "kritis": true
+  },
+  {
+   "aspek": "Menahan batch & laporan OOS",
+   "bobot": 2,
+   "rule": {
+    "type": "has_event",
+    "tag": "karantina"
+   }
+  },
+  {
+   "aspek": "Usulan investigasi/CAPA",
+   "bobot": 1,
+   "rule": {
+    "type": "has_event",
+    "tag": "capa"
+   }
+  }
+ ]
+}

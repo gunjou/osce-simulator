@@ -4,8 +4,8 @@ import assert from 'node:assert/strict'
 import { createExamStore } from './examStore.ts'
 import { demoExam } from '../data/demoExam.ts'
 
-// station berskenario (Konseling) dipindah ke depan agar alur skor teruji di station 1
-const kons = demoExam.stations.find((t) => t.scenario)!
+// station Konseling pertama (demam anak) dipindah ke depan agar alur skor teruji di station 1
+const kons = demoExam.stations.find((t) => t.template === 'konseling')!
 const stations = [kons, ...demoExam.stations.filter((t) => t !== kons)].map((t, i) => ({ ...t, no: i + 1 }))
 const st = createExamStore({ ...demoExam, stations, bacaDetik: 60, stationDetik: 600, jedaDetik: 60 })
 const s = () => st.getState()
@@ -26,7 +26,7 @@ s().log('dialog_choice', ['x'], 101_000); assert.equal(s().events.length, 2) // 
 // station 2: jeda habis -> soal terbuka otomatis, lalu habis waktu
 s().tick(200_000); assert.equal(s().phase, 'reading'); assert.equal(s().startedAt, 160_000)
 s().tick(260_000); s().tick(900_000)
-assert.equal(s().results[1].dipakaiMs, 600_000); assert.equal(s().results[1].selesaiDini, false); assert.equal(s().results[1].nilai, undefined) // tanpa rubrik
+assert.equal(s().results[1].dipakaiMs, 600_000); assert.equal(s().results[1].selesaiDini, false); assert.ok(s().results[1].nilai) // station berrubrik tetap dinilai walau tanpa aksi
 // sisa station lalu selesai semua
 for (let k = 2, t = 1e6; k < demoExam.stations.length; k++, t += 10) { s().openBrief(t); s().start(t + 1); s().finish(t + 2, true) }
 assert.equal(s().phase, 'finished'); assert.equal(s().results.length, 10)

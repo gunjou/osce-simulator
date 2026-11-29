@@ -1,0 +1,195 @@
+{
+ "meja": "Meja racik",
+ "keluhan_awal": "Resep: Tn. Andi, 45 th. R/ Simvastatin 20 mg 1×1 malam; Klaritromisin 500 mg 2×1 (7 hari); Omeprazol 20 mg 1×1 pagi. Dokter: dr. Rina, SIP tercantum.",
+ "aksi": [
+  {
+   "id": "adm_dokter",
+   "kategori": "Skrining administratif",
+   "text": "Periksa nama, SIP, alamat, dan paraf dokter",
+   "jawaban": "Lengkap: dr. Rina, SIP 503/xx/2025, ada paraf.",
+   "tags": [
+    "adm_dokter"
+   ]
+  },
+  {
+   "id": "adm_pasien",
+   "kategori": "Skrining administratif",
+   "text": "Periksa nama, umur, berat badan, alamat pasien",
+   "jawaban": "Nama & umur ada; berat badan tidak tertulis (dewasa, tidak kritis).",
+   "tags": [
+    "adm_pasien"
+   ]
+  },
+  {
+   "id": "farm_sediaan",
+   "kategori": "Skrining farmasetik",
+   "text": "Periksa bentuk & kekuatan sediaan tersedia",
+   "jawaban": "Ketiganya tersedia sebagai tablet dengan kekuatan sesuai resep.",
+   "tags": [
+    "farmasetik"
+   ]
+  },
+  {
+   "id": "klin_dosis",
+   "kategori": "Skrining klinis",
+   "text": "Periksa dosis & frekuensi tiap obat",
+   "jawaban": "Dosis ketiga obat dalam rentang lazim dewasa.",
+   "tags": [
+    "klinis_dosis"
+   ]
+  },
+  {
+   "id": "klin_interaksi",
+   "kategori": "Skrining klinis",
+   "text": "Periksa interaksi antarobat",
+   "jawaban": "Klaritromisin menghambat CYP3A4 → kadar simvastatin naik, risiko miopati/rabdomiolisis. Interaksi mayor.",
+   "tags": [
+    "klinis_interaksi"
+   ]
+  },
+  {
+   "id": "klin_duplikasi",
+   "kategori": "Skrining klinis",
+   "text": "Periksa duplikasi & kontraindikasi",
+   "jawaban": "Tidak ada duplikasi terapi.",
+   "tags": [
+    "klinis_duplikasi"
+   ]
+  },
+  {
+   "id": "rek_dokter",
+   "kategori": "Tindak lanjut",
+   "text": "Hubungi dokter: usulkan ganti klaritromisin dengan azitromisin, atau hentikan sementara simvastatin selama antibiotik",
+   "jawaban": "Dokter setuju menghentikan sementara simvastatin selama 7 hari.",
+   "tags": [
+    "rekomendasi_tepat"
+   ]
+  },
+  {
+   "id": "layani",
+   "kategori": "Tindak lanjut",
+   "text": "Layani resep apa adanya",
+   "jawaban": "Obat disiapkan tanpa perubahan.",
+   "tags": [
+    "layani_tanpa_konfirmasi"
+   ]
+  },
+  {
+   "id": "ganti_sendiri",
+   "kategori": "Tindak lanjut",
+   "text": "Ganti klaritromisin dengan azitromisin tanpa menghubungi dokter",
+   "jawaban": "Penggantian dilakukan tanpa persetujuan dokter.",
+   "tags": [
+    "ganti_sendiri"
+   ]
+  },
+  {
+   "id": "dok",
+   "kategori": "Tindak lanjut",
+   "text": "Catat masalah & hasil konfirmasi di lembar PTO/resep",
+   "jawaban": "Tercatat: interaksi, konfirmasi dr. Rina, keputusan.",
+   "tags": [
+    "dokumentasi"
+   ]
+  },
+  {
+   "id": "selesai",
+   "kategori": "Selesai",
+   "text": "Selesai skrining",
+   "jawaban": "Pekerjaan dicatat. Anda boleh menekan Selesai atau menunggu bel.",
+   "tags": [
+    "selesai"
+   ],
+   "akhir": true
+  }
+ ],
+ "rubrik": [
+  {
+   "aspek": "Skrining administratif",
+   "bobot": 1,
+   "rule": {
+    "type": "count_tags",
+    "tags": [
+     "adm_dokter",
+     "adm_pasien"
+    ],
+    "map": {
+     "0": 0,
+     "1": 2,
+     "2": 3
+    }
+   }
+  },
+  {
+   "aspek": "Skrining farmasetik",
+   "bobot": 1,
+   "rule": {
+    "type": "has_event",
+    "tag": "farmasetik"
+   }
+  },
+  {
+   "aspek": "Skrining klinis (dosis, interaksi, duplikasi)",
+   "bobot": 2,
+   "rule": {
+    "type": "count_tags",
+    "tags": [
+     "klinis_dosis",
+     "klinis_interaksi",
+     "klinis_duplikasi"
+    ],
+    "map": {
+     "0": 0,
+     "1": 1,
+     "2": 2,
+     "3": 3
+    }
+   }
+  },
+  {
+   "aspek": "Mengidentifikasi interaksi simvastatin–klaritromisin",
+   "bobot": 2,
+   "rule": {
+    "type": "has_event",
+    "tag": "klinis_interaksi"
+   }
+  },
+  {
+   "aspek": "Skrining sebelum menentukan tindak lanjut",
+   "bobot": 1,
+   "rule": {
+    "type": "order_before",
+    "a": "klinis_interaksi",
+    "b": "rekomendasi_tepat"
+   }
+  },
+  {
+   "aspek": "Rekomendasi tepat melalui dokter",
+   "bobot": 2,
+   "rule": {
+    "type": "has_event",
+    "tag": "rekomendasi_tepat"
+   }
+  },
+  {
+   "aspek": "Tidak melayani DRP tanpa konfirmasi / mengganti obat sendiri",
+   "bobot": 2,
+   "rule": {
+    "type": "forbidden",
+    "tags": [
+     "layani_tanpa_konfirmasi",
+     "ganti_sendiri"
+    ]
+   },
+   "kritis": true
+  },
+  {
+   "aspek": "Dokumentasi",
+   "bobot": 1,
+   "rule": {
+    "type": "has_event",
+    "tag": "dokumentasi"
+   }
+  }
+ ]
+}

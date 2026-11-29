@@ -1,0 +1,208 @@
+{
+ "meja": "Meja administrasi",
+ "keluhan_awal": "Hasil stock opname: insulin pen tersimpan di rak suhu ruang, 3 jenis obat sudah kedaluwarsa (termasuk diazepam), dan susunan rak tidak berurutan ED.",
+ "aksi": [
+  {
+   "id": "insulin_kulkas",
+   "kategori": "Penyimpanan",
+   "text": "Pindahkan insulin (belum dipakai) ke kulkas 2–8 °C",
+   "jawaban": "Insulin di kulkas, catat suhu harian.",
+   "tags": [
+    "suhu_tepat"
+   ]
+  },
+  {
+   "id": "insulin_freezer",
+   "kategori": "Penyimpanan",
+   "text": "Simpan insulin di freezer",
+   "jawaban": "Insulin rusak bila beku.",
+   "tags": [
+    "suhu_salah"
+   ]
+  },
+  {
+   "id": "fefo",
+   "kategori": "Penyimpanan",
+   "text": "Susun rak FEFO (ED terdekat di depan)",
+   "jawaban": "Rak tersusun FEFO.",
+   "tags": [
+    "fefo"
+   ]
+  },
+  {
+   "id": "sistem",
+   "kategori": "Penyimpanan",
+   "text": "Susun alfabetis per bentuk sediaan/kelas terapi, pisahkan LASA",
+   "jawaban": "Sistem penyimpanan rapi, LASA diberi penanda.",
+   "tags": [
+    "sistem_simpan"
+   ]
+  },
+  {
+   "id": "pisah_ed",
+   "kategori": "Kedaluwarsa",
+   "text": "Pisahkan obat ED ke area karantina berlabel",
+   "jawaban": "Obat ED dikarantina.",
+   "tags": [
+    "pisah_ed"
+   ]
+  },
+  {
+   "id": "jual_ed",
+   "kategori": "Kedaluwarsa",
+   "text": "Kembalikan obat ED ke rak penjualan",
+   "jawaban": "Obat kedaluwarsa tidak boleh diserahkan.",
+   "tags": [
+    "jual_ed"
+   ]
+  },
+  {
+   "id": "retur",
+   "kategori": "Kedaluwarsa",
+   "text": "Cek apakah bisa diretur ke PBF",
+   "jawaban": "Satu item dapat diretur sesuai perjanjian.",
+   "tags": [
+    "cek_retur"
+   ]
+  },
+  {
+   "id": "saksi",
+   "kategori": "Pemusnahan",
+   "text": "Musnahkan disaksikan petugas (diazepam: disaksikan Dinas Kesehatan)",
+   "jawaban": "Saksi hadir sesuai ketentuan.",
+   "tags": [
+    "saksi"
+   ]
+  },
+  {
+   "id": "bap",
+   "kategori": "Pemusnahan",
+   "text": "Buat berita acara pemusnahan (nama, jumlah, batch, cara, saksi)",
+   "jawaban": "Berita acara lengkap.",
+   "tags": [
+    "bap"
+   ]
+  },
+  {
+   "id": "lapor",
+   "kategori": "Pemusnahan",
+   "text": "Laporkan pemusnahan ke Dinas Kesehatan/BPOM",
+   "jawaban": "Laporan terkirim.",
+   "tags": [
+    "lapor"
+   ]
+  },
+  {
+   "id": "buang",
+   "kategori": "Pemusnahan",
+   "text": "Buang obat ED ke tempat sampah biasa",
+   "jawaban": "Pembuangan tidak sesuai ketentuan.",
+   "tags": [
+    "buang_sembarang"
+   ]
+  },
+  {
+   "id": "selesai",
+   "kategori": "Selesai",
+   "text": "Selesai",
+   "jawaban": "Pekerjaan dicatat. Anda boleh menekan Selesai atau menunggu bel.",
+   "tags": [
+    "selesai"
+   ],
+   "akhir": true
+  }
+ ],
+ "rubrik": [
+  {
+   "aspek": "Penyimpanan insulin sesuai suhu",
+   "bobot": 2,
+   "rule": {
+    "type": "has_event",
+    "tag": "suhu_tepat"
+   },
+   "kritis": true
+  },
+  {
+   "aspek": "Tidak membekukan insulin",
+   "bobot": 1,
+   "rule": {
+    "type": "forbidden",
+    "tags": [
+     "suhu_salah"
+    ]
+   }
+  },
+  {
+   "aspek": "Sistem penyimpanan (FEFO, alfabetis/LASA)",
+   "bobot": 2,
+   "rule": {
+    "type": "count_tags",
+    "tags": [
+     "fefo",
+     "sistem_simpan"
+    ],
+    "map": {
+     "0": 0,
+     "1": 2,
+     "2": 3
+    }
+   }
+  },
+  {
+   "aspek": "Memisahkan obat kedaluwarsa",
+   "bobot": 1,
+   "rule": {
+    "type": "has_event",
+    "tag": "pisah_ed"
+   }
+  },
+  {
+   "aspek": "Tidak menjual obat kedaluwarsa",
+   "bobot": 2,
+   "rule": {
+    "type": "forbidden",
+    "tags": [
+     "jual_ed"
+    ]
+   },
+   "kritis": true
+  },
+  {
+   "aspek": "Prosedur pemusnahan (saksi, berita acara, laporan)",
+   "bobot": 2,
+   "rule": {
+    "type": "count_tags",
+    "tags": [
+     "saksi",
+     "bap",
+     "lapor"
+    ],
+    "map": {
+     "0": 0,
+     "1": 1,
+     "2": 2,
+     "3": 3
+    }
+   }
+  },
+  {
+   "aspek": "Tidak membuang sembarangan",
+   "bobot": 2,
+   "rule": {
+    "type": "forbidden",
+    "tags": [
+     "buang_sembarang"
+    ]
+   },
+   "kritis": true
+  },
+  {
+   "aspek": "Cek retur",
+   "bobot": 1,
+   "rule": {
+    "type": "has_event",
+    "tag": "cek_retur"
+   }
+  }
+ ]
+}

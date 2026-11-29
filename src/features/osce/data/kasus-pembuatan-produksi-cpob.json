@@ -1,0 +1,193 @@
+{
+ "meja": "Meja lab",
+ "keluhan_awal": "Anda supervisor produksi batch tablet parasetamol 500 mg (granulasi basah). Catatan Pengolahan Batch (CPB) di meja; timbangan terakhir dikalibrasi sesuai jadwal.",
+ "aksi": [
+  {
+   "id": "apd",
+   "kategori": "Persiapan",
+   "text": "Kenakan APD (baju kerja, masker, sarung tangan, penutup kepala)",
+   "jawaban": "APD lengkap.",
+   "tags": [
+    "apd"
+   ]
+  },
+  {
+   "id": "line",
+   "kategori": "Persiapan",
+   "text": "Lakukan & catat line clearance (ruang/alat bebas sisa batch lain)",
+   "jawaban": "Line clearance OK, ditandatangani.",
+   "tags": [
+    "line_clearance"
+   ]
+  },
+  {
+   "id": "cpb",
+   "kategori": "Persiapan",
+   "text": "Periksa CPB & prosedur tetap untuk produk ini",
+   "jawaban": "CPB sesuai produk dan nomor batch.",
+   "tags": [
+    "cek_cpb"
+   ]
+  },
+  {
+   "id": "kalibrasi",
+   "kategori": "Persiapan",
+   "text": "Cek status kalibrasi timbangan",
+   "jawaban": "Label kalibrasi masih berlaku.",
+   "tags": [
+    "cek_kalibrasi"
+   ]
+  },
+  {
+   "id": "timbang",
+   "kategori": "Pengolahan",
+   "text": "Timbang bahan dengan verifikasi ganda (penimbang + pemeriksa)",
+   "jawaban": "Bahan sesuai CPB, ditandatangani 2 orang.",
+   "tags": [
+    "timbang_verifikasi"
+   ]
+  },
+  {
+   "id": "granulasi",
+   "kategori": "Pengolahan",
+   "text": "Campur kering lalu granulasi dengan larutan pengikat",
+   "jawaban": "Massa granul terbentuk.",
+   "tags": [
+    "granulasi"
+   ]
+  },
+  {
+   "id": "kering",
+   "kategori": "Pengolahan",
+   "text": "Keringkan granul, cek susut pengeringan (LOD), ayak",
+   "jawaban": "LOD 2% — sesuai spesifikasi.",
+   "tags": [
+    "keringkan"
+   ]
+  },
+  {
+   "id": "cetak",
+   "kategori": "Pengolahan",
+   "text": "Campur dengan pelicin & penghancur luar, lalu cetak tablet dengan IPC",
+   "jawaban": "Tablet tercetak; IPC bobot & kekerasan berkala.",
+   "tags": [
+    "cetak"
+   ]
+  },
+  {
+   "id": "cetak_basah",
+   "kategori": "Pengolahan",
+   "text": "Langsung cetak granul basah",
+   "jawaban": "Granul basah menempel di punch, tablet gagal.",
+   "tags": [
+    "urutan_salah"
+   ]
+  },
+  {
+   "id": "dok",
+   "kategori": "Dokumentasi",
+   "text": "Isi CPB setiap tahap (waktu, parameter, paraf)",
+   "jawaban": "CPB lengkap.",
+   "tags": [
+    "dokumentasi"
+   ]
+  },
+  {
+   "id": "skip_doc",
+   "kategori": "Dokumentasi",
+   "text": "Isi CPB sekaligus di akhir dari ingatan",
+   "jawaban": "Melanggar prinsip dokumentasi CPOB.",
+   "tags": [
+    "dokumentasi_salah"
+   ]
+  },
+  {
+   "id": "selesai",
+   "kategori": "Selesai",
+   "text": "Serahkan batch ke QC",
+   "jawaban": "Pekerjaan dicatat. Anda boleh menekan Selesai atau menunggu bel.",
+   "tags": [
+    "selesai"
+   ],
+   "akhir": true
+  }
+ ],
+ "rubrik": [
+  {
+   "aspek": "Persiapan (APD, line clearance, CPB, kalibrasi)",
+   "bobot": 2,
+   "rule": {
+    "type": "count_tags",
+    "tags": [
+     "apd",
+     "line_clearance",
+     "cek_cpb",
+     "cek_kalibrasi"
+    ],
+    "map": {
+     "0": 0,
+     "1": 1,
+     "2": 2,
+     "3": 2,
+     "4": 3
+    }
+   }
+  },
+  {
+   "aspek": "Penimbangan dengan verifikasi ganda",
+   "bobot": 2,
+   "rule": {
+    "type": "has_event",
+    "tag": "timbang_verifikasi"
+   }
+  },
+  {
+   "aspek": "Granulasi sebelum pengeringan",
+   "bobot": 1,
+   "rule": {
+    "type": "order_before",
+    "a": "granulasi",
+    "b": "keringkan"
+   }
+  },
+  {
+   "aspek": "Pengeringan sebelum pencetakan",
+   "bobot": 1,
+   "rule": {
+    "type": "order_before",
+    "a": "keringkan",
+    "b": "cetak"
+   }
+  },
+  {
+   "aspek": "Tidak melompati tahap proses",
+   "bobot": 2,
+   "rule": {
+    "type": "forbidden",
+    "tags": [
+     "urutan_salah"
+    ]
+   },
+   "kritis": true
+  },
+  {
+   "aspek": "Dokumentasi tiap tahap",
+   "bobot": 2,
+   "rule": {
+    "type": "has_event",
+    "tag": "dokumentasi"
+   }
+  },
+  {
+   "aspek": "Tidak memalsukan/menunda dokumentasi",
+   "bobot": 2,
+   "rule": {
+    "type": "forbidden",
+    "tags": [
+     "dokumentasi_salah"
+    ]
+   },
+   "kritis": true
+  }
+ ]
+}

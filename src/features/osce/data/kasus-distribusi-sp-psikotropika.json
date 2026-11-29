@@ -1,0 +1,244 @@
+{
+ "meja": "Meja administrasi",
+ "keluhan_awal": "Stok alprazolam 0,5 mg tinggal 10 tablet. Rata-rata pemakaian 60 tablet/bulan. Anda Apoteker Penanggung Jawab apotek.",
+ "aksi": [
+  {
+   "id": "cek_stok",
+   "kategori": "Perencanaan",
+   "text": "Cek kartu stok & hitung kebutuhan",
+   "jawaban": "Kebutuhan 1 bulan ≈ 60 tablet; pesan 1 box (100 tablet) sesuai pola.",
+   "tags": [
+    "cek_stok"
+   ]
+  },
+  {
+   "id": "sp_psiko",
+   "kategori": "Surat pesanan",
+   "text": "Pakai SP khusus psikotropika",
+   "jawaban": "SP psikotropika dipilih.",
+   "tags": [
+    "sp_psiko"
+   ]
+  },
+  {
+   "id": "sp_reguler",
+   "kategori": "Surat pesanan",
+   "text": "Pakai SP obat biasa",
+   "jawaban": "SP biasa tidak sah untuk psikotropika.",
+   "tags": [
+    "sp_salah"
+   ]
+  },
+  {
+   "id": "sp_narko",
+   "kategori": "Surat pesanan",
+   "text": "Pakai SP narkotika",
+   "jawaban": "Alprazolam bukan narkotika.",
+   "tags": [
+    "sp_salah"
+   ]
+  },
+  {
+   "id": "isi_identitas",
+   "kategori": "Isi SP",
+   "text": "Isi nama, SIPA apoteker, nama & alamat apotek, nama PBF",
+   "jawaban": "Identitas lengkap.",
+   "tags": [
+    "isi_identitas"
+   ]
+  },
+  {
+   "id": "isi_obat",
+   "kategori": "Isi SP",
+   "text": "Isi nama obat, kekuatan, bentuk, jumlah dalam angka & huruf",
+   "jawaban": "Alprazolam 0,5 mg tablet, 1 box (seratus tablet).",
+   "tags": [
+    "isi_obat"
+   ]
+  },
+  {
+   "id": "ttd",
+   "kategori": "Isi SP",
+   "text": "Tanda tangan APA, nama jelas, nomor SIPA, stempel apotek",
+   "jawaban": "SP sah.",
+   "tags": [
+    "ttd"
+   ]
+  },
+  {
+   "id": "ttd_ttk",
+   "kategori": "Isi SP",
+   "text": "Minta TTK menandatangani SP",
+   "jawaban": "Tanpa wewenang — SP tidak sah.",
+   "tags": [
+    "ttd_salah"
+   ]
+  },
+  {
+   "id": "cek_faktur",
+   "kategori": "Penerimaan",
+   "text": "Cocokkan barang & faktur dengan SP",
+   "jawaban": "Sesuai: 1 box alprazolam 0,5 mg.",
+   "tags": [
+    "cek_faktur"
+   ]
+  },
+  {
+   "id": "cek_ed",
+   "kategori": "Penerimaan",
+   "text": "Periksa ED, nomor batch, kondisi fisik",
+   "jawaban": "ED 2028, kemasan utuh.",
+   "tags": [
+    "cek_ed"
+   ]
+  },
+  {
+   "id": "kartu_stok",
+   "kategori": "Penerimaan",
+   "text": "Catat di kartu stok (tanggal, no. dokumen, masuk, sisa, batch, ED)",
+   "jawaban": "Kartu stok diperbarui: sisa 110.",
+   "tags": [
+    "catat_stok"
+   ]
+  },
+  {
+   "id": "simpan_khusus",
+   "kategori": "Penyimpanan",
+   "text": "Simpan di lemari khusus psikotropika, kunci dipegang APA",
+   "jawaban": "Tersimpan aman.",
+   "tags": [
+    "simpan_khusus"
+   ]
+  },
+  {
+   "id": "simpan_biasa",
+   "kategori": "Penyimpanan",
+   "text": "Simpan di rak obat biasa",
+   "jawaban": "Psikotropika tidak boleh di rak biasa.",
+   "tags": [
+    "simpan_salah"
+   ]
+  },
+  {
+   "id": "arsip",
+   "kategori": "Penyimpanan",
+   "text": "Arsipkan SP & faktur",
+   "jawaban": "Arsip lengkap untuk pelaporan.",
+   "tags": [
+    "arsip"
+   ]
+  },
+  {
+   "id": "selesai",
+   "kategori": "Selesai",
+   "text": "Selesai",
+   "jawaban": "Pekerjaan dicatat. Anda boleh menekan Selesai atau menunggu bel.",
+   "tags": [
+    "selesai"
+   ],
+   "akhir": true
+  }
+ ],
+ "rubrik": [
+  {
+   "aspek": "Perencanaan berdasarkan kartu stok",
+   "bobot": 1,
+   "rule": {
+    "type": "has_event",
+    "tag": "cek_stok"
+   }
+  },
+  {
+   "aspek": "Memilih SP psikotropika",
+   "bobot": 2,
+   "rule": {
+    "type": "has_event",
+    "tag": "sp_psiko"
+   },
+   "kritis": true
+  },
+  {
+   "aspek": "Tidak memakai SP yang salah",
+   "bobot": 1,
+   "rule": {
+    "type": "forbidden",
+    "tags": [
+     "sp_salah"
+    ]
+   }
+  },
+  {
+   "aspek": "Pengisian SP lengkap & sah",
+   "bobot": 2,
+   "rule": {
+    "type": "count_tags",
+    "tags": [
+     "isi_identitas",
+     "isi_obat",
+     "ttd"
+    ],
+    "map": {
+     "0": 0,
+     "1": 1,
+     "2": 2,
+     "3": 3
+    }
+   }
+  },
+  {
+   "aspek": "SP tidak ditandatangani pihak tanpa wewenang",
+   "bobot": 2,
+   "rule": {
+    "type": "forbidden",
+    "tags": [
+     "ttd_salah"
+    ]
+   },
+   "kritis": true
+  },
+  {
+   "aspek": "Penerimaan & pencatatan",
+   "bobot": 2,
+   "rule": {
+    "type": "count_tags",
+    "tags": [
+     "cek_faktur",
+     "cek_ed",
+     "catat_stok"
+    ],
+    "map": {
+     "0": 0,
+     "1": 1,
+     "2": 2,
+     "3": 3
+    }
+   }
+  },
+  {
+   "aspek": "Penyimpanan di lemari khusus",
+   "bobot": 1,
+   "rule": {
+    "type": "has_event",
+    "tag": "simpan_khusus"
+   }
+  },
+  {
+   "aspek": "Tidak menyimpan di rak biasa",
+   "bobot": 1,
+   "rule": {
+    "type": "forbidden",
+    "tags": [
+     "simpan_salah"
+    ]
+   }
+  },
+  {
+   "aspek": "Pengarsipan",
+   "bobot": 1,
+   "rule": {
+    "type": "has_event",
+    "tag": "arsip"
+   }
+  }
+ ]
+}
