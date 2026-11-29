@@ -2,7 +2,7 @@
 export type Rule =
   | { type: 'count_tags'; tags: string[]; map: Record<string, number> } // jumlah tag berbeda yang muncul → skor 0–3
   | { type: 'has_event'; tag: string } // ada → 3, tidak → 0
-  | { type: 'forbidden'; tags: string[] } // tidak ada satu pun → 3, ada → 0
+  | { type: 'forbidden'; tags: string[] } // tidak ada satu pun → 3, ada → 0 (0 juga bila item lain semuanya 0)
   | { type: 'order_before'; a: string; b: string } // a muncul sebelum b pertama → 3
 export type RubricItem = { aspek: string; bobot: number; kritis?: boolean; rule: Rule }
 export type ItemScore = { aspek: string; skor: number; kritis: boolean }
@@ -20,7 +20,9 @@ export function scoreItem(r: Rule, log: string[][]): number {
 }
 
 export function scoreStation(rubrik: RubricItem[], log: string[][]): StationScore {
-  const items = rubrik.map((it) => ({ aspek: it.aspek, skor: scoreItem(it.rule, log), kritis: !!it.kritis }))
+  // `forbidden` hanya bernilai bila ada pekerjaan yang dinilai: tanpa itu, "tidak berbuat salah" = tidak berbuat apa-apa
+  const worked = rubrik.some((it) => it.rule.type !== 'forbidden' && scoreItem(it.rule, log) > 0)
+  const items = rubrik.map((it) => ({ aspek: it.aspek, skor: it.rule.type === 'forbidden' && !worked ? 0 : scoreItem(it.rule, log), kritis: !!it.kritis }))
   const max = rubrik.reduce((s, it) => s + 3 * it.bobot, 0)
   const skor = max ? Math.round(rubrik.reduce((s, it, i) => s + items[i].skor * it.bobot, 0) / max * 100) : 0
   // shortcut: ambang global rating ditebak (<50/65/80), sesuaikan bila mentor punya standar

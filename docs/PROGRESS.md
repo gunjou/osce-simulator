@@ -36,12 +36,11 @@
 
 ## Antrian (urut prioritas; konfirmasi user bila ditandai ⚑)
 1. ⚑ Hubungkan remote GitHub + push (repo baru lokal).
-2. ⚑ Skor station tanpa aksi >0 karena aturan `forbidden` (DECISIONS §Ujian) — putuskan dengan user/mentor.
-3. Jeda (Esc) + tombol Tas/inventori (desain §Kontrol).
-4. Uji di perangkat nyata: joystick, tombol Interaksi, fullscreen/landscape, overlay portrait, fps HP menengah (target ≥30, grafis Rendah), suara bel.
-5. Optimasi bundle: chunk 3D ±0,9–1,1 MB gzip (peringatan Vite >500 kB).
-6. ⚑ Validasi isi kasus & rubrik (9 kasus di `data/kasus-*.json`, instruksi 10 station) + ambang global rating dengan mentor apoteker.
-7. F1 (setelah gate F0): lihat desain §Fase 1; loadout & pengaturan pindah ke server.
+2. Jeda (Esc) + tombol Tas/inventori (desain §Kontrol).
+3. Uji di perangkat nyata: joystick, tombol Interaksi, fullscreen/landscape, overlay portrait, fps HP menengah (target ≥30, grafis Rendah), suara bel.
+4. Optimasi bundle: chunk 3D ±0,9–1,1 MB gzip (peringatan Vite >500 kB).
+5. ⚑ Validasi isi kasus & rubrik (9 kasus di `data/kasus-*.json`, instruksi 10 station) + ambang global rating dengan mentor apoteker.
+6. F1 (setelah gate F0): lihat desain §Fase 1; loadout & pengaturan pindah ke server.
 
 ## Belum diverifikasi
 - Meja kerja dicoba hanya di station 9 (Racik); kamera meja & prompt di station 1–5, 8 belum dilihat langsung.
@@ -56,6 +55,7 @@
 - Suara bel (tidak terdengar oleh tes otomatis); semua fitur sentuh di HP/tablet nyata; durasi loading di koneksi lambat; kecepatan putar kamera di touchpad nyata (`SENS`, `KEY_YAW`).
 
 ## Selesai (terbaru; lengkap di docs/log/2026-11.md)
+- 2026-11-29 Skor 0 untuk station tanpa aksi (aturan `forbidden`)
 - 2026-11-29 Mekanik menu aksi untuk semua station + 7 kasus baru (meja racik/administrasi/lab)
 - 2026-11-29 Furnitur per template: Racik, Distribusi, Pembuatan, Istirahat (`world/Building.tsx`)
 - 2026-11-29 Kasus station 10: dispensing kaptopril + ESO batuk (`data/kasus-batuk-kaptopril.json`)

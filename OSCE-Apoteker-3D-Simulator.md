@@ -154,7 +154,7 @@ Semua station memakai satu mesin: **menu aksi terbuka**. Peserta membuka menu de
 | Istirahat | — | — | Tidak dinilai; hanya timer |
 
 - Kasus berisi tepat satu dari `pasien` (Konseling) atau `meja` (template lain); divalidasi `validateScenario`.
-- Aksi pengecoh (tidak relevan atau keliru) sengaja ada di menu; aksi keliru diberi tag yang dilarang rubrik (`forbidden`, bisa kritis).
+- Aksi pengecoh (tidak relevan atau keliru) sengaja ada di menu; aksi keliru diberi tag yang dilarang rubrik (`forbidden`, bisa kritis). Item `forbidden` hanya bernilai bila peserta mendapat skor di item lain, sehingga station yang tidak dikerjakan bernilai 0.
 - Kamera: pasien = wajah pasien di tengah; meja = dari belakang bahu, permukaan meja terlihat.
 - Paket contoh F0 (`data/demoExam.ts`): 1 formula tablet, 2 produksi CPOB, 3 QC batch, 4 SP psikotropika, 5 penyimpanan & pemusnahan, 6 istirahat, 7 swamedikasi demam anak, 8 skrining resep & DRP, 9 puyer anak, 10 dispensing kaptopril + MESO. Semua draf, perlu validasi mentor.
 - F1: Racik dan Distribusi menambah isian ketik (jumlah bahan, etiket, SP) sebagai event bertag yang sama.

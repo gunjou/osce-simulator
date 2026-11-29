@@ -22,4 +22,7 @@ assert.equal(r.skor, 75); assert.equal(r.global, 3); assert.equal(r.lulusKritis,
 const bad = scoreStation(rub, [...log, ['pilih_antibiotik']])
 assert.equal(bad.lulusKritis, false); assert.equal(bad.skor, 25); assert.equal(bad.global, 1)
 assert.equal(scoreStation([], log).skor, 0)
+// tanpa aksi (atau hanya aksi penutup): item forbidden ikut 0, skor 0, gagal kritis
+const kosong = scoreStation(rub, [['penutup']])
+assert.equal(kosong.skor, 0); assert.equal(kosong.lulusKritis, false)
 console.log('scoring.check OK')
