@@ -43,5 +43,5 @@ src/features/osce/engine/   PlayerController, ThirdPersonCamera, controls (keyma
 - Pakai token Tailwind (`bg-brand`, `text-fg-muted`, `border-line`, `bg-accent text-ink`, ...), **jangan hex langsung** di komponen. Dunia 3D: `world/palette.ts`.
 - Merah `brand` = latar dominan (`tone-brand` / `tone-brand-dark` menimpa token netral), kuning `accent` = tombol utama & sorotan; teks kuning kecil di area merah pakai `text-highlight`.
 - Bentuk: tombol `rounded-lg`, kartu/panel `rounded-xl`, badge `rounded-md`; hindari pil. Ikon: `lucide-react` (tanpa emoji). Font: Plus Jakarta Sans.
-- Komponen dasar: `src/components/ui/` (`Button`, `Logo`, `cn`). Metafora farmasi: panel soal = etiket (kepala `border-dashed`, label `tracking-widest uppercase`), stempel `.stamp`.
+- Komponen dasar: `src/components/ui/` (`Button`, `Logo`, `Mascot`, `cn`). Metafora farmasi: panel soal = etiket (kepala `border-dashed`, label `tracking-widest uppercase`), stempel `.stamp`.
 - Aset merek di `public/` (favicon, apple-touch-icon, icon-512) dari landing; `site.webmanifest` = fullscreen landscape.

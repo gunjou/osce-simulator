@@ -5,6 +5,7 @@ import { NearestFilter, RepeatWrapping, SRGBColorSpace, type Group, type Mesh, t
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 
 import type { Gait, Motion } from '../engine/rig'
+import { readyStore } from '../engine/ready'
 
 // Kenney Blocky Characters (CC0): 1 model + animasi; tampilan = tekstur atlas (lihat public/models/README.md)
 const MODEL = '/models/blocky/character.glb'
@@ -38,6 +39,13 @@ export function CharacterModel({ skin, gait }: { skin: string; gait: RefObject<G
       m.material = mat
     })
   }, [model, map])
+
+  // karakter tampil = adegan siap; dilepas (keluar route) = belum siap. Diatur di sini, bukan di OscePlay,
+  // karena StrictMode mensimulasikan unmount OscePlay setelah karakter (reconciler R3F) sudah mount.
+  useEffect(() => {
+    readyStore.setState({ ready: true })
+    return () => readyStore.setState({ ready: false })
+  }, [])
 
   useFrame(() => {
     const { motion: next, rate } = gait.current

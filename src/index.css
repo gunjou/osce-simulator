@@ -75,3 +75,37 @@
 .stamp { animation: stamp-in 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) 0.3s both; }
 @keyframes stamp-in { from { opacity: 0; transform: scale(1.6) rotate(-8deg); } }
 @media (prefers-reduced-motion: reduce) { .stamp { animation: none; } }
+
+/* Maskot (components/ui/Mascot.tsx) — disalin dari landing: bernapas, berkedip, membaca, membalik halaman */
+[class*="mascot-"] { transform-box: fill-box; }
+.mascot-body { animation: mascot-bob 4s ease-in-out infinite; }
+.mascot-head { transform-origin: 50% 100%; animation: mascot-tilt 8s ease-in-out infinite; }
+.mascot-eyes { transform-origin: center; animation: mascot-blink 5s infinite; }
+.mascot-pupils { animation: mascot-read 8s ease-in-out infinite; }
+.mascot-hand { animation: mascot-bob 4s ease-in-out -0.4s infinite; }
+.mascot-page { transform-origin: -5% 50%; opacity: 0; animation: mascot-flip 8s ease-in-out infinite; }
+.mascot-float { animation: mascot-float 6s ease-in-out infinite; }
+@keyframes mascot-bob { 50% { transform: translateY(-14px); } }
+@keyframes mascot-float { 50% { transform: translateY(-28px); } }
+@keyframes mascot-tilt { 0%, 40%, 100% { transform: rotate(0); } 50%, 85% { transform: rotate(-4deg); } }
+@keyframes mascot-blink { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(0.1); } }
+@keyframes mascot-read {
+  0%, 100% { transform: translateX(-12px); }
+  25% { transform: translateX(12px); }
+  30% { transform: translateX(-12px); }
+  55% { transform: translateX(12px); }
+  60%, 85% { transform: translateX(0) translateY(-8px); }
+}
+@keyframes mascot-flip {
+  0%, 60% { opacity: 0; transform: scaleX(1); }
+  62% { opacity: 1; transform: scaleX(1); }
+  72% { opacity: 1; transform: scaleX(-1); }
+  74%, 100% { opacity: 0; transform: scaleX(-1); }
+}
+/* Bilah progres tak tentu (layar loading tahap unduh kode) */
+.loading-bar { animation: loading-bar 1.4s ease-in-out infinite; }
+@keyframes loading-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) {
+  [class*="mascot-"], .loading-bar { animation: none; }
+  .mascot-page { opacity: 0; }
+}

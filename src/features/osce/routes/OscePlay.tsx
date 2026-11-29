@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { KeyboardControls } from '@react-three/drei'
+import { KeyboardControls, useProgress } from '@react-three/drei'
 import { Physics, type RapierRigidBody } from '@react-three/rapier'
 import { isTouchDevice, keyMap } from '../engine/controls'
 import { TouchControls } from '../ui/TouchControls'
@@ -12,6 +12,8 @@ import { InteractionManager } from '../engine/Interactable'
 import { interact } from '../engine/interaction'
 import { bindExamEffects } from '../state/examEffects'
 import { Hud } from '../ui/Hud'
+import { LoadingScreen } from '../ui/LoadingScreen'
+import { useReady } from '../engine/ready'
 import { Fullscreen } from '../ui/Fullscreen'
 import { Video, VideoOff } from 'lucide-react'
 import { Button } from '../../../components/ui/Button'
@@ -24,6 +26,8 @@ export default function OscePlay() {
   // shortcut: skin dari ?skin= (apoteker | apoteker-wanita | apoteker-hijab | a..r) sampai Lemari + loadout server ada
   useEffect(() => { camState.yaw = -Math.PI / 2 }, []) // mulai menghadap sepanjang lorong (+X)
   useEffect(bindExamEffects, [])
+  const ready = useReady()
+  const { progress } = useProgress()
   const [follow, setFollow] = useState(camState.follow)
   useEffect(() => { camState.follow = follow }, [follow])
   useEffect(() => {
@@ -72,6 +76,7 @@ export default function OscePlay() {
       <Button variant="secondary" size="sm" onClick={() => setFollow((f) => !f)} aria-pressed={follow} className="absolute top-4 right-4 z-10 shadow-sm">
         {follow ? <Video className="size-4" aria-hidden /> : <VideoOff className="size-4" aria-hidden />}Kamera: {follow ? 'Ikuti' : 'Bebas'}
       </Button>
+      <LoadingScreen progress={progress} done={ready} />
     </div>
   )
 }

@@ -1,6 +1,4 @@
 import type { RouteObject } from 'react-router'
+import { OscePlayRoute } from './routes/OscePlayRoute'
 
-// Lazy: bundle three.js/Rapier hanya dimuat saat route /osce dibuka.
-export const osceRoutes: RouteObject[] = [
-  { path: 'osce/play', lazy: async () => ({ Component: (await import('./routes/OscePlay')).default }) },
-]
+export const osceRoutes: RouteObject[] = [{ path: 'osce/play', Component: OscePlayRoute }]
