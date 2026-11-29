@@ -21,23 +21,39 @@ export function wallX(z: number, x0: number, x1: number, doors: number[] = []): 
 /** Dinding sepanjang sumbu Z di posisi x (tanpa pintu). */
 export const wallZ = (x: number, z0: number, z1: number): Box => ({ p: [x, WALL_H / 2, (z0 + z1) / 2], s: [WALL_T, WALL_H, z1 - z0] })
 
-// 10 ruang (9 soal + 1 istirahat) berjajar di utara lorong (z -8..0), lebar 8 m, pintu di tengah tiap ruang.
-// Lorong x -41..41, z 0..6. Isi/template tiap ruang datang dari paket ujian, bukan dari sini.
+// 10 ruang (9 soal + 1 istirahat) dalam 2 baris mengapit lorong lebar: station 1–5 di utara (kiri dari arah
+// masuk), 6–10 di selatan berurutan balik sehingga 1 berhadapan dengan 10 (sirkuit memutar).
+// Tiap ruang punya koordinat lokal: pintu di z=0, ruang di z<0, lorong di z>0; ruang selatan = diputar 180°.
+// Isi/template tiap ruang datang dari paket ujian, bukan dari sini.
 export const ROOM = { w: 8, d: 8 }
-export const STATIONS = Array.from({ length: 10 }, (_, i) => ({ x: -36 + i * ROOM.w }))
-const RX0 = STATIONS[0].x - ROOM.w / 2, RX1 = STATIONS.at(-1)!.x + ROOM.w / 2
-export const CORRIDOR = { x0: RX0 - 1, x1: RX1 + 1, z1: 6 }
+const W = 10 // lebar lorong
+const PER_ROW = 5
+const RX1 = (PER_ROW * ROOM.w) / 2, RX0 = -RX1
+export const STATIONS = Array.from({ length: 10 }, (_, i) => {
+  const north = i < PER_ROW
+  const k = north ? i : 2 * PER_ROW - 1 - i // kolom: station 10 sekolom dengan station 1
+  return { x: RX0 + ROOM.w / 2 + k * ROOM.w, z: north ? 0 : W, d: north ? 1 : -1, rot: north ? 0 : Math.PI }
+})
+export const CORRIDOR = { x0: RX0 - 1, x1: RX1 + 1, z1: W }
 
+/** Titik lokal ruang ke-i (lx: kanan dari pintu dilihat dari lorong, lz: + ke lorong) → dunia [x, y, z]. */
+export const roomPt = (i: number, lx: number, y: number, lz: number): [number, number, number] => {
+  const s = STATIONS[i]
+  return [s.x + s.d * lx, y, s.z + s.d * lz]
+}
+
+const doorsAt = (z: number) => STATIONS.filter((s) => s.z === z).map((s) => s.x)
+const partitions = [RX0, ...STATIONS.slice(0, PER_ROW).map((st) => st.x + ROOM.w / 2)]
 export const WALLS: Box[] = [
-  ...wallX(0, CORRIDOR.x0, CORRIDOR.x1, STATIONS.map((s) => s.x)), // dinding lorong utara (berpintu)
-  ...wallX(CORRIDOR.z1, CORRIDOR.x0, CORRIDOR.x1), // dinding lorong selatan
-  wallZ(CORRIDOR.x0, 0, CORRIDOR.z1), wallZ(CORRIDOR.x1, 0, CORRIDOR.z1), // ujung lorong
-  ...wallX(-ROOM.d, RX0, RX1), // dinding belakang ruang
-  ...[RX0, ...STATIONS.map((st) => st.x + ROOM.w / 2)].map((x) => wallZ(x, -ROOM.d, 0)), // sekat antar ruang
+  ...wallX(0, CORRIDOR.x0, CORRIDOR.x1, doorsAt(0)), // dinding lorong utara (berpintu)
+  ...wallX(W, CORRIDOR.x0, CORRIDOR.x1, doorsAt(W)), // dinding lorong selatan (berpintu)
+  wallZ(CORRIDOR.x0, 0, W), wallZ(CORRIDOR.x1, 0, W), // ujung lorong
+  ...wallX(-ROOM.d, RX0, RX1), ...wallX(W + ROOM.d, RX0, RX1), // dinding belakang ruang
+  ...partitions.flatMap((x) => [wallZ(x, -ROOM.d, 0), wallZ(x, W, W + ROOM.d)]), // sekat antar ruang
 ]
 
-// ≥3 m dari dinding ujung agar lengan kamera tidak tertekuk ke kepala saat menghadap +X
-// pasien ruang Konseling (relatif ke tengah ruang): di sisi pengunjung konter, di samping kursi pasien
-export const npcPos = (i: number): [number, number, number] => [STATIONS[i].x - 2.4, 0, -3.3]
+// pasien ruang Konseling: di sisi pengunjung konter, di samping kursi pasien
+export const NPC_LOCAL = { lx: -2.4, lz: -3.3 }
+export const npcPos = (i: number) => roomPt(i, NPC_LOCAL.lx, 0, NPC_LOCAL.lz)
 
-export const SPAWN: [number, number, number] = [STATIONS[0].x - 1, 1, 3]
+export const SPAWN: [number, number, number] = [STATIONS[0].x - 1, 1, W / 2]

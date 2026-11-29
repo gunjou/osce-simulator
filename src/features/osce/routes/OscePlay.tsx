@@ -94,12 +94,12 @@ export default function OscePlay() {
         {/* grafis rendah (HP): tanpa bayangan, resolusi render 1x */}
         <Canvas shadows={high} dpr={high ? [1, 2] : 1} camera={{ fov: 60, near: 0.1 }} className="cursor-grab active:cursor-grabbing">
           {/* langit hangat dari atas, pantulan lantai dari bawah; satu matahari ber-bayangan meliputi gedung */}
-          {/* shortcut: satu shadow map 2048 untuk lorong 82 m (bayangan agak kasar); ganti ke bayangan mengikuti pemain bila terlihat buruk */}
+          {/* shortcut: satu shadow map 2048 untuk gedung ±44×26 m (bayangan agak kasar); ganti ke bayangan mengikuti pemain bila terlihat buruk */}
           <hemisphereLight args={['#fffaf0', '#e9e6e3', 1.1]} />
           <ambientLight intensity={0.15} />
           <directionalLight position={[6, 12, 5]} intensity={1.3} castShadow={high}
             shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.03}
-            shadow-camera-left={-44} shadow-camera-right={44} shadow-camera-top={12} shadow-camera-bottom={-12} shadow-camera-far={40} />
+            shadow-camera-left={-26} shadow-camera-right={26} shadow-camera-top={22} shadow-camera-bottom={-22} shadow-camera-far={60} />
           <Physics>
             <Building />
             {skinUrl && <PlayerController bodyRef={player} textureUrl={skinUrl} start={SPAWN} frozen={mode !== 'play'} />}

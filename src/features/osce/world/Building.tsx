@@ -82,31 +82,35 @@ const TINT: Record<Template, string> = {
 export function Building() {
   const tpl = useExam((s) => s.exam.stations.map((st) => st.template).join()).split(',') as Template[]
   const rooms = STATIONS.map((s, i) => ({ ...s, i, no: i + 1, t: tpl[i] ?? 'istirahat' }))
-  const cx = (CORRIDOR.x0 + CORRIDOR.x1) / 2, cw = CORRIDOR.x1 - CORRIDOR.x0
+  const cx = (CORRIDOR.x0 + CORRIDOR.x1) / 2, cw = CORRIDOR.x1 - CORRIDOR.x0, cz = CORRIDOR.z1 / 2
   return (
     <>
       <RigidBody type="fixed" colliders={false}>
-        <CuboidCollider args={[cw / 2 + 4, 0.5, 20]} position={[cx, -0.5, 0]} />
+        <CuboidCollider args={[cw / 2 + 4, 0.5, cz + ROOM.d + 4]} position={[cx, -0.5, cz]} />
       </RigidBody>
-      {/* lantai lorong + tiap ruang (warna penanda template) */}
-      <Floor x={cx} z={CORRIDOR.z1 / 2} w={cw} d={CORRIDOR.z1} tint={PALETTE.floor} />
-      {rooms.map((s) => <Floor key={s.no} x={s.x} z={-ROOM.d / 2} w={ROOM.w} d={ROOM.d} tint={TINT[s.t]} />)}
-      <Ceiling x={cx} z={CORRIDOR.z1 / 2} w={cw} d={CORRIDOR.z1}
-        lamps={STATIONS.flatMap((s) => [s.x - cx - 2, s.x - cx + 2]).map((lx) => [lx, 0] as [number, number])} />
-      {rooms.map((s) => <Ceiling key={s.no} x={s.x} z={-ROOM.d / 2} w={ROOM.w} d={ROOM.d} lamps={[[-1.5, 0], [1.5, 0]]} />)}
+      <Floor x={cx} z={cz} w={cw} d={CORRIDOR.z1} tint={PALETTE.floor} />
+      <Ceiling x={cx} z={cz} w={cw} d={CORRIDOR.z1}
+        lamps={STATIONS.slice(0, 5).flatMap((s) => [-2.5, 2.5].map((lz) => [s.x - cx, lz] as [number, number]))} />
       {WALLS.map((b, i) => <Solid key={i} b={b} color={PALETTE.wall} />)}
-      {rooms.map((s) => <StationSign key={s.no} i={s.i} x={s.x} />)}
-      {rooms.map((s) => <InstructionSheet key={s.no} i={s.i} x={s.x} />)}
-      {/* kursi: Konseling = kursi pasien di depan konter; istirahat = deret kursi; ruang lain di sudut dekat meja nanti */}
-      {rooms.map((s) => s.t === 'konseling' ? <Chair key={s.no} x={s.x - 1} z={-3.5} rot={Math.PI} />
-        : s.t === 'istirahat' ? [-1.5, 0, 1.5].map((dx) => <Chair key={`${s.no}${dx}`} x={s.x + dx} z={-6.8} />)
-        : <Chair key={s.no} x={s.x + 2.6} z={-5.5} rot={-Math.PI / 2} />)}
-      {rooms.map((s) => <Door key={s.no} i={s.i} x={s.x} />)}
-      {STATIONS.flatMap((s) => [s.x - DOOR_W / 2, s.x + DOOR_W / 2]).map((jx) => <Jamb key={jx} x={jx} />)}
-      {rooms.filter((s) => s.t === 'konseling').map((s) => <KonselingRoom key={s.no} x={s.x} />)}
+      {/* isi tiap ruang dalam koordinat lokal (pintu z=0, ruang z<0); baris selatan diputar 180° */}
+      {rooms.map((s) => (
+        <group key={s.no} position={[s.x, 0, s.z]} rotation-y={s.rot}>
+          <Floor x={0} z={-ROOM.d / 2} w={ROOM.w} d={ROOM.d} tint={TINT[s.t]} />
+          <Ceiling x={0} z={-ROOM.d / 2} w={ROOM.w} d={ROOM.d} lamps={[[-1.5, 0], [1.5, 0]]} />
+          <StationSign i={s.i} x={0} />
+          <InstructionSheet i={s.i} x={0} />
+          <Jamb x={-DOOR_W / 2} /><Jamb x={DOOR_W / 2} />
+          {/* kursi: Konseling = kursi pasien di depan konter; istirahat = deret kursi; ruang lain di sudut dekat meja nanti */}
+          {s.t === 'konseling' ? <><Chair x={-1} z={-3.5} rot={Math.PI} /><KonselingRoom x={0} /></>
+            : s.t === 'istirahat' ? [-1.5, 0, 1.5].map((dx) => <Chair key={dx} x={dx} z={-6.8} />)
+            : <Chair x={2.6} z={-5.5} rot={-Math.PI / 2} />}
+          {/* menghadap ke tengah ruang dari sudut belakang kanan; ruang istirahat tanpa asesor */}
+          {s.t !== 'istirahat' && <Assessor x={3.2} z={-7.1} rot={-Math.PI / 4} />}
+        </group>
+      ))}
+      {/* pintu & pasien memakai koordinat dunia (body kinematic & titik interaksi) */}
+      {rooms.map((s) => <Door key={s.no} i={s.i} />)}
       {rooms.filter((s) => s.t === 'konseling').map((s) => <Patient key={s.no} i={s.i} />)}
-      {/* menghadap ke tengah ruang dari sudut belakang kanan; ruang istirahat tanpa asesor */}
-      {rooms.filter((s) => s.t !== 'istirahat').map((s) => <Assessor key={s.no} x={s.x + 3.2} z={-7.1} rot={-Math.PI / 4} />)}
     </>
   )
 }

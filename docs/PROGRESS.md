@@ -43,7 +43,7 @@
 7. F1 (setelah gate F0): lihat desain §Fase 1; loadout & pengaturan pindah ke server.
 
 ## Belum diverifikasi
-- Lorong 82 m: bayangan (satu shadow map) mungkin kasar, fps HP dengan 10 ruang; jeda habis saat pemain jauh dari pintu (kamera melompat ke pintu) belum dicoba dimainkan.
+- Gedung 2 baris (±44×26 m): bayangan satu shadow map, fps HP dengan 10 ruang; collider ruang selatan (diputar) hanya dicek visual; jeda habis saat pemain jauh dari pintu (kamera melompat ke pintu) belum dicoba dimainkan.
 - Layout HP hanya dicek dengan jendela 844×327 di desktop (tanpa sentuhan): tombol Layar penuh, joystick, notch, dan fullscreen perlu dicoba di HP nyata.
 - Tombol Lompat & FPV di HP nyata belum dicoba.
 - Toko, Karakter, menu dicek di iframe 844×390 (bukan HP nyata, tanpa sentuhan).
@@ -54,6 +54,7 @@
 - Suara bel (tidak terdengar oleh tes otomatis); semua fitur sentuh di HP/tablet nyata; durasi loading di koneksi lambat; kecepatan putar kamera di touchpad nyata (`SENS`, `KEY_YAW`).
 
 ## Selesai (terbaru; lengkap di docs/log/2026-11.md)
+- 2026-11-29 Gedung 2 baris, lorong lebar, station 1 berhadapan 10
 - 2026-11-29 10 station sesuai blueprint UKAI-OSCE + jeda pindah station; asesor skin I
 - 2026-11-29 Konseling menu aksi + asesor + scoring rubrik + lembar hasil (`34745c1`, `52b2882`, `b7957ef`)
 - 2026-11-29 FPV/TPV + lompat + pengaturan persist (`167c818`, `2c35d81`, `b3a1897`); tangan FPV dibatalkan (`212469a`)

@@ -6,7 +6,7 @@ import { Interactable } from '../engine/Interactable'
 import type { Gait } from '../engine/rig'
 import { dialogStore, useDialog } from '../state/dialog'
 import { useExam } from '../state/examStore'
-import { npcPos } from './layout'
+import { STATIONS, npcPos } from './layout'
 
 /** Pasien NPC station ke-i (template Konseling): berdiri menghadap pintu; [E] "Bicara" saat station berjalan. */
 export function Patient({ i }: { i: number }) {
@@ -22,7 +22,7 @@ export function Patient({ i }: { i: number }) {
     <>
       <RigidBody type="fixed" colliders={false} position={[x, 0.8, z]}>
         <CapsuleCollider args={[0.5, 0.3]} />
-        <group position={[0, -0.8, 0]}>
+        <group position={[0, -0.8, 0]} rotation-y={STATIONS[i].rot}>
           {/* ready=false: pasien tidak menahan layar loading */}
           <Suspense fallback={null}><CharacterModel textureUrl={tex(sc.pasien.avatar)} gait={gait} ready={false} /></Suspense>
         </group>

@@ -40,7 +40,7 @@ Keputusan produk/desain besar tetap di dokumen desain §Keputusan desain (ubah d
 - Dokumen (lembar soal & hasil) di layar kecil diskala seragam lewat CSS `zoom` (`ui/useFitScale.ts`, min 0,6 lalu gulir), bukan ukuran `short:` per elemen — user 2026-11-29: tetap proporsional. `zoom` butuh Firefox ≥126.
 
 ## Dunia & tampilan
-- Gedung = data (`world/layout.ts`), bukan model .glb. Sejak 2026-11-29 (user): 10 ruang berjajar satu lorong (82 m); template tiap ruang dari paket ujian.
+- Gedung = data (`world/layout.ts`), bukan model .glb. Sejak 2026-11-29 (user): 10 ruang dalam 2 baris mengapit lorong lebar 10 m — 1–5 di utara, 6–10 di selatan berurutan balik (1 berhadapan 10). Isi ruang ditulis dalam koordinat lokal (`roomPt`), baris selatan diputar 180°; template tiap ruang dari paket ujian.
 - Tekstur dunia prosedural (canvas), warna dari `world/palette.ts` — tanpa aset gambar. Dinding penuh harus setinggi `WALL_H` (tekstur dipetakan ke tinggi).
 - Gaya visual mengikuti `../v2-landing-ukaisyndrome` (token disalin, bukan paket bersama) — satu merek; sinkronkan manual.
 - Grafis Rendah = tanpa bayangan + dpr 1 (untuk HP).
