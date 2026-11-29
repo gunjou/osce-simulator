@@ -57,6 +57,7 @@ tools/                            skrip aset node+sharp (labcoat.mjs); jalankan 
 - **`import.meta.env`** tidak ada di node → pakai `import.meta.env?.DEV` di file yang ikut dicek node.
 - **Tone merah**: komponen berlatar putih di dalam `tone-brand` wajib `tone-light`, kalau tidak teks ikut putih.
 - **Kamera TPV**: spawn/ruang butuh ≥3 m di belakang karakter; terlalu dekat → karakter disembunyikan (`HIDE_ARM`).
+- Uji layout HP di desktop: iframe 844×390 di tab dev + ganti `matchMedia` iframe sebelum modul jalan (poll `contentWindow` sampai URL /osce, lalu `matchMedia = q => q.includes('coarse') ? {matches:true,…} : asli`). `resize_window` tidak mengubah viewport bila jendela dimaksimalkan.
 
 ## Tema & UI
 - Sumber gaya: proyek `../v2-landing-ukaisyndrome` (`src/index.css`, `docs/design-tokens.md`). Token disalin ke `src/index.css` — jaga sinkron.

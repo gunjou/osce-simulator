@@ -69,6 +69,7 @@ export default function OscePlay() {
   const ready = useReady()
   const { progress } = useProgress()
   const { kameraIkuti: follow, fpv } = useSettings()
+  const hudLabel = touch ? 'sr-only' : 'hidden sm:inline'
   useEffect(() => { camState.follow = follow }, [follow])
   useEffect(() => { camState.fpv = fpv; camState.pitch = clampPitch(fpv ? 0 : 0.35) }, [fpv]) // ganti mode: pandangan lurus / sudut TPV default
   useEffect(() => {
@@ -117,15 +118,16 @@ export default function OscePlay() {
       {touch ? <TouchControls /> : <ControlsHelp />}
       <Hud touch={touch} />
       <DialogPanel touch={touch} />
+      {/* HP: ikon saja agar tidak menimpa panel status station di tengah */}
       <div className="right-safe absolute top-4 z-30 flex gap-2 short:top-2">
         <GameButton hotkey={touch ? undefined : 'C'} onClick={() => setFollow((f) => !f)} aria-pressed={follow} aria-label={`Mode kamera: ${follow ? 'Ikuti' : 'Bebas'}`}>
-          {follow ? <Video className="size-4" aria-hidden /> : <VideoOff className="size-4" aria-hidden />}<span className="hidden sm:inline">{follow ? 'Ikuti' : 'Bebas'}</span>
+          {follow ? <Video className="size-4" aria-hidden /> : <VideoOff className="size-4" aria-hidden />}<span className={hudLabel}>{follow ? 'Ikuti' : 'Bebas'}</span>
         </GameButton>
         <GameButton hotkey={touch ? undefined : 'V'} onClick={() => setFpv((f) => !f)} aria-pressed={fpv} aria-label={`Sudut pandang: ${fpv ? 'orang pertama' : 'orang ketiga'}`}>
-          {fpv ? <Eye className="size-4" aria-hidden /> : <PersonStanding className="size-4" aria-hidden />}<span className="hidden sm:inline">{fpv ? 'FPV' : 'TPV'}</span>
+          {fpv ? <Eye className="size-4" aria-hidden /> : <PersonStanding className="size-4" aria-hidden />}<span className={hudLabel}>{fpv ? 'FPV' : 'TPV'}</span>
         </GameButton>
         <GameButton hotkey={touch ? undefined : 'Esc'} onClick={() => escRef.current()} aria-label="Menu">
-          <Home className="size-4" aria-hidden /><span className="hidden sm:inline">Menu</span>
+          <Home className="size-4" aria-hidden /><span className={hudLabel}>Menu</span>
         </GameButton>
       </div>
       {confirmExit && (
