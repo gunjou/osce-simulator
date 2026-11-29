@@ -1,9 +1,8 @@
 import type { RouteObject } from 'react-router'
 import { OscePlayRoute } from './routes/OscePlayRoute'
-import { lazyPage } from './routes/lazyPage'
 
 export const osceRoutes: RouteObject[] = [
-  { path: 'osce', Component: lazyPage(() => import('./routes/MainMenu')) },
-  { path: 'osce/karakter', Component: lazyPage(() => import('./routes/CharacterCreator')) },
+  // main menu & pembuat karakter tampil di atas scene game (bukan halaman terpisah)
+  { path: 'osce', Component: OscePlayRoute },
   { path: 'osce/play', Component: OscePlayRoute },
 ]

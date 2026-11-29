@@ -1,38 +1,34 @@
-import { lazy, Suspense, useState, type ReactNode } from 'react'
-import { useNavigate } from 'react-router'
+import { useState, type ReactNode } from 'react'
 import { ClipboardCheck, History, Play, Settings, ShoppingBag, Shirt } from 'lucide-react'
 import { Logo } from '../../../components/ui/Logo'
-import { Mascot } from '../../../components/ui/Mascot'
 import { cn } from '../../../components/ui/cn'
-import { useLoadout } from '../character/loadout'
 import { SettingsDialog } from '../ui/SettingsDialog'
 import { demoExam } from '../data/demoExam'
 
-// Preview 3D dimuat terpisah (three.js berat); maskot tampil selagi menunggu.
-const CharacterPreview = lazy(() => import('../character/CharacterPreview'))
-
 type Item = { label: string; desc: string; icon: ReactNode; onClick?: () => void; soon?: string; primary?: boolean }
 
-export default function MainMenu() {
-  const nav = useNavigate()
-  const loadout = useLoadout()
+/** Main menu di atas scene game; karakter pemain berdiri di kanan sebagai pratinjau. */
+export function MainMenu({ onStart, onCharacter }: { onStart: () => void; onCharacter: () => void }) {
   const [settings, setSettings] = useState(false)
   const items: Item[] = [
-    { label: 'Mulai Latihan', desc: `${demoExam.judul} · ${demoExam.stations.length} station`, icon: <Play className="size-5" aria-hidden />, onClick: () => nav('/osce/play'), primary: true },
+    { label: 'Mulai Latihan', desc: `${demoExam.judul} · ${demoExam.stations.length} station`, icon: <Play className="size-5" aria-hidden />, onClick: onStart, primary: true },
     { label: 'Tryout', desc: 'Urutan tetap, timer wajib, tanpa hint', icon: <ClipboardCheck className="size-5" aria-hidden />, soon: 'Segera' },
-    { label: 'Karakter', desc: 'Atur wajah, kulit, hijab, dan celana', icon: <Shirt className="size-5" aria-hidden />, onClick: () => nav('/osce/karakter') },
+    { label: 'Karakter', desc: 'Atur wajah, kulit, hijab, dan celana', icon: <Shirt className="size-5" aria-hidden />, onClick: onCharacter },
     { label: 'Riwayat hasil', desc: 'Skor & log aksi tiap percobaan', icon: <History className="size-5" aria-hidden />, soon: 'Segera' },
     { label: 'Toko', desc: 'Item kosmetik premium', icon: <ShoppingBag className="size-5" aria-hidden />, soon: 'Segera' },
     { label: 'Pengaturan', desc: 'Grafis, suara bel, kamera', icon: <Settings className="size-5" aria-hidden />, onClick: () => setSettings(true) },
   ]
 
   return (
-    <div className="tone-brand relative flex h-full overflow-auto">
-      <div className="mx-auto grid w-full max-w-5xl items-center gap-6 p-6 md:grid-cols-[1fr_1.1fr] md:p-10">
-        <section className="order-2 md:order-1">
-          <div className="flex items-center gap-2.5">
-            <Logo className="size-9" />
-            <span className="text-sm font-semibold text-fg-muted">Syndrome UKAI</span>
+    <div className="absolute inset-0 z-40 flex overflow-auto bg-linear-to-r from-brand-dark/95 via-brand-dark/70 to-transparent">
+      <div className="tone-brand w-full max-w-md bg-transparent p-6 md:p-10">
+        <section>
+          <div className="flex items-center gap-3">
+            <Logo className="size-12" />
+            <div className="leading-tight">
+              <span className="block text-lg font-bold">Syndrome <span className="text-highlight">UKAI</span></span>
+              <span className="block text-xs text-fg-muted">Bimbel UKAI Apoteker</span>
+            </div>
           </div>
           <h1 className="mt-3 text-3xl font-bold tracking-tight md:text-5xl">OSCE <span className="text-highlight">Simulator</span></h1>
           <p className="mt-2 max-w-md text-sm text-fg-muted">Latih alur dan tekanan waktu ujian OSCE apoteker, station demi station.</p>
@@ -53,17 +49,6 @@ export default function MainMenu() {
           </nav>
         </section>
 
-        <section className="order-1 md:order-2" aria-label="Karakter kamu">
-          <div className="tone-light relative mx-auto aspect-square w-full max-w-xs overflow-hidden rounded-xl border border-line bg-surface md:max-w-sm">
-            <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between border-b-2 border-dashed border-line bg-bg/90 px-4 py-2.5">
-              <span className="text-[11px] font-bold tracking-widest text-highlight uppercase">Kartu peserta</span>
-              <button type="button" onClick={() => nav('/osce/karakter')} className="text-xs font-semibold text-brand hover:underline">Ubah</button>
-            </div>
-            <Suspense fallback={<div className="grid h-full place-items-center p-10"><Mascot className="w-28" /></div>}>
-              <CharacterPreview loadout={loadout} rotate />
-            </Suspense>
-          </div>
-        </section>
       </div>
       {settings && <SettingsDialog onClose={() => setSettings(false)} />}
     </div>

@@ -15,7 +15,7 @@ Keputusan produk/desain besar tetap di dokumen desain §Keputusan desain (ubah d
 - Kosmetik = tekstur atlas 1024 px, bukan mesh per item; aksesori menonjol nanti = mesh kecil di node bagian tubuh (rigid).
 - Kustomisasi = komposisi atlas di browser (kepala skin Kenney + badan jas apoteker, recolor kulit/hijab/celana) — tanpa file per kombinasi.
 - Loadout & pengaturan di localStorage (zustand `persist`) sampai API `char_loadout` (F1).
-- Karakter (ganti tampilan) ada di halaman menu `/osce/karakter`, bukan Lemari di lobby 3D — lebih cepat dibuat, bisa diakses sebelum masuk game.
+- Main menu & pembuat karakter = overlay di atas scene game `/osce` (permintaan user): karakter 3D di lorong jadi pratinjau langsung; Mulai = karakter dijatuhkan 6 m ke lantai lalu langsung main. Halaman `/osce/karakter` dihapus.
 - Skala: karakter 1,6 m (bahu ±0,64 m) → pintu ≥2 m, lorong ≥6 m, ruang station 8×8 m — ukuran nyata terasa sempit untuk blocky + TPV.
 - Animasi dipilih dari kecepatan nyata setelah tabrakan (`gaitFor`), laju klip = kecepatan / kecepatan klip — kaki tidak meluncur, menabrak = berdiri.
 

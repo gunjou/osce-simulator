@@ -16,7 +16,7 @@ const SLIP_ANGLES = [25, -25, 50, -50, 75, -75]
 const HIDE_ARM = 0.9 // kamera lebih dekat dari ini -> sembunyikan karakter agar tidak menembus kepala
 const RADIUS = 0.3, HALF = 0.5 // kapsul tinggi total 1.6 m (sama dengan model)
 
-export function PlayerController({ bodyRef, textureUrl, start = [0, 1, 0] }: { bodyRef: RefObject<RapierRigidBody | null>; textureUrl: string; start?: [number, number, number] }) {
+export function PlayerController({ bodyRef, textureUrl, start = [0, 1, 0], frozen = false }: { bodyRef: RefObject<RapierRigidBody | null>; textureUrl: string; start?: [number, number, number]; frozen?: boolean }) {
   const gait = useRef<Gait>({ motion: 'idle', rate: 1 })
   const vel = useRef({ x: 0, z: 0 })
   const { world } = useRapier()
@@ -41,7 +41,7 @@ export function PlayerController({ bodyRef, textureUrl, start = [0, 1, 0] }: { b
     if (!body || !c) return
     const dt = Math.min(rawDt, 0.05)
     const phase = examStore.getState().phase
-    const locked = phase === 'reading' || phase === 'finished' // panel soal / hasil terbuka: karakter diam
+    const locked = frozen || phase === 'reading' || phase === 'finished' // panel soal / hasil terbuka: karakter diam
     const k = locked ? { forward: false, back: false, left: false, right: false, run: false } : getKeys()
     const ti = locked ? { x: 0, y: 0 } : touchInput
     const fwd = clamp(+k.forward - +k.back + ti.y, -1, 1)
@@ -89,7 +89,8 @@ export function PlayerController({ bodyRef, textureUrl, start = [0, 1, 0] }: { b
     }
 
     if (!model.current) return
-    model.current.visible = camState.arm > HIDE_ARM
+    model.current.visible = !!camState.shot || camState.arm > HIDE_ARM
+    if (frozen) model.current.rotation.y = 0 // menu: menghadap kamera (+Z)
     // karakter menghadap arah gerak nyata
     if (Math.hypot(v.x, v.z) > 0.3) {
       const target = Math.atan2(v.x, v.z)

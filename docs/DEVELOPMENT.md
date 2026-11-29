@@ -19,7 +19,7 @@ src/main.tsx                      router: / → /osce
 src/index.css                     token tema (dari landing) + animasi maskot/stempel/loading
 src/components/ui/                Button, Logo, Mascot, cn (dipakai lintas fitur)
 src/features/osce/
-  routes.tsx                      /osce, /osce/karakter, /osce/play (semua lazy)
+  routes.tsx                      /osce & /osce/play → OscePlay (menu & karakter = overlay di scene)
   routes/                         MainMenu, CharacterCreator, OscePlay (+ OscePlayRoute: Suspense+loading), lazyPage
   engine/                         PlayerController (KCC Rapier), ThirdPersonCamera, controls (keymap, touchInput),
                                   rig.ts (kamera/gerak/gait murni, camState) + rig.check.ts,
