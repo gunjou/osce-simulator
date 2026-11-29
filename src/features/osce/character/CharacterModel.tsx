@@ -4,7 +4,7 @@ import { useAnimations, useGLTF, useTexture } from '@react-three/drei'
 import { NearestFilter, RepeatWrapping, SRGBColorSpace, type Group, type Mesh, type MeshStandardMaterial } from 'three'
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 
-export type Motion = 'idle' | 'walk' | 'run'
+import type { Gait, Motion } from '../engine/rig'
 
 // Kenney Blocky Characters (CC0): 1 model + animasi; tampilan = tekstur atlas (lihat public/models/README.md)
 const MODEL = '/models/blocky/character.glb'
@@ -12,7 +12,7 @@ const skinUrl = (skin: string) => `/models/blocky/Textures/texture-${skin}.png`
 const CLIP: Record<Motion, string> = { idle: 'idle', walk: 'walk', run: 'sprint' }
 
 /** Karakter blocky. `skin` = nama tekstur: 'apoteker' atau 'a'..'r'. */
-export function CharacterModel({ skin, motion }: { skin: string; motion: RefObject<Motion> }) {
+export function CharacterModel({ skin, gait }: { skin: string; gait: RefObject<Gait> }) {
   const { scene, animations } = useGLTF(MODEL)
   const raw = useTexture(skinUrl(skin))
   const map = useMemo(() => {
@@ -40,11 +40,13 @@ export function CharacterModel({ skin, motion }: { skin: string; motion: RefObje
   }, [model, map])
 
   useFrame(() => {
-    const next = motion.current
+    const { motion: next, rate } = gait.current
+    const act = actions[CLIP[next]]
+    act?.setEffectiveTimeScale(rate) // sinkron langkah kaki dengan kecepatan
     if (next === current.current) return
     const from = current.current && actions[CLIP[current.current]]
-    actions[CLIP[next]]?.reset().fadeIn(0.15).play()
-    from?.fadeOut(0.15)
+    act?.reset().fadeIn(0.2).play()
+    from?.fadeOut(0.2)
     current.current = next
   })
 

@@ -31,3 +31,21 @@ export function nextArm(current: number, desired: number, hitToi: number | null,
   if (target < current) return target
   return current + (target - current) * Math.min(1, dt * 6)
 }
+
+// --- Gaya jalan ---
+export const MOVE = { walk: 2.8, run: 5.2, accel: 10, decel: 14 }
+/** Kecepatan alami klip Kenney (m/s) pada skala 0,8: ayunan kaki ±60°/±90°, kaki 0,8 m, siklus 0,667/0,5 s. */
+export const CLIP_SPEED = { walk: 4.2, run: 6.4 }
+
+export type Motion = 'idle' | 'walk' | 'run'
+export type Gait = { motion: Motion; rate: number }
+
+/** Mendekatkan nilai ke target secara eksponensial (halus & stabil terhadap dt). */
+export const approach = (v: number, target: number, rate: number, dt: number) => v + (target - v) * (1 - Math.exp(-rate * dt))
+
+/** Pilih klip & kecepatan putarnya dari kecepatan horizontal nyata, supaya kaki tidak meluncur. */
+export function gaitFor(speed: number): Gait {
+  if (speed < 0.3) return { motion: 'idle', rate: 1 }
+  const motion: Motion = speed < (MOVE.walk + MOVE.run) / 2 ? 'walk' : 'run'
+  return { motion, rate: clamp(speed / CLIP_SPEED[motion], 0.4, 1.5) }
+}

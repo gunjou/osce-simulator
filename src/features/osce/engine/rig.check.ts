@@ -20,3 +20,15 @@ near(nextArm(3.9, 4, null, 1), 4)
 // dinding terlalu dekat -> tidak kurang dari minArm
 near(nextArm(4, 4, 0.1, 0.016), 0.4)
 console.log('rig.check OK')
+
+// gaya jalan
+import { CLIP_SPEED, MOVE, approach, gaitFor } from './rig.ts'
+assert.equal(gaitFor(0).motion, 'idle')
+assert.equal(gaitFor(MOVE.walk).motion, 'walk')
+assert.equal(gaitFor(MOVE.run).motion, 'run')
+near(gaitFor(MOVE.walk).rate, MOVE.walk / CLIP_SPEED.walk)
+assert.ok(gaitFor(0.5).rate >= 0.4) // mulai melangkah tidak membeku
+// approach: tidak melewati target, makin dekat tiap langkah
+const s1 = approach(0, 3, 10, 0.016); assert.ok(s1 > 0 && s1 < 3)
+near(approach(0, 3, 10, 100), 3)
+console.log('gait.check OK')

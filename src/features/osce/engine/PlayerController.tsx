@@ -5,15 +5,17 @@ import { CapsuleCollider, RigidBody, useRapier, type RapierRigidBody } from '@re
 import type { Group } from 'three'
 import type { KinematicCharacterController } from '@dimforge/rapier3d-compat'
 import { touchInput, type Control } from './controls'
-import { camState, clamp, moveDir } from './rig'
+import { MOVE, approach, camState, clamp, gaitFor, moveDir, type Gait } from './rig'
 import { Suspense } from 'react'
-import { CharacterModel, type Motion } from '../character/CharacterModel'
+import { CharacterModel } from '../character/CharacterModel'
 
-const WALK = 2.2, RUN = 4.5, GRAVITY = 20, TURN = 12
+const GRAVITY = 20, TURN = 10
+const HIDE_ARM = 0.9 // kamera lebih dekat dari ini -> sembunyikan karakter agar tidak menembus kepala
 const RADIUS = 0.3, HALF = 0.5 // kapsul tinggi total 1.6 m (sama dengan model)
 
 export function PlayerController({ bodyRef, skin = 'apoteker', start = [0, 1, 0] }: { bodyRef: RefObject<RapierRigidBody | null>; skin?: string; start?: [number, number, number] }) {
-  const motion = useRef<Motion>('idle')
+  const gait = useRef<Gait>({ motion: 'idle', rate: 1 })
+  const vel = useRef({ x: 0, z: 0 })
   const { world } = useRapier()
   const ctrl = useRef<KinematicCharacterController | null>(null)
   const model = useRef<Group>(null)
@@ -39,19 +41,28 @@ export function PlayerController({ bodyRef, skin = 'apoteker', start = [0, 1, 0]
     const [dx, dz] = moveDir(fwd, side, camState.yaw)
     // joystick ditekan penuh = lari, seperti Shift
     const running = k.run || Math.hypot(touchInput.x, touchInput.y) > 0.9
-    const speed = running ? RUN : WALK
-    motion.current = dx || dz ? (running ? 'run' : 'walk') : 'idle'
+    const speed = running ? MOVE.run : MOVE.walk
+    // percepatan/perlambatan halus, bukan langsung melesat/berhenti
+    const v = vel.current, rate = dx || dz ? MOVE.accel : MOVE.decel
+    v.x = approach(v.x, dx * speed, rate, dt)
+    v.z = approach(v.z, dz * speed, rate, dt)
     vy.current -= GRAVITY * dt
 
     const collider = body.collider(0)
-    c.computeColliderMovement(collider, { x: dx * speed * dt, y: vy.current * dt, z: dz * speed * dt })
+    c.computeColliderMovement(collider, { x: v.x * dt, y: vy.current * dt, z: v.z * dt })
     if (c.computedGrounded()) vy.current = 0
     const m = c.computedMovement(), p = body.translation()
     body.setNextKinematicTranslation({ x: p.x + m.x, y: p.y + m.y, z: p.z + m.z })
 
-    // karakter menghadap arah gerak
-    if (model.current && (dx || dz)) {
-      const target = Math.atan2(dx, dz)
+    // animasi dari kecepatan nyata (setelah tabrakan): menabrak dinding = berhenti melangkah
+    const real = Math.hypot(m.x, m.z) / dt
+    gait.current = gaitFor(real)
+
+    if (!model.current) return
+    model.current.visible = camState.arm > HIDE_ARM
+    // karakter menghadap arah gerak nyata
+    if (Math.hypot(v.x, v.z) > 0.3) {
+      const target = Math.atan2(v.x, v.z)
       let diff = target - model.current.rotation.y
       diff = Math.atan2(Math.sin(diff), Math.cos(diff))
       model.current.rotation.y += diff * Math.min(1, dt * TURN)
@@ -63,7 +74,7 @@ export function PlayerController({ bodyRef, skin = 'apoteker', start = [0, 1, 0]
       <CapsuleCollider args={[HALF, RADIUS]} />
       {/* kaki di dasar kapsul */}
       <group ref={model} position={[0, -(HALF + RADIUS), 0]}>
-        <Suspense fallback={null}><CharacterModel skin={skin} motion={motion} /></Suspense>
+        <Suspense fallback={null}><CharacterModel skin={skin} gait={gait} /></Suspense>
       </group>
     </RigidBody>
   )
