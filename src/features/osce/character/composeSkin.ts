@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { BODY_SKIN_BASE, HEAD, applyHijab, copyHead, recolorPants, recolorSkin, type Px } from './skinPixels'
-import { FACES, type Loadout } from './loadout'
+import { CHARS, FACES, type Loadout } from './loadout'
 
-const tex = (name: string) => `/models/blocky/Textures/texture-${name}.png`
+export const tex = (name: string) => `/models/blocky/Textures/texture-${name}.png`
 const ARMS_HANDS: [number, number, number, number] = [480, 536, 1024, 790]
 
 const imgCache = new Map<string, Promise<HTMLImageElement>>()
@@ -22,15 +22,18 @@ const pixels = (img: HTMLImageElement) => {
   return { c, g, d, px: { data: d.data, width: d.width, height: d.height } as Px }
 }
 
-/** Gabungkan atlas: badan jas apoteker + kepala wajah pilihan, lalu warna kulit, hijab, celana. -> data URL PNG. */
+/** Gabungkan atlas: badan pakaian pilihan + kepala wajah pilihan, lalu warna kulit, hijab, celana. -> data URL PNG. */
 export async function composeSkin(l: Loadout): Promise<string> {
   const face = FACES.find((f) => f.id === l.face) ?? FACES[0]
-  const [bodyImg, faceImg] = await Promise.all([loadImg(tex('apoteker')), loadImg(tex(face.id))])
+  const outfit = l.outfit ?? 'apoteker'
+  const [bodyImg, faceImg] = await Promise.all([loadImg(tex(outfit)), loadImg(tex(face.id))])
   const body = pixels(bodyImg), head = pixels(faceImg)
   copyHead(body.px, head.px)
-  recolorSkin(body.px, HEAD, face.kulit, l.skin) // wajah & telinga
-  recolorSkin(body.px, ARMS_HANDS, BODY_SKIN_BASE, l.skin) // tangan & leher
-  if (l.hijab) applyHijab(body.px, l.skin, l.hijab)
+  if (face.kulit) recolorSkin(body.px, HEAD, face.kulit, l.skin) // wajah & telinga (manusia saja)
+  const o = CHARS.find((c) => c.id === outfit)
+  const handBase = outfit === 'apoteker' ? BODY_SKIN_BASE : o?.badan ?? o?.kulit
+  if (handBase) recolorSkin(body.px, ARMS_HANDS, handBase, l.skin) // tangan & leher
+  if (l.hijab && face.kulit) applyHijab(body.px, l.skin, l.hijab)
   if (l.pants) recolorPants(body.px, l.pants)
   body.g.putImageData(body.d, 0, 0)
   return body.c.toDataURL('image/png')

@@ -29,6 +29,7 @@
 - [x] Lorong + 3 pintu + ruang Konseling
 - [x] Sistem interaksi ("[E]" + kamera interaksi), timer, bel, panel soal di pintu
 - [x] (tambahan user) Menu & karakter di dalam scene game + efek jatuh saat mulai
+- [x] (tambahan user) Main menu bergaya game + logo game; 18 karakter Kenney (wajah & pakaian bebas)
 - [x] (tambahan user) Navigasi ala game (`useArrowNav`): panah + Enter + Esc, hover = fokus — main menu, panel Karakter, Pengaturan; jatuh: kamera di bawah plafon + badan tergencet saat mendarat
 - [x] (tambahan user) Tema landing, tekstur dunia, loading bermaskot, main menu, pengaturan
 - [ ] NPC pasien + dialog tree dari JSON lokal
