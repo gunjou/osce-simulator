@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import { useFitScale } from './useFitScale'
 import { Clock, DoorOpen, Target } from 'lucide-react'
 import { Logo } from '../../../components/ui/Logo'
 import { cn } from '../../../components/ui/cn'
@@ -9,10 +11,12 @@ import { KIND, label } from './templateStyle'
 /** Lembar soal station di atas papan klip (layout "papan"), dengan identitas Syndrome. */
 export function BriefBoard({ exam, st, countdown, durasi, onStart }: { exam: Exam; st: StationBrief; countdown: string; durasi: string; onStart: () => void }) {
   const k = KIND[st.template]
+  const board = useRef<HTMLDivElement>(null)
+  useFitScale(board)
   return (
     <div className="absolute inset-0 z-50 flex overflow-auto bg-ink/60 p-4 pt-8 backdrop-blur-[2px] short:p-2 short:pt-6" role="dialog" aria-modal="true" aria-labelledby="brief-title">
       {/* papan: bingkai merah tua bertekstur + klip logam berlogo */}
-      <div className="relative m-auto w-full max-w-2xl rounded-2xl bg-linear-to-br from-brand-dark via-[#6b2424] to-brand-dark p-3 pt-9 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7)] ring-1 ring-black/40 md:p-4 md:pt-10 short:pt-7">
+      <div ref={board} className="relative m-auto w-full max-w-2xl shrink-0 rounded-2xl bg-linear-to-br from-brand-dark via-[#6b2424] to-brand-dark p-3 pt-9 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7)] ring-1 ring-black/40 md:p-4 md:pt-10">
         <div className="absolute top-0 left-1/2 z-10 flex h-14 w-44 -translate-x-1/2 -translate-y-1/3 items-center justify-center gap-2 rounded-xl border-b-4 border-zinc-500 bg-linear-to-b from-zinc-100 via-zinc-300 to-zinc-400 shadow-lg">
           <Logo className="size-7 text-accent drop-shadow-[0_1px_0_rgb(0_0_0/0.35)]" title={null} />
           <span className="text-[11px] leading-tight font-extrabold text-zinc-700 uppercase">Syndrome<br />UKAI</span>
@@ -21,10 +25,10 @@ export function BriefBoard({ exam, st, countdown, durasi, onStart }: { exam: Exa
         <article className="tone-light relative overflow-hidden rounded-lg bg-[#fffdf8] text-fg shadow-inner">
           <Logo className="pointer-events-none absolute -right-10 -bottom-10 size-64 text-accent/10" title={null} />
           {/* kop lembar */}
-          <header className="flex items-start gap-4 border-b-2 border-dashed border-line px-6 pt-5 pb-4 short:pt-3 short:pb-2">
+          <header className="flex items-start gap-4 border-b-2 border-dashed border-line px-6 pt-5 pb-4">
             <div className="min-w-0 flex-1">
               <p className={cn(label, k.text)}>Lembar soal · Station {st.no} dari {exam.stations.length}</p>
-              <h2 id="brief-title" className="mt-1 text-2xl leading-tight font-extrabold tracking-tight md:text-3xl short:text-xl">{st.judul}</h2>
+              <h2 id="brief-title" className="mt-1 text-2xl leading-tight font-extrabold tracking-tight md:text-3xl">{st.judul}</h2>
               <p className="mt-1 text-xs font-semibold text-fg-subtle">{exam.judul} · OSCE Simulator</p>
             </div>
             <div className={cn('grid size-16 shrink-0 -rotate-6 place-items-center rounded-full border-4 text-white shadow-md', k.bg, k.ring)}>
@@ -39,7 +43,7 @@ export function BriefBoard({ exam, st, countdown, durasi, onStart }: { exam: Exa
             <span className="flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-xs font-bold text-white"><DoorOpen className="size-3.5" aria-hidden />Pintu dibuka <span className="font-mono tabular-nums">{countdown}</span></span>
           </div>
 
-          <div className="grid gap-5 px-6 py-5 md:grid-cols-[1fr_1.1fr] short:grid-cols-[1fr_1.1fr] short:gap-4 short:py-3">
+          <div className="grid gap-5 px-6 py-5 md:grid-cols-[1fr_1.1fr]">
             <div className="space-y-4">
               <section>
                 <h3 className={cn(label, 'flex items-center gap-1.5 text-fg-subtle')}><Target className="size-3.5" aria-hidden />Tujuan</h3>

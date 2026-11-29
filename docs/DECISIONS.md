@@ -37,6 +37,8 @@ Keputusan produk/desain besar tetap di dokumen desain §Keputusan desain (ubah d
 
 - Toggle in-game C (ikuti), V (FPV), H (panel kontrol) = pengaturan tersimpan (`osce-settings`), bukan state sesi — user 2026-11-29. `tampilKontrol` null = otomatis.
 
+- Dokumen (lembar soal & hasil) di layar kecil diskala seragam lewat CSS `zoom` (`ui/useFitScale.ts`, min 0,6 lalu gulir), bukan ukuran `short:` per elemen — user 2026-11-29: tetap proporsional. `zoom` butuh Firefox ≥126.
+
 ## Dunia & tampilan
 - Gedung = data (`world/layout.ts`), bukan model .glb — mudah diubah ke 9 station di F1.
 - Tekstur dunia prosedural (canvas), warna dari `world/palette.ts` — tanpa aset gambar. Dinding penuh harus setinggi `WALL_H` (tekstur dipetakan ke tinggi).
