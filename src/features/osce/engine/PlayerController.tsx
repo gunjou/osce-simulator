@@ -43,7 +43,7 @@ export function PlayerController({ bodyRef, textureUrl, start = [0, 1, 0], froze
     if (!body || !c) return
     const dt = Math.min(rawDt, 0.05)
     const phase = examStore.getState().phase
-    const locked = frozen || phase === 'reading' || phase === 'finished' || dialogStore.getState().node !== null // panel/dialog terbuka: karakter diam // panel soal / hasil terbuka: karakter diam
+    const locked = frozen || phase === 'reading' || phase === 'finished' || dialogStore.getState().open // panel/dialog terbuka: karakter diam // panel soal / hasil terbuka: karakter diam
     const k = locked ? { forward: false, back: false, left: false, right: false, run: false } : getKeys()
     const ti = locked ? { x: 0, y: 0 } : touchInput
     const fwd = clamp(+k.forward - +k.back + ti.y, -1, 1)
@@ -95,7 +95,7 @@ export function PlayerController({ bodyRef, textureUrl, start = [0, 1, 0], froze
 
     if (!model.current) return
     // saat bercakap kamera menyorot pasien: sembunyikan pemain agar tidak menghalangi
-    model.current.visible = dialogStore.getState().node === null && (!!camState.shot || camState.arm > HIDE_ARM)
+    model.current.visible = !dialogStore.getState().open && (!!camState.shot || camState.arm > HIDE_ARM)
     squash.current = Math.max(0, squash.current - dt * 4)
     const q = Math.sin(squash.current * Math.PI) * squash.current // turun lalu memantul balik
     model.current.scale.set(1 + q * 0.25, 1 - q * 0.35, 1 + q * 0.25)

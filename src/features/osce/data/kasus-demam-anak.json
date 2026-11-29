@@ -1,48 +1,41 @@
 {
   "pasien": { "nama": "Ibu Sari", "usia": 34, "avatar": "e" },
   "keluhan_awal": "Selamat siang. Saya mau beli obat untuk anak saya yang demam.",
-  "dialog": {
-    "start": "n1",
-    "nodes": {
-      "n1": { "npc": "Selamat siang. Saya mau beli obat untuk anak saya yang demam.", "choices": [
-        { "text": "Selamat siang, Bu. Obatnya untuk siapa, dan berapa usianya?", "tags": ["salam", "tanya_pasien", "tanya_usia"], "next": "n2" },
-        { "text": "Ini parasetamol sirup, Bu.", "tags": ["langsung_beri_obat"], "next": "n9" }
-      ] },
-      "n2": { "npc": "Untuk anak saya, Dika. Umurnya 4 tahun, beratnya sekitar 16 kilo.", "choices": [
-        { "text": "Sudah berapa lama demamnya, Bu? Berapa suhunya?", "tags": ["tanya_durasi"], "next": "n3" },
-        { "text": "Baik, saya pilihkan obatnya.", "next": "n6" }
-      ] },
-      "n3": { "npc": "Sejak kemarin sore. Tadi pagi diukur 38,5 derajat.", "choices": [
-        { "text": "Ada keluhan lain, misalnya batuk, muntah, atau kejang?", "tags": ["tanya_gejala"], "next": "n4" },
-        { "text": "Baik, saya pilihkan obatnya.", "next": "n6" }
-      ] },
-      "n4": { "npc": "Hanya rewel dan kurang nafsu makan. Tidak kejang, tidak muntah.", "choices": [
-        { "text": "Apakah Dika punya alergi obat? Sudah diberi obat apa?", "tags": ["tanya_alergi", "tanya_obat_lain"], "next": "n5" },
-        { "text": "Baik, saya pilihkan obatnya.", "next": "n6" }
-      ] },
-      "n5": { "npc": "Tidak ada alergi. Belum diberi obat apa-apa.", "choices": [
-        { "text": "Saya sarankan parasetamol sirup 120 mg/5 ml, Bu.", "tags": ["rekomendasi_obat", "pilih_parasetamol"], "next": "n7" },
-        { "text": "Saya sarankan amoksisilin sirup ya, Bu.", "tags": ["pilih_antibiotik"], "next": "n10" }
-      ] },
-      "n6": { "npc": "Obat apa yang cocok untuk anak saya?", "choices": [
-        { "text": "Saya sarankan parasetamol sirup 120 mg/5 ml, Bu.", "tags": ["rekomendasi_obat", "pilih_parasetamol"], "next": "n7" },
-        { "text": "Saya sarankan amoksisilin sirup ya, Bu.", "tags": ["pilih_antibiotik"], "next": "n10" }
-      ] },
-      "n7": { "npc": "Bagaimana cara minumnya?", "choices": [
-        { "text": "1½ sendok takar (7,5 ml) tiap 4–6 jam bila demam, paling banyak 4 kali sehari. Kocok dulu sebelum diminum.", "tags": ["kie_dosis", "kie_aturan_pakai"], "next": "n8" },
-        { "text": "Diminum 3 kali sehari ya, Bu.", "tags": ["kie_dosis_kurang"], "next": "n8" }
-      ] },
-      "n8": { "npc": "Kalau demamnya tidak turun bagaimana?", "choices": [
-        { "text": "Bila lebih dari 3 hari, atau muncul kejang atau sesak, segera ke dokter. Perbanyak minum dan kompres air hangat.", "tags": ["kie_rujukan", "kie_non_farmakologi"], "next": "end" },
-        { "text": "Tunggu saja, nanti juga turun.", "next": "end" }
-      ] },
-      "n9": { "npc": "Lho, kok tidak ditanya dulu anak saya umur berapa?", "choices": [
-        { "text": "Maaf, Bu. Obatnya untuk siapa, dan berapa usianya?", "tags": ["tanya_pasien", "tanya_usia"], "next": "n2" }
-      ] },
-      "n10": { "npc": "Antibiotik? Bukannya itu harus pakai resep dokter?", "choices": [
-        { "text": "Betul, Bu, maaf. Untuk demam saya sarankan parasetamol sirup 120 mg/5 ml.", "tags": ["rekomendasi_obat", "pilih_parasetamol"], "next": "n7" }
-      ] },
-      "end": { "npc": "Baik, terima kasih banyak atas penjelasannya.", "choices": [] }
-    }
-  }
+  "aksi": [
+    { "id": "salam", "kategori": "Pembuka", "text": "Memberi salam dan memperkenalkan diri sebagai apoteker", "jawaban": "Iya, selamat siang.", "tags": ["salam"] },
+    { "id": "tanya_untuk", "kategori": "Gali informasi", "text": "Obatnya untuk siapa, Bu?", "jawaban": "Untuk anak saya, Dika.", "tags": ["tanya_pasien"] },
+    { "id": "tanya_usia", "kategori": "Gali informasi", "text": "Berapa usia dan berat badannya?", "jawaban": "Umurnya 4 tahun, beratnya sekitar 16 kilo.", "tags": ["tanya_usia"] },
+    { "id": "tanya_durasi", "kategori": "Gali informasi", "text": "Sudah berapa lama demamnya? Berapa suhunya?", "jawaban": "Sejak kemarin sore. Tadi pagi diukur 38,5 derajat.", "tags": ["tanya_durasi"] },
+    { "id": "tanya_gejala", "kategori": "Gali informasi", "text": "Ada keluhan lain? Batuk, muntah, kejang, ruam?", "jawaban": "Hanya rewel dan kurang nafsu makan. Tidak kejang, tidak muntah.", "tags": ["tanya_gejala"] },
+    { "id": "tanya_alergi", "kategori": "Gali informasi", "text": "Apakah ada alergi obat?", "jawaban": "Setahu saya tidak ada.", "tags": ["tanya_alergi"] },
+    { "id": "tanya_obat_lain", "kategori": "Gali informasi", "text": "Sudah diberi obat apa saja?", "jawaban": "Belum diberi obat apa-apa.", "tags": ["tanya_obat_lain"] },
+    { "id": "tanya_imunisasi", "kategori": "Gali informasi", "text": "Apakah baru saja imunisasi?", "jawaban": "Tidak, imunisasinya sudah bulan lalu.", "tags": ["tanya_imunisasi"] },
+    { "id": "tanya_pekerjaan", "kategori": "Gali informasi", "text": "Ibu bekerja di mana?", "jawaban": "Saya ibu rumah tangga. Memangnya kenapa?" },
+    { "id": "tanya_asuransi", "kategori": "Gali informasi", "text": "Ibu punya BPJS?", "jawaban": "Ada, tapi saya beli sendiri saja." },
+    { "id": "obat_parasetamol", "kategori": "Rekomendasi", "text": "Sarankan parasetamol sirup 120 mg/5 ml", "jawaban": "Oh, parasetamol ya. Baik.", "tags": ["rekomendasi_obat", "pilih_parasetamol"] },
+    { "id": "obat_ibuprofen", "kategori": "Rekomendasi", "text": "Sarankan ibuprofen sirup 100 mg/5 ml", "jawaban": "Ibuprofen? Baik, kalau memang cocok.", "tags": ["rekomendasi_obat", "pilih_ibuprofen"] },
+    { "id": "obat_amoksisilin", "kategori": "Rekomendasi", "text": "Sarankan amoksisilin sirup", "jawaban": "Antibiotik? Bukannya itu harus pakai resep dokter?", "tags": ["pilih_antibiotik"] },
+    { "id": "obat_aspirin", "kategori": "Rekomendasi", "text": "Sarankan aspirin (asetosal)", "jawaban": "Aspirin untuk anak kecil? Aman, ya?", "tags": ["pilih_aspirin"] },
+    { "id": "rujuk_langsung", "kategori": "Rekomendasi", "text": "Sarankan langsung ke dokter tanpa obat", "jawaban": "Harus ke dokter? Demamnya baru sehari...", "tags": ["rujuk_dini"] },
+    { "id": "kie_dosis", "kategori": "KIE", "text": "Jelaskan dosis: 7,5 ml tiap 4–6 jam bila demam, maks. 4 kali sehari", "jawaban": "Satu setengah sendok takar ya. Baik.", "tags": ["kie_dosis"] },
+    { "id": "kie_dosis_salah", "kategori": "KIE", "text": "Jelaskan: diminum 3 kali sehari 1 sendok makan", "jawaban": "Sendok makan biasa ya, Bu... eh, Mas/Mbak?", "tags": ["kie_dosis_salah"] },
+    { "id": "kie_cara", "kategori": "KIE", "text": "Kocok dulu, pakai sendok takar, simpan di suhu ruang", "jawaban": "Baik, saya ingat.", "tags": ["kie_aturan_pakai"] },
+    { "id": "kie_nonfarmako", "kategori": "KIE", "text": "Perbanyak minum, kompres hangat, pakaian tipis", "jawaban": "Oh begitu, saya kira dikompres air dingin.", "tags": ["kie_non_farmakologi"] },
+    { "id": "kie_rujukan", "kategori": "KIE", "text": "Ke dokter bila >3 hari, kejang, sesak, atau lemas", "jawaban": "Baik, saya perhatikan tanda-tandanya.", "tags": ["kie_rujukan"] },
+    { "id": "konfirmasi", "kategori": "Penutup", "text": "Minta ibu mengulang cara pakai obat", "jawaban": "Satu setengah sendok takar, tiap 4 sampai 6 jam kalau demam, paling banyak 4 kali.", "tags": ["konfirmasi_pemahaman"] },
+    { "id": "tutup", "kategori": "Penutup", "text": "Akhiri konseling", "jawaban": "Baik, terima kasih banyak atas penjelasannya.", "tags": ["penutup"], "akhir": true }
+  ],
+  "rubrik": [
+    { "aspek": "Salam dan perkenalan", "bobot": 1, "rule": { "type": "has_event", "tag": "salam" } },
+    { "aspek": "Menggali informasi pasien (untuk siapa, usia/BB, durasi, gejala, alergi, obat lain)", "bobot": 2,
+      "rule": { "type": "count_tags", "tags": ["tanya_pasien", "tanya_usia", "tanya_durasi", "tanya_gejala", "tanya_alergi", "tanya_obat_lain"], "map": { "0": 0, "1": 1, "2": 1, "3": 2, "4": 2, "5": 3, "6": 3 } } },
+    { "aspek": "Menggali informasi sebelum merekomendasikan obat", "bobot": 1, "rule": { "type": "order_before", "a": "tanya_usia", "b": "rekomendasi_obat" } },
+    { "aspek": "Memilih obat yang tepat", "bobot": 2, "rule": { "type": "has_event", "tag": "rekomendasi_obat" } },
+    { "aspek": "Tidak merekomendasikan obat yang tidak tepat/berbahaya (antibiotik, aspirin pada anak)", "bobot": 2, "kritis": true, "rule": { "type": "forbidden", "tags": ["pilih_antibiotik", "pilih_aspirin"] } },
+    { "aspek": "KIE dosis yang benar", "bobot": 2, "kritis": true, "rule": { "type": "has_event", "tag": "kie_dosis" } },
+    { "aspek": "Tidak memberikan dosis keliru", "bobot": 1, "rule": { "type": "forbidden", "tags": ["kie_dosis_salah"] } },
+    { "aspek": "KIE cara pakai, non-farmakologi, dan kapan ke dokter", "bobot": 2,
+      "rule": { "type": "count_tags", "tags": ["kie_aturan_pakai", "kie_non_farmakologi", "kie_rujukan"], "map": { "0": 0, "1": 1, "2": 2, "3": 3 } } },
+    { "aspek": "Konfirmasi pemahaman pasien", "bobot": 1, "rule": { "type": "has_event", "tag": "konfirmasi_pemahaman" } }
+  ]
 }

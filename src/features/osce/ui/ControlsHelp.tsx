@@ -10,7 +10,7 @@ const ROWS: [string[], string][] = [
 
 /** Panduan kontrol PC (pojok kiri bawah); H = sembunyikan/tampilkan. */
 export function ControlsHelp() {
-  const talking = useDialog((d) => d.node !== null)
+  const talking = useDialog((d) => d.open)
   const [open, setOpen] = useState(() => !matchMedia('(max-height: 500px)').matches) // layar pendek: tertutup agar tidak menimpa logo
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.code === 'KeyH' && !e.repeat) setOpen((o) => !o) }

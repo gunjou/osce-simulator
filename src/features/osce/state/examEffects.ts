@@ -19,9 +19,11 @@ export const bindExamEffects = () => examStore.subscribe((s, prev) => {
   if (s.phase === 'roam' && s.idx === 0) dialogStore.getState().reset() // sesi baru
 })
 
-/** Kamera dialog: dari depan-samping pasien, wajah pasien di tengah. */
+/** Kamera dialog + catat aksi ke event log: dari depan-samping pasien, wajah pasien di tengah. */
 export const bindDialogCamera = () => dialogStore.subscribe((d, prev) => {
-  if (!!d.node === !!prev.node) return
+  // tiap aksi baru = event dialog_choice
+  if (d.picked.length > prev.picked.length) examStore.getState().log('dialog_choice', d.picked.at(-1)!.tags, Date.now())
+  if (d.open === prev.open) return
   const [nx, , nz] = NPC_POS
-  camState.shot = d.node ? { pos: [nx + 1.6, 1.75, nz + 2.4], look: [nx - 0.3, 1.2, nz] } : null
+  camState.shot = d.open ? { pos: [nx + 1.6, 1.75, nz + 2.4], look: [nx - 0.3, 1.2, nz] } : null
 })

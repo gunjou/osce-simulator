@@ -72,7 +72,7 @@ export default function OscePlay() {
       if (e.code === 'KeyC') setFollow((f) => !f)
       if (e.code === 'KeyE') interact()
       // Esc saat percakapan = tutup dialog saja (ditangani DialogPanel), bukan menu
-      if (e.code === 'Escape' && !e.defaultPrevented && dialogStore.getState().node === null) escRef.current()
+      if (e.code === 'Escape' && !e.defaultPrevented && !dialogStore.getState().open) escRef.current()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)

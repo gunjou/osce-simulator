@@ -40,6 +40,7 @@ Keputusan produk/desain besar tetap di dokumen desain §Keputusan desain (ubah d
 - Grafis Rendah = tanpa bayangan + dpr 1 (untuk HP).
 
 ## Ujian
+- Konseling = menu aksi terbuka (bukan dialog tree pilihan 2 opsi) + asesor diam di tiap ruang — user 2026-11-29, mengikuti OSCE asli (pasien standar hanya menjawab yang ditanya, asesor mengamati). Chat AI (F5) tetap rencana pengembangan, memakai tag & rubrik yang sama.
 - Logika ujian di store Zustand vanilla (`examStore`) murni; efek samping (bel, kamera) lewat `subscribe` di `examEffects.ts`.
 - Isi soal F0 = data lokal contoh (`data/demoExam.ts`), belum divalidasi mentor/apoteker.
 - Scoring F0 (nanti) di frontend sementara; tulis sebagai fungsi murni agar mudah dipindah ke server F1.

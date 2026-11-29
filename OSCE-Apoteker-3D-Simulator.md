@@ -84,7 +84,8 @@ Semua keputusan di bawah ini sudah disepakati. Perubahan terhadapnya harus dicat
 | Monetisasi | Coin dibeli dengan uang, hanya untuk item kosmetik | Pendapatan tambahan tanpa merusak keadilan penilaian |
 | Gaya visual | Low-poly | Ringan di HP kelas menengah, produksi aset cepat |
 | Integrasi | Route di app React yang ada (`/osce/...`), lazy load | Login dan role terpakai langsung, bundle 3D hanya dimuat saat dibuka |
-| Interaksi pasien | Dialog pilihan dulu, chat AI menyusul (Fase 5) | Aman dan terukur, rubrik tetap sama karena berbasis tag |
+| Interaksi pasien | **Menu aksi terbuka** dulu (daftar panjang pertanyaan/aksi per kategori, tanpa urutan, termasuk aksi tak relevan/keliru; pasien hanya menjawab yang ditanya), **chat AI menyusul (Fase 5, tetap direncanakan)** | Seperti OSCE asli: yang dinilai inisiatif peserta, bukan memilih jawaban benar dari 2–3 opsi. Rubrik tetap sama karena berbasis tag, AI nanti memetakan pesan bebas ke tag yang sama |
+| Asesor | Figur asesor diam di tiap ruang station (tanpa interaksi); penilaian tetap otomatis dari event log | OSCE asli: asesor mengamati dengan checklist, tidak berbicara |
 | Peracikan | Pilih bahan + jumlah, lalu isi etiket | Cukup untuk MVP, bisa dibuat realistis nanti |
 | Dokumen | Resep, etiket, SP, kartu stok bisa diisi dengan diketik (panel 2D) | Nyaman di HP, terasa seperti game simulator |
 | Menu & Karakter | Main menu, Karakter, Pengaturan = overlay di atas scene gedung `/osce` (bukan Lemari di lobby 3D, bukan halaman terpisah) | Permintaan user: terasa seperti game; karakter 3D jadi pratinjau langsung |
@@ -266,16 +267,14 @@ Kasus disimpan sebagai data (`scenario_json`) di atas template. Rubrik dinilai d
 {
   "pasien": {"nama": "Ibu Sari", "usia": 34, "avatar": "female_adult_01"},
   "keluhan_awal": "Saya mau beli obat untuk anak saya yang demam.",
-  "dialog": {
-    "start": "n1",
-    "nodes": {
-      "n1": {"npc": "Saya mau beli obat untuk anak saya yang demam.",
-             "choices": [
-               {"text": "Untuk siapa obatnya, Bu? Berapa usianya?", "tags": ["tanya_pasien", "tanya_usia"], "next": "n2"},
-               {"text": "Ini parasetamol sirup, Bu.", "tags": ["langsung_beri_obat"], "next": "n9"}
-             ]}
-    }
-  },
+  "aksi": [
+    {"id": "tanya_usia", "kategori": "Gali informasi", "text": "Obatnya untuk siapa, berapa usianya?",
+     "jawaban": "Untuk anak saya, 4 tahun, sekitar 16 kilo.", "tags": ["tanya_pasien", "tanya_usia"]},
+    {"id": "beri_antibiotik", "kategori": "Rekomendasi", "text": "Sarankan amoksisilin sirup",
+     "jawaban": "Antibiotik? Bukannya harus pakai resep?", "tags": ["pilih_antibiotik"]},
+    {"id": "tutup", "kategori": "Penutup", "text": "Akhiri konseling", "jawaban": "Terima kasih.", "akhir": true}
+  ],
+  "rubrik": [ /* item rubrik seperti contoh di bawah */ ],
   "items_tersedia": ["paracetamol_syr_120mg_5ml", "ibuprofen_syr_100mg_5ml", "amoksisilin_syr"],
   "jawaban_benar": {"give_item": "paracetamol_syr_120mg_5ml"}
 }
@@ -293,6 +292,8 @@ Kasus disimpan sebagai data (`scenario_json`) di atas template. Rubrik dinilai d
            "map": {"0": 0, "1": 1, "2": 2, "3": 2, "4": 3}}
 }
 ```
+
+**Menu aksi (Konseling):** peserta memilih sendiri dari `aksi` (dikelompokkan per `kategori`, urutan bebas, boleh diulang); pasien membalas `jawaban`. Tiap pilihan = event `dialog_choice` berisi `tags`. Daftar sengaja memuat aksi tak relevan/keliru agar tidak menuntun. Fase 5: chat AI menggantikan menu, tagging otomatis ke tag yang sama, rubrik tidak berubah.
 
 **Jenis aturan (`rule.type`) untuk MVP:** `count_tags` (jumlah tag dialog yang muncul), `has_event` (aksi tertentu dilakukan), `field_equals` (isian sama dengan kunci, dengan normalisasi huruf dan spasi), `field_in` (isian salah satu dari beberapa jawaban), `order_before` (aksi A sebelum aksi B), `forbidden` (aksi yang tidak boleh dilakukan; dipakai untuk item kritis).
 

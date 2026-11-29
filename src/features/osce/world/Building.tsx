@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { CuboidCollider, RigidBody } from '@react-three/rapier'
 import { Door } from './Door'
+import { Assessor, Patient } from './Patient'
 import { Chair, InstructionSheet, StationSign } from './Props'
 import { PALETTE } from './palette'
 import { CORRIDOR, DOOR_H, DOOR_W, ROOM, STATIONS, WALLS, WALL_H, WALL_T, type Box } from './layout'
@@ -92,6 +93,9 @@ export function Building() {
       {STATIONS.map((s, i) => <Door key={s.no} i={i} x={s.x} />)}
       {STATIONS.flatMap((s) => [s.x - DOOR_W / 2, s.x + DOOR_W / 2]).map((jx) => <Jamb key={jx} x={jx} />)}
       <KonselingRoom x={STATIONS[0].x} />
+      <Patient i={0} />
+      {/* menghadap ke tengah ruang dari sudut belakang kanan */}
+      {STATIONS.map((s) => <Assessor key={s.no} x={s.x + 3.2} z={-7.1} rot={-Math.PI / 4} />)}
     </>
   )
 }
