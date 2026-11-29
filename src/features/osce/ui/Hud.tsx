@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, Hand, RotateCcw, TimerReset } from 'lucide-react'
+import { ArrowRight, Hand, RotateCcw } from 'lucide-react'
+import { BriefBoard } from './BriefBoard'
 import { GameButton, GameDialog, Key, panel } from './gameUi'
 import { cn } from '../../../components/ui/cn'
 import { interact } from '../engine/interaction'
@@ -64,21 +65,7 @@ export function Hud({ touch }: { touch: boolean }) {
       ))}
 
       {phase === 'reading' && st && (
-        <GameDialog id="brief-title" kicker={`Etiket station ${st.no} · ${TEMPLATE[st.template]}`} title={st.judul}
-          actions={<>
-            <span className="mr-auto flex items-center gap-1.5 text-xs text-white/60"><TimerReset className="size-4" aria-hidden />Pintu dibuka dalam <span className="font-mono font-bold text-white tabular-nums">{mmss(left)}</span></span>
-            <GameButton primary autoFocus hotkey="Enter" onClick={() => examStore.getState().start(Date.now())}>Mulai sekarang</GameButton>
-          </>}>
-          <dl className="grid gap-3">
-            <div className="flex gap-6">
-              <div><dt className="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Waktu</dt><dd className="font-bold text-white">{durasi(exam.stationDetik)}</dd></div>
-              <div><dt className="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Tipe</dt><dd className="font-bold text-white">{TEMPLATE[st.template]}</dd></div>
-            </div>
-            <div><dt className="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Tujuan</dt><dd>{st.tujuan}</dd></div>
-            <div><dt className="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Kompetensi</dt><dd><ul className="mt-1 grid gap-1">{st.kompetensi.map((k) => <li key={k} className="flex gap-2"><span className="text-accent">◆</span>{k}</li>)}</ul></dd></div>
-            <div className="rounded-lg border-l-4 border-accent bg-white/5 p-3"><dt className="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Instruksi peserta</dt><dd className="mt-1 text-white">{st.instruksi}</dd></div>
-          </dl>
-        </GameDialog>
+        <BriefBoard exam={exam} st={st} countdown={mmss(left)} durasi={durasi(exam.stationDetik)} onStart={() => examStore.getState().start(Date.now())} />
       )}
 
       {phase === 'finished' && (

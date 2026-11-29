@@ -53,3 +53,5 @@ export const createExamStore = (exam: Exam) => createStore<ExamState>()((set, ge
 const quick = typeof location !== 'undefined' && new URLSearchParams(location.search).has('cepat')
 export const examStore = createExamStore(quick ? { ...demoExam, bacaDetik: 5, stationDetik: 20 } : demoExam)
 export const useExam = <T,>(sel: (s: ExamState) => T) => useStore(examStore, sel)
+// dev saja: buka panel/alur ujian dari console atau tes browser (window.__osce.exam.getState().openBrief(Date.now()))
+if (import.meta.env?.DEV) { const w = window as unknown as { __osce?: object }; w.__osce = { ...w.__osce, exam: examStore } }

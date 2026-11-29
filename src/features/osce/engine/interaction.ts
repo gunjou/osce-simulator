@@ -21,4 +21,4 @@ export function nearest(px: number, pz: number, items: Map<string, Interactable>
 export const interact = () => { if (active.id) interactables.get(active.id)?.act() }
 
 // dev saja: posisi pemain bisa dibaca dari console/tes browser (window.__osce.playerPos)
-if (import.meta.env?.DEV) (window as unknown as { __osce: object }).__osce = { playerPos }
+if (import.meta.env?.DEV) { const w = window as unknown as { __osce?: object }; w.__osce = { ...w.__osce, playerPos } }
