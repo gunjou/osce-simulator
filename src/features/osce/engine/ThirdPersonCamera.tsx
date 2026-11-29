@@ -1,35 +1,55 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
+import { useKeyboardControls } from '@react-three/drei'
 import { useRapier, type RapierRigidBody } from '@react-three/rapier'
+import type { Control } from './controls'
 import { Vector3 } from 'three'
 import { CAM, armDir, camState, clamp, nextArm } from './rig'
 
 const FOCUS_Y = 0.55 // di atas pusat kapsul ≈ tinggi bahu
-const SENS = 0.0025
+const SENS = 0.005 // rad per piksel geser
+const KEY_YAW = 2.2, KEY_PITCH = 1.2 // rad/s saat tombol panah ditahan
 
 export function ThirdPersonCamera({ target }: { target: RefObject<RapierRigidBody | null> }) {
   const { camera, gl } = useThree()
   const { world, rapier } = useRapier()
   const focus = useRef(new Vector3())
+  const [, getKeys] = useKeyboardControls<Control>()
 
+  // tahan klik + geser (mouse/touchpad) untuk memutar kamera; tanpa pointer lock
   useEffect(() => {
     const el = gl.domElement
-    const lock = () => el.requestPointerLock?.()
-    const move = (e: MouseEvent) => {
-      if (document.pointerLockElement !== el) return
-      camState.yaw -= e.movementX * SENS
-      camState.pitch = clamp(camState.pitch + e.movementY * SENS, CAM.minPitch, CAM.maxPitch)
+    let last: { id: number; x: number; y: number } | null = null
+    const down = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return // sentuhan ditangani TouchControls
+      last = { id: e.pointerId, x: e.clientX, y: e.clientY }
+      el.setPointerCapture(e.pointerId)
     }
+    const move = (e: PointerEvent) => {
+      if (!last || last.id !== e.pointerId) return
+      camState.yaw -= (e.clientX - last.x) * SENS
+      camState.pitch = clamp(camState.pitch + (e.clientY - last.y) * SENS, CAM.minPitch, CAM.maxPitch)
+      last = { id: e.pointerId, x: e.clientX, y: e.clientY }
+    }
+    const up = () => { last = null }
     const wheel = (e: WheelEvent) => { camState.dist = clamp(camState.dist + e.deltaY * 0.003, CAM.minDist, CAM.maxDist) }
-    el.addEventListener('click', lock)
-    document.addEventListener('mousemove', move)
+    el.addEventListener('pointerdown', down)
+    el.addEventListener('pointermove', move)
+    el.addEventListener('pointerup', up)
+    el.addEventListener('pointercancel', up)
     el.addEventListener('wheel', wheel, { passive: true })
-    return () => { el.removeEventListener('click', lock); document.removeEventListener('mousemove', move); el.removeEventListener('wheel', wheel) }
+    return () => {
+      el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move)
+      el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); el.removeEventListener('wheel', wheel)
+    }
   }, [gl])
 
   useFrame((_, dt) => {
     const body = target.current
     if (!body) return
+    const k = getKeys()
+    camState.yaw += (+k.camLeft - +k.camRight) * KEY_YAW * dt
+    camState.pitch = clamp(camState.pitch + (+k.camUp - +k.camDown) * KEY_PITCH * dt, CAM.minPitch, CAM.maxPitch)
     const p = body.translation()
     focus.current.lerp({ x: p.x, y: p.y + FOCUS_Y, z: p.z } as Vector3, Math.min(1, dt * 15))
     const [ax, ay, az] = armDir(camState.yaw, camState.pitch)

@@ -19,7 +19,7 @@ export default function OscePlay() {
   return (
     <div className="relative h-full bg-slate-900">
       <KeyboardControls map={keyMap}>
-        <Canvas shadows camera={{ fov: 60, near: 0.1 }}>
+        <Canvas shadows camera={{ fov: 60, near: 0.1 }} className="cursor-grab active:cursor-grabbing">
           <ambientLight intensity={0.6} />
           <directionalLight position={[5, 10, 4]} intensity={1.2} castShadow />
           <Physics>
@@ -31,7 +31,7 @@ export default function OscePlay() {
       </KeyboardControls>
       {touch ? <TouchControls /> : (
         <div className="pointer-events-none absolute top-4 left-4 rounded bg-white/90 px-3 py-2 text-xs leading-5 text-slate-800">
-          Klik layar untuk kunci mouse · WASD gerak · Shift lari · Scroll zoom · Esc lepas mouse
+          WASD gerak · Shift lari · Tahan klik + geser atau ← → ↑ ↓ putar kamera · Scroll zoom
         </div>
       )}
     </div>
