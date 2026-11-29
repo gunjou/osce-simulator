@@ -29,6 +29,7 @@ import { GameLogo } from '../ui/GameLogo'
 import { GameButton, GameDialog } from '../ui/gameUi'
 import { ControlsHelp } from '../ui/ControlsHelp'
 import { RotateHint } from '../ui/RotateHint'
+import { FpsMeter } from '../ui/FpsMeter'
 import { SPAWN } from '../world/layout'
 
 export default function OscePlay() {
@@ -36,7 +37,7 @@ export default function OscePlay() {
   const [touch] = useState(isTouchDevice)
   const [mode, setMode] = useState<'menu' | 'karakter' | 'pengaturan' | 'play'>('menu')
   const skinUrl = useSkinUrl(useLoadout())
-  const { grafis } = useSettings()
+  const { grafis, tampilFps } = useSettings()
   const high = grafis === 'tinggi'
   const inExam = useExam((s) => s.phase === 'reading' || s.phase === 'active')
   const [confirmExit, setConfirmExit] = useState(false)
@@ -125,6 +126,7 @@ export default function OscePlay() {
       </>}
       {/* layar penuh tersedia sejak menu (layar pertama), bukan hanya saat bermain */}
       {touch && <div className={mode === 'play' ? 'right-safe absolute top-16 z-30 short:top-14' : 'right-safe absolute top-4 z-50 short:top-2'}><Fullscreen /></div>}
+      {tampilFps && <FpsMeter />}
       {touch && <RotateHint />}
       <LoadingScreen progress={progress} done={ready} />
     </div>

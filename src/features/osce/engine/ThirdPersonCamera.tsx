@@ -5,6 +5,7 @@ import { useRapier, type RapierRigidBody } from '@react-three/rapier'
 import type { Control } from './controls'
 import { Vector3 } from 'three'
 import { WALL_H } from '../world/layout'
+import { settingsStore } from '../state/settings'
 import { CAM, armDir, camState, clamp, markManualCam, nextArm } from './rig'
 
 const FOCUS_Y = 0.55 // di atas pusat kapsul ≈ tinggi bahu
@@ -32,9 +33,10 @@ export function ThirdPersonCamera({ target }: { target: RefObject<RapierRigidBod
     }
     const move = (e: PointerEvent) => {
       if (!last || last.id !== e.pointerId) return
-      camState.yaw -= (e.clientX - last.x) * SENS
+      const k = SENS * settingsStore.getState().sensitivitas
+      camState.yaw -= (e.clientX - last.x) * k
       markManualCam()
-      camState.pitch = clamp(camState.pitch + (e.clientY - last.y) * SENS, CAM.minPitch, CAM.maxPitch)
+      camState.pitch = clamp(camState.pitch + (e.clientY - last.y) * k, CAM.minPitch, CAM.maxPitch)
       last = { id: e.pointerId, x: e.clientX, y: e.clientY }
     }
     const up = () => { last = null }
@@ -55,8 +57,9 @@ export function ThirdPersonCamera({ target }: { target: RefObject<RapierRigidBod
     if (!body) return
     const k = getKeys()
     if (k.camLeft || k.camRight || k.camUp || k.camDown) markManualCam()
-    camState.yaw += (+k.camLeft - +k.camRight) * KEY_YAW * dt
-    camState.pitch = clamp(camState.pitch + (+k.camUp - +k.camDown) * KEY_PITCH * dt, CAM.minPitch, CAM.maxPitch)
+    const sens = settingsStore.getState().sensitivitas
+    camState.yaw += (+k.camLeft - +k.camRight) * KEY_YAW * sens * dt
+    camState.pitch = clamp(camState.pitch + (+k.camUp - +k.camDown) * KEY_PITCH * sens * dt, CAM.minPitch, CAM.maxPitch)
     const p = body.translation()
     focus.current.lerp({ x: p.x, y: Math.min(p.y + FOCUS_Y, MAX_FOCUS_Y), z: p.z } as Vector3, Math.min(1, dt * 15))
     const [ax, ay, az] = armDir(camState.yaw, camState.pitch)

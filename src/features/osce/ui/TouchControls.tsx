@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import nipplejs from 'nipplejs'
 import { touchInput } from '../engine/controls'
+import { settingsStore } from '../state/settings'
 import { CAM, camState, clamp, markManualCam } from '../engine/rig'
 
 const SENS = 0.006
@@ -28,9 +29,10 @@ export function TouchControls() {
         onPointerMove={(e) => {
           const l = last.current
           if (!l || l.id !== e.pointerId) return
-          camState.yaw -= (e.clientX - l.x) * SENS
+          const k = SENS * settingsStore.getState().sensitivitas
+          camState.yaw -= (e.clientX - l.x) * k
           markManualCam()
-          camState.pitch = clamp(camState.pitch + (e.clientY - l.y) * SENS, CAM.minPitch, CAM.maxPitch)
+          camState.pitch = clamp(camState.pitch + (e.clientY - l.y) * k, CAM.minPitch, CAM.maxPitch)
           last.current = { id: e.pointerId, x: e.clientX, y: e.clientY }
         }}
         onPointerUp={() => { last.current = null }}

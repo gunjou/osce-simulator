@@ -35,7 +35,7 @@
 - [x] (tambahan user) Panel soal bergaya papan klip berlogo Syndrome (`ui/BriefBoard.tsx`)
 - [x] (tambahan user) Layout HP landscape: varian `short:` (tinggi ≤500 px), jarak aman notch (`left-safe`/`right-safe`/`pl-safe`), tombol Layar penuh sejak main menu, dialog bisa digulir
 - [x] (tambahan user) Tombol Layar penuh bergaya game (kilau) + layar "Putar perangkat" beranimasi (`ui/RotateHint.tsx`, tampil juga di menu)
-- [x] (tambahan user) Pengaturan bergaya game (baris ◀ nilai ▶, ←→ ubah); Karakter & Pengaturan = panel samping seragam (`ui/SidePanel.tsx`), kepala & tombol Simpan tetap, isi bergulir (HP)
+- [x] (tambahan user) Pengaturan bergaya game (baris ◀ nilai ▶, slider volume & sensitivitas kamera, tampilkan FPS); Karakter & Pengaturan = panel samping seragam (`ui/SidePanel.tsx`), kepala & tombol Simpan tetap, isi bergulir (HP)
 - [x] (tambahan user) Layar loading bergaya game: logo game, panel tips + progres di bawah
 - [x] (tambahan user) Navigasi ala game (`useArrowNav`): panah + Enter + Esc, hover = fokus — main menu, panel Karakter, Pengaturan; jatuh: kamera di bawah plafon + badan tergencet saat mendarat
 - [x] (tambahan user) Tema landing, tekstur dunia, loading bermaskot, main menu, pengaturan
