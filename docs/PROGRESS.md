@@ -11,7 +11,8 @@
 ## Sekarang
 - Status: F0 9/9 Todo + tambahan user sesi 30: **service tersendiri** (game di `/`, `/osce/*` → redirect), paket **10 station** blueprint UKAI-OSCE (gedung 2 baris, 1 berhadapan 10, jeda pindah 60 s), **semua station soal bisa dimainkan & dinilai** via menu aksi (pasien / meja kerja), furnitur per template, skor 0 bila tak dikerjakan. Rincian: `docs/log/2026-11.md` §30; mekanik: desain §Mekanik station.
 - Setengah jadi: tombol Tas; jeda Esc; isian ketik Racik/Distribusi (F1); login/SSO service terpisah (F1).
-- Langkah persis berikutnya: tanya user ⚑ push GitHub (Antrian 1). Semua kasus, rubrik, respons aksi (masih ada yang berbau umpan balik), ambang GR (<50/65/80) & Kompeten (≥65) = draf → ⚑ mentor.
+- Deploy: live di https://osce.ukaisyndrome.id (VPS, Nginx sajikan `dist/` di folder clone); update = push lalu `./deploy.sh` di VPS — DEVELOPMENT §Deploy.
+- Langkah persis berikutnya: tanya user pilih optimasi bundle (Antrian 3) / ⚑ CI deploy / Jeda+Tas. Semua kasus, rubrik, respons aksi (masih ada yang berbau umpan balik), ambang GR (<50/65/80) & Kompeten (≥65) = draf → ⚑ mentor.
 - Cek cepat: `npm run build && npm run lint && for f in state/dialog state/scoring state/shop ui/arrowNav engine/rig engine/interaction state/examStore world/layout character/skinPixels; do node src/features/osce/$f.check.ts; done`
 - Coba cepat: `npm run dev` → `/?cepat`; dev: `window.__osce.exam` / `.dialog` (`.getState().start(scenario)`, `.ask(id)`). Uji HP di desktop: DEVELOPMENT §Jebakan.
 
@@ -33,14 +34,14 @@
 - [x] Event log + scoring rubrik di frontend (sementara) + layar hasil skor — Konseling jadi menu aksi terbuka + asesor diam (permintaan user)
 
 ## Antrian (urut prioritas; konfirmasi user bila ditandai ⚑)
-1. ⚑ Hubungkan remote GitHub + push (repo baru lokal).
-2. Jeda (Esc) + tombol Tas/inventori (desain §Kontrol).
-3. Uji di perangkat nyata: joystick, tombol Interaksi, fullscreen/landscape, overlay portrait, fps HP menengah (target ≥30, grafis Rendah), suara bel.
-4. Optimasi bundle: chunk 3D ±0,9–1,1 MB gzip (peringatan Vite >500 kB).
-5. ⚑ Validasi isi kasus & rubrik (9 kasus di `data/kasus-*.json`, instruksi 10 station) + ambang global rating dengan mentor apoteker.
-6. F1 (setelah gate F0): lihat desain §Fase 1; loadout & pengaturan pindah ke server.
+1. Jeda (Esc) + tombol Tas/inventori (desain §Kontrol).
+2. Uji di perangkat nyata: joystick, tombol Interaksi, fullscreen/landscape, overlay portrait, fps HP menengah (target ≥30, grafis Rendah), suara bel.
+3. Optimasi bundle: chunk 3D ±0,9–1,1 MB gzip (peringatan Vite >500 kB).
+4. ⚑ Validasi isi kasus & rubrik (9 kasus di `data/kasus-*.json`, instruksi 10 station) + ambang global rating dengan mentor apoteker.
+5. F1 (setelah gate F0): lihat desain §Fase 1; loadout & pengaturan pindah ke server.
 
 ## Belum diverifikasi
+- `deploy.sh` belum dijalankan di VPS (hanya `bash -n`); izin baca www-data untuk `dist/` baru.
 - Meja kerja dicoba hanya di station 9 (Racik); kamera meja & prompt di station 1–5, 8 belum dilihat langsung.
 - Gedung 2 baris (±44×26 m): bayangan satu shadow map, fps HP dengan 10 ruang; collider ruang selatan (diputar) hanya dicek visual; jeda habis saat pemain jauh dari pintu (kamera melompat ke pintu) belum dicoba dimainkan.
 - Layout HP hanya dicek dengan jendela 844×327 di desktop (tanpa sentuhan): tombol Layar penuh, joystick, notch, dan fullscreen perlu dicoba di HP nyata.
@@ -53,6 +54,7 @@
 - Suara bel (tidak terdengar oleh tes otomatis); semua fitur sentuh di HP/tablet nyata; durasi loading di koneksi lambat; kecepatan putar kamera di touchpad nyata (`SENS`, `KEY_YAW`).
 
 ## Selesai (terbaru; lengkap di docs/log/2026-11.md)
+- 2026-11-29 Deploy VPS https://osce.ukaisyndrome.id (oleh user) + `deploy.sh` (`9ba964a`)
 - 2026-11-29 Service tersendiri: game di `/`, `/osce/*` redirect (`41a636f`)
 - 2026-11-29 Skor 0 untuk station tanpa aksi (`0dbe633`)
 - 2026-11-29 Mekanik menu aksi semua station + 7 kasus meja (`62bc2bd`); furnitur per template (`062cf9b`)
