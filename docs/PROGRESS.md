@@ -36,9 +36,10 @@
 ## Antrian (urut prioritas; konfirmasi user bila ditandai ⚑)
 1. Jeda (Esc) + tombol Tas/inventori (desain §Kontrol).
 2. Uji di perangkat nyata: joystick, tombol Interaksi, fullscreen/landscape, overlay portrait, fps HP menengah (target ≥30, grafis Rendah), suara bel.
-3. Optimasi bundle: chunk 3D ±0,9–1,1 MB gzip (peringatan Vite >500 kB).
+3. Optimasi bundle: chunk `OscePlay` 3,4 MB (1,16 MB gzip) (peringatan Vite >500 kB).
 4. ⚑ Validasi isi kasus & rubrik (9 kasus di `data/kasus-*.json`, instruksi 10 station) + ambang global rating dengan mentor apoteker.
-5. F1 (setelah gate F0): lihat desain §Fase 1; loadout & pengaturan pindah ke server.
+5. ⚑ (opsional) GitHub Actions: deploy otomatis via SSH saat push `main` (butuh kunci deploy).
+6. F1 (setelah gate F0): lihat desain §Fase 1; loadout & pengaturan pindah ke server.
 
 ## Belum diverifikasi
 - `deploy.sh` belum dijalankan di VPS (hanya `bash -n`); izin baca www-data untuk `dist/` baru.
