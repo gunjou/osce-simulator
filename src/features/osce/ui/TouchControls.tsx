@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 import nipplejs from 'nipplejs'
-import { ChevronsUp } from 'lucide-react'
 import { touchInput } from '../engine/controls'
 import { settingsStore } from '../state/settings'
 import { camState, clampPitch, markManualCam } from '../engine/rig'
@@ -11,6 +10,7 @@ const SENS = 0.006
 export function TouchControls() {
   const left = useRef<HTMLDivElement>(null)
   const last = useRef<{ id: number; x: number; y: number } | null>(null)
+  const lastTap = useRef<{ at: number; x: number; y: number } | null>(null)
 
   useEffect(() => {
     const zone = left.current
@@ -27,7 +27,13 @@ export function TouchControls() {
       <div ref={left} className="absolute bottom-0 left-0 h-3/4 w-1/2 touch-none select-none" />
       <div
         className="absolute bottom-0 right-0 h-3/4 w-1/2 touch-none select-none"
-        onPointerDown={(e) => { last.current = { id: e.pointerId, x: e.clientX, y: e.clientY } }}
+        onPointerDown={(e) => {
+          // ketuk dua kali di area kosong kanan = lompat (tombol Lompat disembunyikan di HP)
+          const t = lastTap.current
+          if (t && e.timeStamp - t.at < 300 && Math.hypot(e.clientX - t.x, e.clientY - t.y) < 40) { touchInput.jump = true; lastTap.current = null }
+          else lastTap.current = { at: e.timeStamp, x: e.clientX, y: e.clientY }
+          last.current = { id: e.pointerId, x: e.clientX, y: e.clientY }
+        }}
         onPointerMove={(e) => {
           const l = last.current
           if (!l || l.id !== e.pointerId) return
@@ -40,10 +46,6 @@ export function TouchControls() {
         onPointerUp={() => { last.current = null }}
         onPointerCancel={() => { last.current = null }}
       />
-      <button type="button" aria-label="Lompat" onPointerDown={(e) => { e.stopPropagation(); touchInput.jump = true }}
-        className="right-safe absolute bottom-30 z-30 grid size-14 touch-none place-items-center rounded-full border-2 border-white/40 bg-black/35 text-white select-none active:scale-95 active:bg-accent short:bottom-26">
-        <ChevronsUp className="size-7" aria-hidden />
-      </button>
     </>
   )
 }
