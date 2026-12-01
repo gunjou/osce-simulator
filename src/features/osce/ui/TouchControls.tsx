@@ -1,3 +1,5 @@
+import { cn } from '../../../components/ui/cn'
+import { useDialog } from '../state/dialog'
 import { useEffect, useRef } from 'react'
 import nipplejs from 'nipplejs'
 import { touchInput } from '../engine/controls'
@@ -9,6 +11,7 @@ const SENS = 0.006
 /** Joystick kiri (gerak) + area geser kanan (kamera). Render hanya di perangkat sentuh. */
 export function TouchControls() {
   const left = useRef<HTMLDivElement>(null)
+  const talking = useDialog((d) => d.open)
   const last = useRef<{ id: number; x: number; y: number } | null>(null)
   const lastTap = useRef<{ at: number; x: number; y: number } | null>(null)
 
@@ -24,7 +27,8 @@ export function TouchControls() {
 
   return (
     <>
-      <div ref={left} className="absolute bottom-0 left-0 h-3/4 w-1/2 touch-none select-none" />
+      {/* saat interaksi (menu aksi di bawah) joystick disembunyikan karena belum terpakai */}
+      <div ref={left} className={cn('absolute bottom-0 left-0 h-3/4 w-1/2 touch-none select-none', talking && 'invisible')} />
       <div
         className="absolute bottom-0 right-0 h-3/4 w-1/2 touch-none select-none"
         onPointerDown={(e) => {
