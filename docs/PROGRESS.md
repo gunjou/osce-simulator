@@ -43,7 +43,7 @@
 
 ## Belum diverifikasi
 - HP: joystick disembunyikan selama menu aksi (pasien/meja) terbuka — belum dicoba di HP nyata.
-- HP: tombol Lompat dihapus, lompat = ketuk dua kali area kanan (<300 ms, <40 px); tombol Interaksi digeser ke kanan. Belum dicoba di HP nyata; gestur belum dijelaskan di UI.
+- HP: tombol Lompat dihapus, lompat = ketuk dua kali area kanan (<300 ms, <40 px); tombol Interaksi digeser ke kanan. Belum dicoba di HP nyata; petunjuk HP (10 s pertama: "Geser untuk jalan", "Geser: putar kamera · Ketuk 2×: lompat") belum dilihat langsung.
 - Multi-touch tombol (GameButton & Interaksi via `ui/tap.ts`, pointerup untuk sentuhan) sambil memegang joystick belum dicoba di HP nyata.
 - Joystick HP kini statis & selalu terlihat (kiri bawah, permintaan user sesi 31): posisi vs tombol lain/notch dan sentuhan di luar lingkaran belum dicoba di HP nyata.
 - Etiket pintu seragam (hanya "STATION n", tanpa judul/ikon template; permintaan user sesi 31) belum dilihat langsung di scene.
