@@ -17,7 +17,7 @@ import { Hud } from '../ui/Hud'
 import { LoadingScreen } from '../ui/LoadingScreen'
 import { useReady } from '../engine/ready'
 import { Fullscreen } from '../ui/Fullscreen'
-import { Eye, Home, PersonStanding, Video, VideoOff } from 'lucide-react'
+import { Eye, Home, LocateFixed, PersonStanding, Rotate3d } from 'lucide-react'
 import { MainMenu } from './MainMenu'
 import { CharacterCreator } from './CharacterCreator'
 import { ShopPanel } from './ShopPanel'
@@ -122,7 +122,7 @@ export default function OscePlay() {
       {/* HP: ikon saja agar tidak menimpa panel status station di tengah */}
       <div className="right-safe absolute top-4 z-30 flex gap-2 short:top-2">
         <GameButton hotkey={touch ? undefined : 'C'} onClick={() => setFollow((f) => !f)} aria-pressed={follow} aria-label={`Mode kamera: ${follow ? 'Ikuti' : 'Bebas'}`}>
-          {follow ? <Video className="size-4" aria-hidden /> : <VideoOff className="size-4" aria-hidden />}<span className={hudLabel}>{follow ? 'Ikuti' : 'Bebas'}</span>
+          {follow ? <LocateFixed className="size-4" aria-hidden /> : <Rotate3d className="size-4" aria-hidden />}<span className={hudLabel}>{follow ? 'Ikuti' : 'Bebas'}</span>
         </GameButton>
         <GameButton hotkey={touch ? undefined : 'V'} onClick={() => setFpv((f) => !f)} aria-pressed={fpv} aria-label={`Sudut pandang: ${fpv ? 'orang pertama' : 'orang ketiga'}`}>
           {fpv ? <Eye className="size-4" aria-hidden /> : <PersonStanding className="size-4" aria-hidden />}<span className={hudLabel}>{fpv ? 'FPV' : 'TPV'}</span>
