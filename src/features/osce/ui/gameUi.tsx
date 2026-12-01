@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import { tapProps } from './tap'
 import { cn } from '../../../components/ui/cn'
 
 // Kit tampilan in-game: panel gelap tembus pandang + tombol keycap, satu gaya untuk semua HUD & dialog.
@@ -13,9 +14,9 @@ export function Key({ k, accent, className }: { k: string; accent?: boolean; cla
 }
 
 /** Tombol HUD/dialog bergaya game; `hotkey` ditampilkan sebagai keycap. */
-export function GameButton({ hotkey, primary, children, className, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { hotkey?: string; primary?: boolean; children: ReactNode }) {
+export function GameButton({ hotkey, primary, children, className, onClick, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { hotkey?: string; primary?: boolean; children: ReactNode }) {
   return (
-    <button type="button" {...p} className={cn('flex h-10 items-center gap-2 rounded-lg border px-3 text-sm font-bold tracking-wide uppercase outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent',
+    <button type="button" {...p} {...tapProps(onClick)} className={cn('flex h-10 items-center gap-2 rounded-lg border px-3 text-sm font-bold tracking-wide uppercase outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent',
       primary ? 'border-accent bg-accent text-white text-shadow-xs text-shadow-accent-dark/80 hover:bg-accent-hover' : 'border-white/15 bg-ink/70 text-white backdrop-blur-md hover:border-accent hover:text-accent', className)}>
       {children}{hotkey && <Key k={hotkey} className={primary ? 'border-white/40 bg-white/20 text-white' : ''} />}
     </button>

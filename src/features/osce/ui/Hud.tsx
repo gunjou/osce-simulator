@@ -3,6 +3,7 @@ import { ArrowRight, Hand } from 'lucide-react'
 import { BriefBoard } from './BriefBoard'
 import { ReportSheet } from './ReportSheet'
 import { GameButton, Key, panel } from './gameUi'
+import { tapProps } from './tap'
 import { cn } from '../../../components/ui/cn'
 import { interact } from '../engine/interaction'
 import { usePrompt } from '../engine/prompt'
@@ -60,7 +61,7 @@ export function Hud({ touch }: { touch: boolean }) {
 
       {prompt && (phase === 'roam' || phase === 'active') && !talking && (touch ? (
         // di kiri-atas tombol Lompat (jangkauan jempol kanan, tidak tenggelam di pojok) + label aksi di atasnya
-        <button type="button" onClick={interact} aria-label={prompt}
+        <button type="button" {...tapProps(interact)} aria-label={prompt}
           className="absolute right-[calc(max(1rem,env(safe-area-inset-right))+8rem)] bottom-10 z-30 flex size-20 short:bottom-6 flex-col items-center justify-center gap-1 rounded-full border-4 border-accent-dark bg-accent text-xs font-extrabold text-white text-shadow-xs text-shadow-accent-dark/80 uppercase shadow-lg active:scale-95 active:bg-accent-hover">
           <span className="pointer-events-none absolute bottom-full left-1/2 mb-2 max-w-48 -translate-x-1/2 truncate whitespace-nowrap rounded-md bg-ink/80 px-2 py-1 text-[11px] normal-case text-shadow-none">{prompt}</span>
           <Hand className="size-7" aria-hidden />Interaksi

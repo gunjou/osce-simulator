@@ -42,6 +42,7 @@
 6. F1 (setelah gate F0): lihat desain §Fase 1; loadout & pengaturan pindah ke server.
 
 ## Belum diverifikasi
+- Multi-touch tombol (GameButton & Interaksi via `ui/tap.ts`, pointerup untuk sentuhan) sambil memegang joystick belum dicoba di HP nyata.
 - Joystick HP kini statis & selalu terlihat (kiri bawah, permintaan user sesi 31): posisi vs tombol lain/notch dan sentuhan di luar lingkaran belum dicoba di HP nyata.
 - Etiket pintu seragam (hanya "STATION n", tanpa judul/ikon template; permintaan user sesi 31) belum dilihat langsung di scene.
 - `deploy.sh` belum dijalankan di VPS (hanya `bash -n`); izin baca www-data untuk `dist/` baru.
