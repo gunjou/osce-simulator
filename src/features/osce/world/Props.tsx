@@ -67,59 +67,19 @@ export function InstructionSheet({ i, x }: { i: number; x: number }) {
   )
 }
 
-// Identitas tiap template untuk etiket pintu: warna, subjudul, ikon.
-const KIND = {
-  konseling: { nama: 'Konseling', color: PALETTE.brand, sub: 'Konseling & swamedikasi', icon: 'bubble' },
-  racik: { nama: 'Racik', color: '#a16207', sub: 'Skrining & peracikan resep', icon: 'mortar' },
-  distribusi: { nama: 'Distribusi', color: '#15803d', sub: 'Pengadaan & distribusi', icon: 'box' },
-  pembuatan: { nama: 'Pembuatan', color: '#1d4ed8', sub: 'Perancangan, produksi, QC/QA', icon: 'flask' },
-  istirahat: { nama: 'Istirahat', color: '#736b68', sub: 'Tanpa tugas', icon: 'pause' },
-} as const
-
-function drawIcon(g: CanvasRenderingContext2D, kind: 'bubble' | 'mortar' | 'box' | 'flask' | 'pause', cx: number, cy: number) {
-  g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineWidth = 10; g.lineCap = 'round'; g.lineJoin = 'round'
-  if (kind === 'bubble') {
-    rr(g, cx - 52, cy - 42, 104, 72, 20); g.fill()
-    g.beginPath(); g.moveTo(cx - 24, cy + 26); g.lineTo(cx - 34, cy + 50); g.lineTo(cx, cy + 28); g.fill()
-    g.fillStyle = PALETTE.brand; for (const dx of [-26, 0, 26]) { g.beginPath(); g.arc(cx + dx, cy - 6, 8, 0, Math.PI * 2); g.fill() }
-  } else if (kind === 'mortar') {
-    g.beginPath(); g.moveTo(cx + 8, cy - 4); g.lineTo(cx + 46, cy - 52); g.stroke() // alu
-    g.beginPath(); g.moveTo(cx - 56, cy - 6); g.lineTo(cx + 56, cy - 6); g.arc(cx, cy - 6, 56, 0, Math.PI); g.fill() // lumpang
-    g.fillRect(cx - 30, cy + 44, 60, 12)
-  } else if (kind === 'flask') {
-    g.fillRect(cx - 14, cy - 56, 28, 36) // leher labu
-    g.beginPath(); g.moveTo(cx - 14, cy - 22); g.lineTo(cx - 54, cy + 52); g.lineTo(cx + 54, cy + 52); g.lineTo(cx + 14, cy - 22); g.fill()
-  } else if (kind === 'pause') {
-    g.fillRect(cx - 38, cy - 50, 26, 100); g.fillRect(cx + 12, cy - 50, 26, 100)
-  } else {
-    g.fillRect(cx - 50, cy - 30, 100, 80)
-    g.beginPath(); g.moveTo(cx - 50, cy - 30); g.lineTo(cx - 30, cy - 54); g.lineTo(cx + 70, cy - 54); g.lineTo(cx + 50, cy - 30); g.fill()
-    g.fillStyle = '#15803d'; g.fillRect(cx - 8, cy - 30, 16, 34)
-  }
-}
-
-/** Etiket station di atas pintu: badan label putih bergaya etiket obat, pita warna template + ikon + nomor besar. */
+/** Etiket station di atas pintu: seragam untuk semua station, hanya nomor (tanpa judul template). */
 export function StationSign({ i, x }: { i: number; x: number }) {
-  const st = useExam((s) => s.exam.stations[i])
-  const k = KIND[st?.template ?? 'konseling']
+  const no = useExam((s) => s.exam.stations[i]?.no) ?? i + 1
   const map = useMemo(() => canvasTex(1024, 288, (g) => {
     g.clearRect(0, 0, 1024, 288)
     rr(g, 8, 8, 1008, 272, 36); g.fillStyle = '#fff'; g.fill()
-    g.lineWidth = 8; g.strokeStyle = k.color; g.stroke()
+    g.lineWidth = 8; g.strokeStyle = PALETTE.brand; g.stroke()
     g.save(); rr(g, 8, 8, 1008, 272, 36); g.clip()
-    g.fillStyle = k.color; g.fillRect(0, 0, 272, 288) // pita kiri berikon
+    g.fillStyle = PALETTE.brand; g.fillRect(0, 0, 620, 288) // pita kiri bertulisan STATION
     g.restore()
-    drawIcon(g, k.icon, 140, 150)
-    // nomor station dalam lingkaran emas
-    g.fillStyle = PALETTE.accent; g.beginPath(); g.arc(912, 144, 74, 0, Math.PI * 2); g.fill()
-    g.fillStyle = '#fff'; g.font = `800 96px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(st?.no ?? i + 1), 912, 150)
-    g.textAlign = 'left'; g.textBaseline = 'alphabetic'
-    g.fillStyle = k.color; g.font = `800 28px ${FONT}`; g.fillText(`STATION ${st?.no ?? i + 1}`, 312, 92)
-    g.fillStyle = '#1f1a1a'; g.font = `800 80px ${FONT}`; g.fillText(k.nama, 308, 170)
-    g.fillStyle = '#736b68'; g.font = `600 30px ${FONT}`; g.fillText(k.sub, 312, 224)
-    // garis putus-putus khas etiket
-    g.setLineDash([14, 10]); g.strokeStyle = '#e9e6e3'; g.lineWidth = 4; g.beginPath(); g.moveTo(312, 246); g.lineTo(820, 246); g.stroke()
-  }), [st, i, k])
+    g.fillStyle = '#fff'; g.font = `800 110px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('STATION', 314, 150)
+    g.fillStyle = PALETTE.brand; g.font = `800 200px ${FONT}`; g.fillText(String(no), 818, 156)
+  }), [no])
   return (
     <mesh position={[x, DOOR_H + 0.42, 0.12]}>
       <planeGeometry args={[2.8, 0.79]} />

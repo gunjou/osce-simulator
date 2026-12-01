@@ -42,6 +42,7 @@
 6. F1 (setelah gate F0): lihat desain §Fase 1; loadout & pengaturan pindah ke server.
 
 ## Belum diverifikasi
+- Etiket pintu seragam (hanya "STATION n", tanpa judul/ikon template; permintaan user sesi 31) belum dilihat langsung di scene.
 - `deploy.sh` belum dijalankan di VPS (hanya `bash -n`); izin baca www-data untuk `dist/` baru.
 - Meja kerja dicoba hanya di station 9 (Racik); kamera meja & prompt di station 1–5, 8 belum dilihat langsung.
 - Gedung 2 baris (±44×26 m): bayangan satu shadow map, fps HP dengan 10 ruang; collider ruang selatan (diputar) hanya dicek visual; jeda habis saat pemain jauh dari pintu (kamera melompat ke pintu) belum dicoba dimainkan.
