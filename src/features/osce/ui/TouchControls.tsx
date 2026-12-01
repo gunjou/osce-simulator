@@ -15,7 +15,8 @@ export function TouchControls() {
   useEffect(() => {
     const zone = left.current
     if (!zone) return
-    const joy = nipplejs.create({ zone, mode: 'dynamic', size: 110, color: { front: '#eab308', back: 'rgb(255 255 255 / 0.35)' } }) // accent
+    // static: joystick selalu terlihat agar pemain HP tahu cara bergerak; sentuhan di mana pun di zona kiri tetap menggerakkannya
+    const joy = nipplejs.create({ zone, mode: 'static', position: { left: 'calc(env(safe-area-inset-left) + 96px)', bottom: '96px' }, restOpacity: 0.9, size: 110, color: { front: '#eab308', back: 'rgb(255 255 255 / 0.35)' } }) // accent
     joy.on('move', (e) => { touchInput.x = e.data.vector.x; touchInput.y = e.data.vector.y })
     joy.on('end', () => { touchInput.x = 0; touchInput.y = 0 })
     return () => { joy.destroy(); touchInput.x = 0; touchInput.y = 0 }
