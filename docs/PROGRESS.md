@@ -41,12 +41,9 @@
 5. ⚑ (opsional) GitHub Actions: deploy otomatis via SSH saat push `main` (butuh kunci deploy).
 6. F1 (setelah gate F0): lihat desain §Fase 1; loadout & pengaturan pindah ke server.
 
+- Sesi 31 (diuji user langsung, aman): etiket pintu hanya nomor; joystick HP statis & tersembunyi saat menu aksi; tombol multi-touch (`ui/tap.ts`); lompat HP = ketuk 2× area kanan; petunjuk kontrol HP 5 s; ikon mode kamera LocateFixed/Rotate3d.
+
 ## Belum diverifikasi
-- HP: joystick disembunyikan selama menu aksi (pasien/meja) terbuka — belum dicoba di HP nyata.
-- HP: tombol Lompat dihapus, lompat = ketuk dua kali area kanan (<300 ms, <40 px); tombol Interaksi digeser ke kanan. Belum dicoba di HP nyata; petunjuk HP (5 s pertama: "Geser untuk jalan", "Geser: putar kamera · Ketuk 2×: lompat") belum dilihat langsung.
-- Multi-touch tombol (GameButton & Interaksi via `ui/tap.ts`, pointerup untuk sentuhan) sambil memegang joystick belum dicoba di HP nyata.
-- Joystick HP kini statis & selalu terlihat (kiri bawah, permintaan user sesi 31): posisi vs tombol lain/notch dan sentuhan di luar lingkaran belum dicoba di HP nyata.
-- Etiket pintu seragam (hanya "STATION n", tanpa judul/ikon template; permintaan user sesi 31) belum dilihat langsung di scene.
 - `deploy.sh` belum dijalankan di VPS (hanya `bash -n`); izin baca www-data untuk `dist/` baru.
 - Meja kerja dicoba hanya di station 9 (Racik); kamera meja & prompt di station 1–5, 8 belum dilihat langsung.
 - Gedung 2 baris (±44×26 m): bayangan satu shadow map, fps HP dengan 10 ruang; collider ruang selatan (diputar) hanya dicek visual; jeda habis saat pemain jauh dari pintu (kamera melompat ke pintu) belum dicoba dimainkan.
