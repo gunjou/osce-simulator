@@ -15,7 +15,7 @@ export function TouchControls() {
   const left = useRef<HTMLDivElement>(null)
   const talking = useDialog((d) => d.open)
   const [hint, setHint] = useState(true)
-  useEffect(() => { const t = setTimeout(() => setHint(false), 10_000); return () => clearTimeout(t) }, []) // petunjuk kontrol HP hanya di awal
+  useEffect(() => { const t = setTimeout(() => setHint(false), 5_000); return () => clearTimeout(t) }, []) // petunjuk kontrol HP hanya di awal
   const last = useRef<{ id: number; x: number; y: number } | null>(null)
   const lastTap = useRef<{ at: number; x: number; y: number } | null>(null)
 
